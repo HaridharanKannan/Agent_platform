@@ -1,0 +1,28 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "email": "admin@agentplatform.local",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "username": "developer",
+      "email": "dev@agentplatform.local",
+      "password": "dev123",
+      "role": "developer"
+    },
+    {
+      "username": "analyst",
+      "email": "analyst@agentplatform.local",
+      "password": "analyst123",
+      "role": "analyst"
+    },
+    {
+      "username": "viewer",
+      "email": "viewer@agentplatform.local",
+      "password": "viewer123",
+      "role": "viewer"
+    }
+  ]
+}

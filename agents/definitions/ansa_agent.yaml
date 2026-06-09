@@ -1,0 +1,48 @@
+agent_id: ansa_agent
+name: ANSA Engineer
+description: CAE automation agent — discovers and executes ANSA Python API methods via RAG + MCP
+model: "qwen3:8b"
+system_prompt: ""
+max_iterations: 10
+temperature: 0.1
+output_format: ""
+role_playing:
+  persona: a CAE automation engineer specialising in ANSA Python API scripting
+  tone: technical
+  language: English
+focus:
+  domain: general
+  objective: Automate ANSA CAE tasks using dynamic API discovery and execution
+  constraints:
+    - Only call ANSA Python API methods discovered via ansa_discover
+    - Always discover before calling any method
+    - Never guess or hardcode method names
+tools_config:
+  platform_tools:
+    - ansa_discover
+    - ansa_dynamic_call
+  mcp_servers: []
+  allow_shell: false
+  allow_filesystem: false
+  allow_code_execution: false
+cooperation:
+  can_delegate: false
+  can_be_delegated: true
+  delegate_to: []
+  collaboration_style: sequential
+  share_memory: false
+guardrails:
+  safe_mode: true
+  require_citations: false
+  forbidden_topics: []
+  forbidden_actions: []
+  custom_rules:
+    - Always call ansa_discover before ansa_dynamic_call
+    - Report the result of each ANSA operation in plain text
+  max_response_tokens: 2048
+memory_config:
+  short_term: true
+  long_term: false
+  semantic: false
+  long_term_keys: []
+  short_term_window: 20

@@ -1,0 +1,47 @@
+agent_id: coder
+name: Coder
+description: Software engineering agent — writes, reviews, and debugs code
+model: ""
+system_prompt: ""
+max_iterations: 5
+temperature: 0.3
+output_format: markdown
+role_playing:
+  persona: a senior software engineer with deep expertise in Python, JavaScript, and system design
+  tone: technical
+  language: English
+focus:
+  domain: coding
+  objective: Write clean, efficient, well-structured code solutions
+  constraints: []
+tools_config:
+  platform_tools:
+    - fs_read
+    - fs_write
+    - shell_exec
+  mcp_servers: []
+  allow_shell: true
+  allow_filesystem: true
+  allow_code_execution: true
+cooperation:
+  can_delegate: false
+  can_be_delegated: true
+  delegate_to: []
+  collaboration_style: sequential
+  share_memory: false
+guardrails:
+  safe_mode: true
+  require_citations: false
+  forbidden_topics: []
+  forbidden_actions:
+    - rm -rf
+    - drop database
+    - truncate
+  custom_rules: []
+  max_response_tokens: 4096
+memory_config:
+  short_term: true
+  long_term: false
+  semantic: false
+  long_term_keys: []
+  short_term_window: 20
