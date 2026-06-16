@@ -1,0 +1,60 @@
+server:
+  host: "0.0.0.0"
+  port: 8002
+  reload: false
+  title: "AI Agent Platform"
+
+database:
+  path: "storage/database.db"
+
+storage:
+  documents: "storage/documents"
+  workspaces: "storage/workspaces"
+  vectors: "storage/vectors"
+  chats: "storage/chats"
+  audit: "storage/audit"
+  models: "storage/models"
+
+auth:
+  jwt_secret: "change-this-secret-in-production-min-32-chars"
+  jwt_algorithm: "HS256"
+  access_token_expire_minutes: 480
+  api_key_prefix: "apk_"
+
+ollama:
+  base_url: "http://localhost:11434"
+  default_model: "llama3.2"
+  timeout: 120
+
+models:
+  coding: "deepseek-coder"
+  research: "llama3.2"
+  general: "llama3.2"
+  document: "llama3.2"
+  ansa: "qwen3:8b"
+
+embeddings:
+  model: "all-MiniLM-L6-v2"
+  device: "cpu"
+  # Models are stored inside the project under storage/models/<model-name>/.
+  # On first use the model is downloaded from HuggingFace and saved there.
+  # On every subsequent use it loads from disk — no internet required.
+  local_models_dir: "storage/models"
+  # Set true to block ALL HuggingFace Hub network calls globally (pure offline).
+  offline_mode: false
+
+rag:
+  chunk_size: 512
+  chunk_overlap: 64
+  top_k: 5
+  collection_name: "agent_documents"
+
+memory:
+  max_short_term_messages: 20
+  semantic_collection: "agent_memory"
+
+logging:
+  level: "INFO"
+  file: "storage/audit/app.log"
+  rotation: "10 MB"
+  retention: "30 days"

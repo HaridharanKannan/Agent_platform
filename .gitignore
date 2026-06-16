@@ -1,0 +1,7 @@
+/storage/models
+/storage/checkpoints
+/storage/vectors
+/storage/checkpoints.db
+/storage/checkpoints.db-shm
+/storage/checkpoints.db-wal
+/storage/database.db

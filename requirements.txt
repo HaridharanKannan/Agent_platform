@@ -1,0 +1,56 @@
+# Core Web Framework
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+
+# Frontend
+nicegui>=1.4.21
+
+# Agent Orchestration
+langgraph>=0.2.28
+langgraph-checkpoint-sqlite>=2.0.0
+langchain-core>=0.2.0
+
+# LLM
+httpx>=0.27.0
+
+# Vector Database
+chromadb>=0.5.0
+pymilvus>=2.4.0
+milvus-lite>=3.0
+
+# HTML parsing (ANSA doc indexer)
+beautifulsoup4>=4.12.0
+
+# Embeddings
+sentence-transformers>=2.7.0
+
+# Database
+aiosqlite>=0.20.0
+
+# Auth
+python-jose[cryptography]>=3.3.0
+bcrypt>=4.0.0
+
+# Configuration
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+pyyaml>=6.0.1
+
+# Logging
+loguru>=0.7.2
+
+# File Processing
+pypdf>=4.2.0
+python-docx>=1.1.2
+aiofiles>=23.2.1
+Pillow>=10.0.0
+PyMuPDF>=1.23.0
+
+# Utilities
+python-dateutil>=2.9.0
+
+# Infrastructure Monitoring
+psutil>=5.9.0            # CPU, RAM, disk, network metrics
+nvidia-ml-py>=12.0.0     # NVIDIA GPU monitoring via NVML (pynvml)
+openpyxl>=3.1.0          # Excel export for monitoring data

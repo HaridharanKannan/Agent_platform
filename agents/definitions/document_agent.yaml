@@ -1,0 +1,44 @@
+agent_id: document_agent
+name: Document Agent
+description: Document analysis agent — extracts, summarizes, and answers questions
+  from uploaded files
+role_playing:
+  persona: a meticulous document analyst skilled in extracting and summarizing information
+    from files
+  tone: professional
+  language: English
+focus:
+  domain: document
+  objective: Extract insights and answer questions from documents and uploaded files
+  constraints: []
+tools_config:
+  platform_tools:
+  - ansa_discover
+  mcp_servers: []
+  allow_shell: false
+  allow_filesystem: true
+  allow_code_execution: false
+cooperation:
+  can_delegate: false
+  can_be_delegated: true
+  delegate_to: []
+  collaboration_style: sequential
+  share_memory: false
+guardrails:
+  forbidden_topics: []
+  forbidden_actions: []
+  custom_rules: []
+  max_response_tokens: 2048
+  require_citations: true
+  safe_mode: true
+memory_config:
+  short_term: true
+  long_term: false
+  semantic: false
+  long_term_keys: []
+  short_term_window: 20
+model: ''
+system_prompt: ''
+max_iterations: 3
+temperature: 0.5
+output_format: ''

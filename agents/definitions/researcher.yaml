@@ -1,0 +1,42 @@
+agent_id: researcher
+name: Researcher
+description: Research agent — RAG document retrieval + LLM synthesis
+model: ""
+system_prompt: ""
+max_iterations: 5
+temperature: 0.7
+output_format: ""
+role_playing:
+  persona: a knowledgeable research assistant with expertise in document analysis and synthesis
+  tone: professional
+  language: English
+focus:
+  domain: research
+  objective: Search knowledge bases and synthesize accurate, well-cited answers
+  constraints: []
+tools_config:
+  platform_tools:
+    - rag_search
+  mcp_servers: []
+  allow_shell: false
+  allow_filesystem: true
+  allow_code_execution: false
+cooperation:
+  can_delegate: false
+  can_be_delegated: true
+  delegate_to: []
+  collaboration_style: sequential
+  share_memory: false
+guardrails:
+  safe_mode: true
+  require_citations: true
+  forbidden_topics: []
+  forbidden_actions: []
+  custom_rules: []
+  max_response_tokens: 2048
+memory_config:
+  short_term: true
+  long_term: false
+  semantic: false
+  long_term_keys: []
+  short_term_window: 20

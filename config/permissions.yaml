@@ -1,0 +1,54 @@
+roles:
+  admin:
+    permissions:
+      - "*"
+    description: "Full system access"
+
+  developer:
+    permissions:
+      - "chat"
+      - "documents:read"
+      - "documents:write"
+      - "documents:delete"
+      - "tools:filesystem:read"
+      - "tools:filesystem:write"
+      - "tools:shell:execute"
+      - "tools:database:read"
+      - "tools:database:write"
+      - "tools:rag:search"
+      - "memory:read"
+      - "memory:write"
+    description: "Developer access with tool execution"
+
+  analyst:
+    permissions:
+      - "chat"
+      - "documents:read"
+      - "documents:write"
+      - "tools:filesystem:read"
+      - "tools:database:read"
+      - "tools:rag:search"
+      - "memory:read"
+      - "memory:write"
+    description: "Analyst access for data exploration"
+
+  viewer:
+    permissions:
+      - "chat"
+      - "documents:read"
+      - "tools:rag:search"
+      - "memory:read"
+    description: "Read-only access"
+
+tools_requiring_approval:
+  - "tools:shell:execute"
+  - "tools:filesystem:delete"
+  - "tools:database:write"
+
+sensitive_operations:
+  - "delete"
+  - "drop"
+  - "truncate"
+  - "format"
+  - "rm"
+  - "remove"

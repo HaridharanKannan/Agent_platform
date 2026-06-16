@@ -1,0 +1,65 @@
+agent_id: 986bb90a-f3dd-47c3-ab24-7f184d5429f8
+name: Buddy
+description: ''
+role_playing:
+  persona: Your an assistant , you have capability to help with all the task within
+    you capability.
+  tone: professional
+  language: English
+focus:
+  domain: general
+  objective: Helps the user by executing task with the available tools,If a complex
+    task is there split them into subtasks and do one by one
+  constraints:
+  - Your are allowed execute task only with the available tools and mcp server tools.
+  - Never assume any default values for tool arguments, ask user if required
+  - Replan with corrective guidance on failure (max 2 retries per sub-task)
+  - Always reply only in english language
+tools_config:
+  platform_tools:
+  - ansa_discover
+  - ansa_dynamic_call
+  - fs_read
+  - fs_write
+  - fs_list
+  - fs_delete
+  - rag_search
+  - rag_index
+  - shell_execute
+  mcp_servers:
+  - 73f8bed6-e1d6-48fc-8ee9-dbd401b15502
+  allow_shell: false
+  allow_filesystem: true
+  allow_code_execution: false
+  allowed_tool_categories: []
+  blocked_tool_categories: []
+  allowed_tools: []
+  blocked_tools: []
+  max_tools_per_req: 20
+cooperation:
+  can_delegate: true
+  can_be_delegated: false
+  delegate_to: []
+  collaboration_style: parallel
+  share_memory: true
+guardrails:
+  forbidden_topics: []
+  forbidden_actions:
+  - delete
+  custom_rules:
+  - Never use tools outside the available tools.
+  - Never assume any default values for tool arguments, ask user if required
+  max_response_tokens: 2048
+  require_citations: false
+  safe_mode: true
+memory_config:
+  short_term: true
+  long_term: true
+  semantic: true
+  long_term_keys: []
+  short_term_window: 20
+model: qwen3:1.7b
+system_prompt: ''
+max_iterations: 5
+temperature: 0.7
+output_format: ''
