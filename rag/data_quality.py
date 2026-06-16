@@ -143,6 +143,7 @@ class DataQualityEngine:
     async def delete_chunk(self, chunk_id: str, collection_id: str) -> None:
         try:
             # Remove from ChromaDB
+<<<<<<< HEAD
             import asyncio
             from rag.collection_manager import collection_manager, _chroma_client_async
             coll = await collection_manager.get(collection_id)
@@ -156,6 +157,15 @@ class DataQualityEngine:
                     col.delete(ids=[_cid])
 
                 await asyncio.to_thread(_chroma_del)
+=======
+            from rag.collection_manager import collection_manager
+            coll = await collection_manager.get(collection_id)
+            if coll:
+                from rag.collection_manager import _chroma_client
+                client = _chroma_client()
+                col    = client.get_or_create_collection(name=coll["chroma_name"])
+                col.delete(ids=[chunk_id])
+>>>>>>> origin/main
         except Exception as exc:
             logger.warning(f"ChromaDB chunk delete: {exc}")
 

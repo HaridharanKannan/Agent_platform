@@ -75,6 +75,7 @@ class ToolsConfig(BaseModel):
     allow_filesystem: bool = Field(default=True)
     allow_code_execution: bool = Field(default=False)
 
+<<<<<<< HEAD
     # ── Dynamic tool discovery controls (Block 3 extension) ──────────
     allowed_tool_categories: List[str] = Field(
         default_factory=list,
@@ -105,6 +106,8 @@ class ToolsConfig(BaseModel):
         description="Hard cap on number of tools injected per request.",
     )
 
+=======
+>>>>>>> origin/main
 
 class CooperationConfig(BaseModel):
     """Block 4 — how the agent works WITH other agents."""
@@ -188,9 +191,12 @@ class AgentDefinition(BaseModel):
     agent_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     name: str
     description: str = ""
+<<<<<<< HEAD
     # Human-readable ID sent as X-Agent-ID to MCP servers for per-agent tool whitelisting.
     # If empty, the platform agent_id UUID is used as the header value.
     mcp_agent_id: str = ""
+=======
+>>>>>>> origin/main
 
     # 6 building blocks
     role_playing: RolePlaying = Field(default_factory=RolePlaying)
@@ -322,28 +328,45 @@ async def save_agent_definition(defn: AgentDefinition, user_id: int) -> str:
             defn.model, defn.system_prompt,
             defn.max_iterations, defn.temperature, defn.output_format,
         )
+<<<<<<< HEAD
         _tc = defn.tools_config
+=======
+>>>>>>> origin/main
 
         if existing:
             await db.execute(
                 """UPDATE agent_definitions SET
+<<<<<<< HEAD
                    name=?, description=?, mcp_agent_id=?,
                    role_playing=?, focus=?, focus_domain=?,
                    tools=?, mcp_servers=?,
                    allowed_tool_categories=?, blocked_tool_categories=?,
                    allowed_tools=?, blocked_tools=?, max_tools_per_req=?,
+=======
+                   name=?, description=?,
+                   role_playing=?, focus=?, focus_domain=?,
+                   tools=?, mcp_servers=?,
+>>>>>>> origin/main
                    cooperation=?, guardrails=?, memory_config=?,
                    model=?, system_prompt=?,
                    max_iterations=?, temperature=?, output_format=?,
                    updated_at=datetime('now')
                    WHERE agent_id=?""",
                 (
+<<<<<<< HEAD
                     defn.name, defn.description, defn.mcp_agent_id,
                     _j(defn.role_playing.model_dump()),
                     _j(defn.focus.model_dump()), defn.focus.domain,
                     _j(_tc.platform_tools), _j(_tc.mcp_servers),
                     _j(_tc.allowed_tool_categories), _j(_tc.blocked_tool_categories),
                     _j(_tc.allowed_tools), _j(_tc.blocked_tools), _tc.max_tools_per_req,
+=======
+                    defn.name, defn.description,
+                    _j(defn.role_playing.model_dump()),
+                    _j(defn.focus.model_dump()), defn.focus.domain,
+                    _j(defn.tools_config.platform_tools),
+                    _j(defn.tools_config.mcp_servers),
+>>>>>>> origin/main
                     _j(defn.cooperation.model_dump()),
                     _j(defn.guardrails.model_dump()),
                     _j(defn.memory_config.model_dump()),
@@ -355,15 +378,22 @@ async def save_agent_definition(defn: AgentDefinition, user_id: int) -> str:
         else:
             await db.execute(
                 """INSERT INTO agent_definitions
+<<<<<<< HEAD
                    (agent_id, name, description, mcp_agent_id,
                     role_playing, focus, focus_domain,
                     tools, mcp_servers,
                     allowed_tool_categories, blocked_tool_categories,
                     allowed_tools, blocked_tools, max_tools_per_req,
+=======
+                   (agent_id, name, description,
+                    role_playing, focus, focus_domain,
+                    tools, mcp_servers,
+>>>>>>> origin/main
                     cooperation, guardrails, memory_config,
                     model, system_prompt,
                     max_iterations, temperature, output_format,
                     created_by)
+<<<<<<< HEAD
                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (
                     defn.agent_id, defn.name, defn.description, defn.mcp_agent_id,
@@ -372,6 +402,15 @@ async def save_agent_definition(defn: AgentDefinition, user_id: int) -> str:
                     _j(_tc.platform_tools), _j(_tc.mcp_servers),
                     _j(_tc.allowed_tool_categories), _j(_tc.blocked_tool_categories),
                     _j(_tc.allowed_tools), _j(_tc.blocked_tools), _tc.max_tools_per_req,
+=======
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (
+                    defn.agent_id, defn.name, defn.description,
+                    _j(defn.role_playing.model_dump()),
+                    _j(defn.focus.model_dump()), defn.focus.domain,
+                    _j(defn.tools_config.platform_tools),
+                    _j(defn.tools_config.mcp_servers),
+>>>>>>> origin/main
                     _j(defn.cooperation.model_dump()),
                     _j(defn.guardrails.model_dump()),
                     _j(defn.memory_config.model_dump()),
@@ -412,6 +451,7 @@ def _row_to_definition(row: dict) -> AgentDefinition:
     rp_data  = _jl(row.get("role_playing", "{}"), {})
     fc_data  = _jl(row.get("focus", "{}"), {})
     tc_data  = {
+<<<<<<< HEAD
         "platform_tools":          _jl(row.get("tools", "[]"), []),
         "mcp_servers":             _jl(row.get("mcp_servers", "[]"), []),
         "allowed_tool_categories": _jl(row.get("allowed_tool_categories", "[]"), []),
@@ -419,6 +459,10 @@ def _row_to_definition(row: dict) -> AgentDefinition:
         "allowed_tools":           _jl(row.get("allowed_tools", "[]"), []),
         "blocked_tools":           _jl(row.get("blocked_tools", "[]"), []),
         "max_tools_per_req":       row.get("max_tools_per_req", 20) or 20,
+=======
+        "platform_tools": _jl(row.get("tools", "[]"), []),
+        "mcp_servers":    _jl(row.get("mcp_servers", "[]"), []),
+>>>>>>> origin/main
     }
     co_data  = _jl(row.get("cooperation", "{}"), {})
     gr_data  = _jl(row.get("guardrails", "{}"), {})
@@ -428,7 +472,10 @@ def _row_to_definition(row: dict) -> AgentDefinition:
         agent_id=row["agent_id"],
         name=row["name"],
         description=row.get("description", ""),
+<<<<<<< HEAD
         mcp_agent_id=row.get("mcp_agent_id", ""),
+=======
+>>>>>>> origin/main
         role_playing=RolePlaying.model_validate(rp_data) if rp_data else RolePlaying(),
         focus=Focus.model_validate(fc_data) if fc_data else Focus(),
         tools_config=ToolsConfig.model_validate(tc_data),
@@ -443,6 +490,7 @@ def _row_to_definition(row: dict) -> AgentDefinition:
     )
 
 
+<<<<<<< HEAD
 # ─── Training overlay injection ──────────────────────────────────────────────
 
 async def apply_training_overlay(agent_id: str, system_prompt: str) -> str:
@@ -494,6 +542,8 @@ async def apply_training_overlay(agent_id: str, system_prompt: str) -> str:
         return system_prompt
 
 
+=======
+>>>>>>> origin/main
 # ─── YAML file helpers ────────────────────────────────────────────────────────
 
 def save_agent_to_yaml(defn: AgentDefinition) -> None:
@@ -530,6 +580,7 @@ async def seed_builtin_agents() -> None:
                 )).fetchone()
                 if existing:
                     continue  # never overwrite — user edits win
+<<<<<<< HEAD
                 tc = defn.tools_config
                 await db.execute(
                     """INSERT INTO agent_definitions
@@ -538,10 +589,18 @@ async def seed_builtin_agents() -> None:
                         tools, mcp_servers,
                         allowed_tool_categories, blocked_tool_categories,
                         allowed_tools, blocked_tools, max_tools_per_req,
+=======
+                await db.execute(
+                    """INSERT INTO agent_definitions
+                       (agent_id, name, description,
+                        role_playing, focus, focus_domain,
+                        tools, mcp_servers,
+>>>>>>> origin/main
                         cooperation, guardrails, memory_config,
                         model, system_prompt,
                         max_iterations, temperature, output_format,
                         created_by)
+<<<<<<< HEAD
                        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                     (
                         defn.agent_id, defn.name, defn.description, defn.mcp_agent_id,
@@ -550,6 +609,15 @@ async def seed_builtin_agents() -> None:
                         _j(tc.platform_tools), _j(tc.mcp_servers),
                         _j(tc.allowed_tool_categories), _j(tc.blocked_tool_categories),
                         _j(tc.allowed_tools), _j(tc.blocked_tools), tc.max_tools_per_req,
+=======
+                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    (
+                        defn.agent_id, defn.name, defn.description,
+                        _j(defn.role_playing.model_dump()),
+                        _j(defn.focus.model_dump()), defn.focus.domain,
+                        _j(defn.tools_config.platform_tools),
+                        _j(defn.tools_config.mcp_servers),
+>>>>>>> origin/main
                         _j(defn.cooperation.model_dump()),
                         _j(defn.guardrails.model_dump()),
                         _j(defn.memory_config.model_dump()),

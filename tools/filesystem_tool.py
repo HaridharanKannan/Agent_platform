@@ -68,25 +68,32 @@ async def fs_delete(path: str, workspace: str = "default") -> str:
 
 
 def register_filesystem_tools(registry) -> None:
+<<<<<<< HEAD
     from tools.registry import ToolCategory, ToolType
     _kw = dict(tool_type=ToolType.PLATFORM, category=ToolCategory.FILES, source="tools.filesystem_tool")
+=======
+>>>>>>> origin/main
     registry.register(
         name="fs_read",
         description="Read a file from the workspace",
         permission="tools:filesystem:read",
         handler=fs_read,
+<<<<<<< HEAD
         tags=["filesystem", "read"],
         metadata={
             "param_path":      "Relative path to the file inside the workspace (e.g. 'results/run1.binout')",
             "param_workspace": "Workspace name that scopes the file access (default: 'default')",
         },
         **_kw,
+=======
+>>>>>>> origin/main
     )
     registry.register(
         name="fs_write",
         description="Write content to a file in the workspace",
         permission="tools:filesystem:write",
         handler=fs_write,
+<<<<<<< HEAD
         tags=["filesystem", "write"],
         metadata={
             "param_path":      "Relative file path to write inside the workspace (e.g. 'scripts/batch.py')",
@@ -94,18 +101,23 @@ def register_filesystem_tools(registry) -> None:
             "param_workspace": "Workspace name that scopes the file access (default: 'default')",
         },
         **_kw,
+=======
+>>>>>>> origin/main
     )
     registry.register(
         name="fs_list",
         description="List files and directories in the workspace",
         permission="tools:filesystem:read",
         handler=fs_list,
+<<<<<<< HEAD
         tags=["filesystem", "list"],
         metadata={
             "param_path":      "Relative directory path to list (default: '.' = workspace root)",
             "param_workspace": "Workspace name that scopes the directory access (default: 'default')",
         },
         **_kw,
+=======
+>>>>>>> origin/main
     )
     registry.register(
         name="fs_delete",
@@ -113,10 +125,13 @@ def register_filesystem_tools(registry) -> None:
         permission="tools:filesystem:delete",
         handler=fs_delete,
         requires_approval=True,
+<<<<<<< HEAD
         tags=["filesystem", "delete"],
         metadata={
             "param_path":      "Relative path to the file to delete inside the workspace",
             "param_workspace": "Workspace name that scopes the file access (default: 'default')",
         },
         **_kw,
+=======
+>>>>>>> origin/main
     )

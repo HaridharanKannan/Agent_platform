@@ -13,6 +13,7 @@ from audit.audit_logger import audit_logger
 from database.init_db import get_connection
 
 
+<<<<<<< HEAD
 # Panels visible per role.  super_admin and admin see everything.
 # viewer sees only chat + console; other roles get intermediate access.
 _ROLE_PANELS: dict[str, set[str]] = {
@@ -45,6 +46,8 @@ def get_visible_panels(role: str) -> set[str]:
     return _ROLE_PANELS.get(role, {"chat", "admin"})
 
 
+=======
+>>>>>>> origin/main
 def require_auth():
     if not app.storage.user.get("token"):
         ui.navigate.to("/login")
@@ -52,6 +55,7 @@ def require_auth():
     return True
 
 
+<<<<<<< HEAD
 def require_panel(panel_id: str) -> bool:
     """Redirect to /chat if the current user's role cannot see *panel_id*."""
     if not require_auth():
@@ -67,6 +71,11 @@ def nav_bar(current: str = "dashboard"):
     role      = app.storage.user.get("role", "viewer")
     is_admin  = role in ("admin", "super_admin")
     visible   = get_visible_panels(role)
+=======
+def nav_bar(current: str = "dashboard"):
+    role     = app.storage.user.get("role", "viewer")
+    is_admin = role in ("admin", "super_admin")
+>>>>>>> origin/main
 
     # ── Global dark theme + animations (injected once per page) ──────────
     ui.add_head_html("""<style>
@@ -241,6 +250,7 @@ def nav_bar(current: str = "dashboard"):
     .stat-val{animation:countUp .7s cubic-bezier(.23,1,.32,1) both;}
     </style>""")
 
+<<<<<<< HEAD
     def _vis(panel_id: str) -> bool:
         return panel_id in visible
 
@@ -256,6 +266,21 @@ def nav_bar(current: str = "dashboard"):
         ("monitoring",     "Monitor",    "monitor_heart",        _vis("monitoring")),
         ("audit",          "Audit",      "fact_check",           _vis("audit") and is_admin),
         ("admin",          "Console",    "admin_panel_settings", _vis("admin")),
+=======
+    pages = [
+        ("dashboard",   "Dashboard",  "dashboard",            True),
+        ("chat",        "Chat",       "chat",                 True),
+        ("workflows",   "Workflows",  "account_tree",         True),
+        ("agents",      "Agents",     "smart_toy",            True),
+        ("mcp",         "MCP",        "electrical_services",  True),
+        ("memory",         "Memory",     "psychology",           True),
+        ("context-memory", "Context",  "token",                True),
+        ("rag",            "RAG Studio","hub",                 True),
+        ("monitoring",  "Monitor",    "monitor_heart",        True),
+        ("documents",   "Documents",  "description",          True),
+        ("audit",       "Audit",      "fact_check",           is_admin),
+        ("admin",       "Console",    "admin_panel_settings", True),
+>>>>>>> origin/main
     ]
 
     with ui.header().style(
@@ -284,6 +309,10 @@ def nav_bar(current: str = "dashboard"):
                     continue
                 is_active = page_id == current
                 target = (
+<<<<<<< HEAD
+=======
+                    "/workflow-studio-editor" if page_id == "workflows" else
+>>>>>>> origin/main
                     "/admin" if page_id == "admin" else f"/{page_id}"
                 )
                 btn = ui.button(label, icon=icon,
@@ -974,6 +1003,7 @@ async def dashboard_page():
                         ui.label("Quick Actions").style("font-size:.9rem;font-weight:700;color:#e2e8f0;")
 
                     _qa_actions = [
+<<<<<<< HEAD
                         ("chat",           "New Chat",        "add_comment",    "#2563eb","#1d4ed8"),
                         ("documents",      "Upload Document", "upload_file",    "#059669","#047857"),
                         ("workflows",      "Workflows",       "account_tree",   "#7c3aed","#6d28d9"),
@@ -981,6 +1011,14 @@ async def dashboard_page():
                         ("/monitoring",    "Monitoring",      "monitor_heart",  "#1e3a5f","#2563eb"),
                         ("/rag",           "RAG Studio",      "hub",            "#be185d","#db2777"),
                         ("/tool-registry", "Tool Registry",   "build_circle",   "#7f1d1d","#991b1b"),
+=======
+                        ("chat",        "New Chat",        "add_comment",       "#2563eb","#1d4ed8"),
+                        ("documents",   "Upload Document", "upload_file",       "#059669","#047857"),
+                        ("/workflows",  "Workflows",       "account_tree",      "#7c3aed","#6d28d9"),
+                        ("/agents",     "Agents",          "smart_toy",         "#0e7490","#0891b2"),
+                        ("/monitoring", "Monitoring",      "monitor_heart",     "#1e3a5f","#2563eb"),
+                        ("/rag",        "RAG Studio",      "hub",               "#be185d","#db2777"),
+>>>>>>> origin/main
                     ]
                     with ui.element("div").style(
                         "display:grid;grid-template-columns:1fr 1fr;gap:8px;"

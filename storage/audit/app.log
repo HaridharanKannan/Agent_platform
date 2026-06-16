@@ -48203,6 +48203,7 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 2026-06-08 19:17:46 | INFO     | audit.audit_logger:62 - AUDIT | agent.orchestrator | user=1 | session=bb8fdfea-943a-4c97-857c-f6e946435c2d | result=success
 2026-06-08 20:05:20 | INFO     | monitoring.collector:453 - Metrics hourly aggregation complete.
 2026-06-08 21:05:23 | INFO     | monitoring.collector:453 - Metrics hourly aggregation complete.
+<<<<<<< HEAD
 2026-06-08 22:05:28 | INFO     | monitoring.collector:453 - Metrics hourly aggregation complete.
 2026-06-08 23:05:30 | INFO     | monitoring.collector:453 - Metrics hourly aggregation complete.
 2026-06-09 00:05:31 | INFO     | monitoring.collector:453 - Metrics hourly aggregation complete.
@@ -52490,3 +52491,5 @@ Project context provided by orchestrat'
 2026-06-16 21:37:23 | INFO     | agents.custom_agent:390 - [run_agentic] iter=4 native_calls=0 content_len=39 visible_len=39
 2026-06-16 21:37:23 | INFO     | audit.audit_logger:62 - AUDIT | agent.orchestrator | user=5 | session=ddc2ad37-3a11-4d83-89e9-dc7fddaf62bf | result=success
 2026-06-16 21:37:23 | INFO     | agents.custom_agent:1120 - [training] task captured agent=ansa_coder_agent session=16ed98b2 confidence=0.30
+=======
+>>>>>>> origin/main

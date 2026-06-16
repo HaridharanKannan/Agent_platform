@@ -43,9 +43,12 @@ async def document_agent_node(state: AgentState) -> dict:
         system_parts.append(dk_text)
 
     system_prompt = "\n\n".join(system_parts)
+<<<<<<< HEAD
     from agents.agent_definition import apply_training_overlay
     _agent_id = state.get("preferred_agent", "") or "document_agent"
     system_prompt = await apply_training_overlay(_agent_id, system_prompt)
+=======
+>>>>>>> origin/main
 
     # ── RAG retrieval ─────────────────────────────────────────────────────
     docs = await retriever.search_unified(query=task, workspace=workspace, top_k=8)

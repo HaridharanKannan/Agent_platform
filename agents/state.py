@@ -47,23 +47,32 @@ class AgentState(TypedDict, total=False):
     iteration_count: int
     next_agent: str         # routing hint
 
+<<<<<<< HEAD
     # CAE orchestrator results
     cae_plan: list           # list of SubTaskRecord dicts from cae_orchestrator
 
+=======
+>>>>>>> origin/main
     # User selections from chat UI
     preferred_agent: str    # "" | "researcher" | "coder" | "document_agent" | <custom agent_id>
     preferred_model: str    # "" | specific ollama model name
     custom_agent_id: str    # set when preferred_agent is a custom agent UUID
 
     # Per-user MCP credentials (loaded from session at login, used as x-user-id / x-api-key)
+<<<<<<< HEAD
     mcp_user_id:  str
     mcp_api_key:  str
     # Agent MCP identity sent as X-Agent-ID for per-agent tool whitelisting on MCP servers
     mcp_agent_id: str
+=======
+    mcp_user_id: str
+    mcp_api_key: str
+>>>>>>> origin/main
 
     # Memory context — loaded by memory_load_node, consumed by agents
     memory_context: dict    # {working, conversation, semantic, episodic, rag}
 
+<<<<<<< HEAD
     # LLM reasoning traces — collected by custom_agent_node, shown in chat UI
     agent_thoughts: List[str]
 
@@ -75,6 +84,8 @@ class AgentState(TypedDict, total=False):
     # Internal accumulator: tokens saved by memory compression (not user-facing)
     _budget_memory_saved: int
 
+=======
+>>>>>>> origin/main
 
 def initial_state(
     task: str,
@@ -115,10 +126,14 @@ def initial_state(
         custom_agent_id="",
         mcp_user_id="",
         mcp_api_key="",
+<<<<<<< HEAD
         mcp_agent_id="",
         memory_context={},
         budget_mode="OFF",
         tool_output_mode="FULL",
         budget_config={},
         _budget_memory_saved=0,
+=======
+        memory_context={},
+>>>>>>> origin/main
     )

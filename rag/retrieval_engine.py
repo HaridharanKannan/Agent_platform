@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+<<<<<<< HEAD
 import asyncio
+=======
+>>>>>>> origin/main
 import math
 import re
 import time
@@ -15,7 +18,15 @@ from config import BASE_DIR, settings
 from database.init_db import get_connection
 
 
+<<<<<<< HEAD
 from rag.chroma_client import get_chroma_client as _get_chroma_client_async
+=======
+def _chroma_client():
+    import chromadb
+    p = BASE_DIR / settings.storage.vectors
+    p.mkdir(parents=True, exist_ok=True)
+    return chromadb.PersistentClient(path=str(p))
+>>>>>>> origin/main
 
 
 def _bm25_tokenize(text: str) -> list[str]:
@@ -89,6 +100,7 @@ class RetrievalEngine:
             if not vecs:
                 return []
             q_vec  = vecs[0]
+<<<<<<< HEAD
             client = await _get_chroma_client_async()
             _name  = chroma_name
             _tk    = top_k
@@ -109,6 +121,20 @@ class RetrievalEngine:
             results = await asyncio.to_thread(_do_query)
             if results is None:
                 return []
+=======
+            client = _chroma_client()
+            col    = client.get_or_create_collection(
+                name=chroma_name, metadata={"hnsw:space": "cosine"}
+            )
+            count = col.count()
+            if count == 0:
+                return []
+            results = col.query(
+                query_embeddings=[q_vec],
+                n_results=min(top_k, count),
+                include=["documents", "metadatas", "distances"],
+            )
+>>>>>>> origin/main
             return self._format_results(results)
         except Exception as exc:
             logger.error(f"Dense retrieval error: {exc}")

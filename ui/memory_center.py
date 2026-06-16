@@ -20,6 +20,7 @@ def _require_auth():
     return True
 
 
+<<<<<<< HEAD
 # ── Contextual help helper ────────────────────────────────────────────────────
 
 def _help(title: str, steps: list[str], tips: list[str] | None = None) -> None:
@@ -67,6 +68,8 @@ def _help(title: str, steps: list[str], tips: list[str] | None = None) -> None:
         _hdr.on("click", _toggle)
 
 
+=======
+>>>>>>> origin/main
 # ──────────────────────────────────────────────────────────────────────────────
 # Overview tab
 # ──────────────────────────────────────────────────────────────────────────────
@@ -619,10 +622,17 @@ async def _tab_backup():
 
 @ui.page("/memory")
 async def memory_center_page():
+<<<<<<< HEAD
     from ui.dashboard import require_panel, nav_bar
     if not require_panel("memory"):
         return
 
+=======
+    if not _require_auth():
+        return
+
+    from ui.dashboard import nav_bar
+>>>>>>> origin/main
     nav_bar("memory")
 
     user_id = app.storage.user.get("user_id", 1)
@@ -633,6 +643,7 @@ async def memory_center_page():
             "text-sm text-gray-500 -mt-1"
         )
 
+<<<<<<< HEAD
         _help("Memory Center", [
             "The Memory Center shows all 8 layers of the agent's memory system.",
             "Working (L1): very short-lived scratch notes during a single conversation turn.",
@@ -647,6 +658,8 @@ async def memory_center_page():
             "Use the Backup & Restore tab before making large-scale changes to memory.",
         ])
 
+=======
+>>>>>>> origin/main
         with ui.tabs().classes("w-full") as tabs:
             t_overview  = ui.tab("overview",     label="Overview",     icon="dashboard")
             t_working   = ui.tab("working",      label="Working",      icon="bolt")

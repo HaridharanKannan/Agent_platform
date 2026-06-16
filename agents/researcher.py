@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+<<<<<<< HEAD
 import asyncio
+=======
+>>>>>>> origin/main
 from loguru import logger
 
 from agents.state import AgentState
@@ -21,6 +24,7 @@ async def researcher_node(state: AgentState) -> dict:
     mem_ctx   = state.get("memory_context") or {}
     logger.info(f"[Researcher] task='{task[:80]}'")
 
+<<<<<<< HEAD
     # ── Budget Mode context ───────────────────────────────────────────────
     from budget.config import BudgetMode, ToolOutputMode
     try:
@@ -29,6 +33,8 @@ async def researcher_node(state: AgentState) -> dict:
         budget_mode = BudgetMode.OFF
     budget_cfg  = state.get("budget_config") or {}
 
+=======
+>>>>>>> origin/main
     # ── Build personalised system prompt from memory context ─────────────
     from memory.user_profile import user_profile_memory
     from memory.shared_tasks import shared_task_repo
@@ -52,6 +58,7 @@ async def researcher_node(state: AgentState) -> dict:
         system_parts.append(dk_text)
 
     system_prompt = "\n\n".join(system_parts)
+<<<<<<< HEAD
     from agents.agent_definition import apply_training_overlay
     _agent_id = state.get("preferred_agent", "") or "researcher"
     system_prompt = await apply_training_overlay(_agent_id, system_prompt)
@@ -61,15 +68,20 @@ async def researcher_node(state: AgentState) -> dict:
         from budget.prompt_optimizer import optimize_prompt
         result = optimize_prompt(system_prompt, budget_mode, task=task)
         system_prompt = result["optimized_prompt"]
+=======
+>>>>>>> origin/main
 
     # ── RAG retrieval — all RAG Studio collections ────────────────────────
     docs = await retriever.search_unified(query=task, workspace=workspace)
 
+<<<<<<< HEAD
     rag_saved = 0
     if docs and budget_mode != BudgetMode.OFF and budget_cfg.get("knowledge_compression", True):
         from budget.knowledge_compressor import compress_rag_docs
         docs, rag_saved = compress_rag_docs(docs, budget_mode, task=task)
 
+=======
+>>>>>>> origin/main
     context_text = ""
     if docs:
         context_parts = []
@@ -90,6 +102,7 @@ async def researcher_node(state: AgentState) -> dict:
 
     model    = state.get("preferred_model") or model_router.route(task, hint="research")
     messages = [{"role": "user", "content": user_msg}]
+<<<<<<< HEAD
 
     from budget.token_counter import count_tokens
     tokens_before = count_tokens(system_prompt) + count_tokens(user_msg)
@@ -116,6 +129,10 @@ async def researcher_node(state: AgentState) -> dict:
                 pass
         asyncio.ensure_future(_save_metrics())
 
+=======
+    response = await ollama_client.chat(messages, model=model, system=system_prompt)
+
+>>>>>>> origin/main
     return {
         "research_results":    docs,
         "retrieved_documents": docs,

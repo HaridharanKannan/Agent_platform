@@ -22,6 +22,7 @@ def _require_auth():
     return True
 
 
+<<<<<<< HEAD
 # ── Contextual help helper ────────────────────────────────────────────────────
 
 def _help(title: str, steps: list[str], tips: list[str] | None = None) -> None:
@@ -69,6 +70,8 @@ def _help(title: str, steps: list[str], tips: list[str] | None = None) -> None:
         _hdr.on("click", _toggle)
 
 
+=======
+>>>>>>> origin/main
 # ── Shared helpers ────────────────────────────────────────────────────────────
 
 def _card_stat(label: str, value: str, icon: str, color: str = "blue"):
@@ -937,10 +940,16 @@ Use the **"Rich Documents with Images & Tables"** or **"Image Gallery"** templat
 # TAB: Collections
 # ─────────────────────────────────────────────────────────────────────────────
 
+<<<<<<< HEAD
 async def _tab_collections(user_id: int, role: str = "viewer"):
     from rag.collection_manager import collection_manager
     from rag.pipeline_manager import pipeline_manager
     _is_admin = role in ("admin", "super_admin")
+=======
+async def _tab_collections(user_id: int):
+    from rag.collection_manager import collection_manager
+    from rag.pipeline_manager import pipeline_manager
+>>>>>>> origin/main
 
     with ui.row().classes("items-center gap-2 mb-1"):
         _section("RAG Collections", "storage")
@@ -982,7 +991,11 @@ async def _tab_collections(user_id: int, role: str = "viewer"):
     coll_container = ui.column().classes("w-full gap-2")
 
     async def refresh_colls():
+<<<<<<< HEAD
         colls = await collection_manager.list(owner_id=user_id, role=role)
+=======
+        colls = await collection_manager.list(owner_id=user_id)
+>>>>>>> origin/main
         coll_container.clear()
         with coll_container:
             if not colls:
@@ -1031,6 +1044,7 @@ async def _tab_collections(user_id: int, role: str = "viewer"):
 
     await refresh_colls()
 
+<<<<<<< HEAD
     # ── Collection Access Management (admin only) ────────────────────────
     if _is_admin:
         ui.separator().classes("my-4")
@@ -1166,6 +1180,8 @@ async def _tab_collections(user_id: int, role: str = "viewer"):
 
         await _render_access_panel()
 
+=======
+>>>>>>> origin/main
 
 async def _collection_dialog(coll: dict, user_id: int):
     from rag.collection_manager import collection_manager
@@ -1954,7 +1970,11 @@ async def _tab_chunking():
                                 ui.badge(f"#{i}").props("color=blue rounded")
                                 ui.label(f"{len(c)} chars").classes("text-xs text-gray-400")
                             ui.label(c[:400] + ("…" if len(c) > 400 else "")
+<<<<<<< HEAD
                                       ).style("font-size:.8rem;white-space:pre-wrap;font-family:monospace;color:#111827;")
+=======
+                                      ).classes("text-sm whitespace-pre-wrap font-mono")
+>>>>>>> origin/main
                     if preview_result["total_chunks"] > 5:
                         ui.label(f"… and {preview_result['total_chunks'] - 5} more chunks"
                                   ).classes("text-gray-400 text-sm")
@@ -1971,12 +1991,20 @@ async def _tab_chunking():
 # TAB: Index Management
 # ─────────────────────────────────────────────────────────────────────────────
 
+<<<<<<< HEAD
 async def _tab_index(user_id: int, role: str = "viewer"):
+=======
+async def _tab_index(user_id: int):
+>>>>>>> origin/main
     from rag.collection_manager import collection_manager
 
     _section("Index Management", "hub")
 
+<<<<<<< HEAD
     colls = await collection_manager.list(owner_id=user_id, role=role)
+=======
+    colls = await collection_manager.list(owner_id=user_id)
+>>>>>>> origin/main
     if not colls:
         ui.label("No collections found.").classes("text-gray-400")
         return
@@ -2019,14 +2047,22 @@ async def _tab_index(user_id: int, role: str = "viewer"):
 # TAB: Retrieval Lab
 # ─────────────────────────────────────────────────────────────────────────────
 
+<<<<<<< HEAD
 async def _tab_retrieval_lab(user_id: int, role: str = "viewer"):
+=======
+async def _tab_retrieval_lab(user_id: int):
+>>>>>>> origin/main
     from rag.collection_manager import collection_manager
     from rag.reranker_engine import reranker_engine
     from rag.embedding_registry import embedding_registry
 
     _section("Retrieval Lab", "manage_search")
 
+<<<<<<< HEAD
     colls = await collection_manager.list(owner_id=user_id, role=role)
+=======
+    colls = await collection_manager.list(owner_id=user_id)
+>>>>>>> origin/main
     if not colls:
         ui.label("No collections. Create a collection and ingest documents first.").classes("text-orange-500")
         return
@@ -2181,11 +2217,15 @@ async def _tab_retrieval_lab(user_id: int, role: str = "viewer"):
                                 ui.label(f"Source: {h.get('source','?')}").classes("text-xs text-gray-400 ml-auto")
                                 ui.label(f"Chunk #{h.get('chunk_index',0)}").classes("text-xs text-gray-400")
                             with ui.expansion("Content", icon="text_snippet").classes("w-full"):
+<<<<<<< HEAD
                                 ui.label(h["content"]).style(
                                     "font-size:.8rem;white-space:pre-wrap;font-family:monospace;"
                                     "background:#f9fafb;color:#111827;padding:8px;"
                                     "border-radius:4px;display:block;width:100%;line-height:1.5;"
                                 )
+=======
+                                ui.label(h["content"]).classes("text-sm whitespace-pre-wrap font-mono bg-gray-50 text-gray-900 p-2 rounded w-full")
+>>>>>>> origin/main
 
             ui.button("Search", icon="search", on_click=run_search
                        ).classes("bg-blue-600 text-white w-full").props("dense")
@@ -2199,13 +2239,21 @@ async def _tab_retrieval_lab(user_id: int, role: str = "viewer"):
 # TAB: Reranking Lab
 # ─────────────────────────────────────────────────────────────────────────────
 
+<<<<<<< HEAD
 async def _tab_reranking_lab(user_id: int, role: str = "viewer"):
+=======
+async def _tab_reranking_lab(user_id: int):
+>>>>>>> origin/main
     from rag.collection_manager import collection_manager
     from rag.reranker_engine import reranker_engine
 
     _section("Reranking Lab — Before vs After", "compare_arrows")
 
+<<<<<<< HEAD
     colls = await collection_manager.list(owner_id=user_id, role=role)
+=======
+    colls = await collection_manager.list(owner_id=user_id)
+>>>>>>> origin/main
     if not colls:
         ui.label("No collections available.").classes("text-orange-500"); return
 
@@ -2244,7 +2292,11 @@ async def _tab_reranking_lab(user_id: int, role: str = "viewer"):
                                 ui.badge(f"#{h['rank']}").props("color=blue rounded")
                                 ui.label(f"{h.get('score', 0):.4f}").classes("text-sm font-mono text-blue-600")
                                 ui.label(h.get("source", "?")).classes("text-xs text-gray-400 ml-auto")
+<<<<<<< HEAD
                             ui.label(h["content"][:120] + "…").style("font-size:.75rem;color:#4b5563;")
+=======
+                            ui.label(h["content"][:120] + "…").classes("text-xs text-gray-600")
+>>>>>>> origin/main
 
         ui.notify(f"Reranked in {comp['latency_ms']}ms", type="positive")
 
@@ -2256,13 +2308,21 @@ async def _tab_reranking_lab(user_id: int, role: str = "viewer"):
 # TAB: Evaluation Center
 # ─────────────────────────────────────────────────────────────────────────────
 
+<<<<<<< HEAD
 async def _tab_evaluation(user_id: int, role: str = "viewer"):
+=======
+async def _tab_evaluation(user_id: int):
+>>>>>>> origin/main
     from rag.evaluator import rag_evaluator
     from rag.collection_manager import collection_manager
 
     _section("Evaluation Center", "fact_check")
 
+<<<<<<< HEAD
     colls    = await collection_manager.list(owner_id=user_id, role=role)
+=======
+    colls    = await collection_manager.list(owner_id=user_id)
+>>>>>>> origin/main
     coll_opts = {c["name"]: c["collection_id"] for c in colls}
     datasets = await rag_evaluator.list_datasets(owner_id=user_id)
 
@@ -2382,13 +2442,21 @@ async def _tab_evaluation(user_id: int, role: str = "viewer"):
 # TAB: Data Quality
 # ─────────────────────────────────────────────────────────────────────────────
 
+<<<<<<< HEAD
 async def _tab_data_quality(user_id: int, role: str = "viewer"):
+=======
+async def _tab_data_quality(user_id: int):
+>>>>>>> origin/main
     from rag.collection_manager import collection_manager
     from rag.data_quality import data_quality
 
     _section("Data Quality Center", "verified")
 
+<<<<<<< HEAD
     colls = await collection_manager.list(owner_id=user_id, role=role)
+=======
+    colls = await collection_manager.list(owner_id=user_id)
+>>>>>>> origin/main
     if not colls:
         ui.label("No collections found.").classes("text-gray-400"); return
 
@@ -2544,8 +2612,12 @@ async def _tab_cost():
 
 @ui.page("/rag")
 async def rag_studio_page():
+<<<<<<< HEAD
     from ui.dashboard import require_panel
     if not require_panel("rag"):
+=======
+    if not _require_auth():
+>>>>>>> origin/main
         return
 
     # Fix: dark-mode NiceGUI inherits white text everywhere.
@@ -2556,7 +2628,11 @@ async def rag_studio_page():
         .bg-blue-50, .bg-green-50, .bg-teal-50, .bg-orange-50,
         .bg-purple-50, .bg-pink-50, .bg-yellow-50,
         .bg-indigo-50, .bg-cyan-50 {
+<<<<<<< HEAD
             color: #111827 !important;
+=======
+            color: #111827 !important;   /* gray-900 */
+>>>>>>> origin/main
         }
         .bg-gray-50 *, .bg-gray-100 *,
         .bg-blue-50 *, .bg-green-50 *, .bg-teal-50 *, .bg-orange-50 *,
@@ -2564,6 +2640,7 @@ async def rag_studio_page():
         .bg-indigo-50 *, .bg-cyan-50 * {
             color: inherit;
         }
+<<<<<<< HEAD
         /* Explicit colour values — avoid 'revert' which resolves to white in dark mode */
         .text-gray-900 { color: #111827 !important; }
         .text-gray-800 { color: #1f2937 !important; }
@@ -2582,6 +2659,25 @@ async def rag_studio_page():
         .text-red-500   { color: #ef4444 !important; }
         .text-red-600   { color: #dc2626 !important; }
         .text-white     { color: #ffffff !important; }
+=======
+        /* Keep coloured labels/icons readable against their own colour class */
+        .text-blue-600, .text-blue-700,
+        .text-green-600, .text-green-700,
+        .text-teal-600, .text-teal-700,
+        .text-purple-600, .text-purple-700,
+        .text-orange-500, .text-orange-600,
+        .text-pink-600, .text-pink-700,
+        .text-red-500, .text-red-600,
+        .text-yellow-600, .text-yellow-700,
+        .text-indigo-600, .text-indigo-700,
+        .text-cyan-600, .text-cyan-700,
+        .text-gray-400, .text-gray-500,
+        .text-gray-600, .text-gray-700,
+        .text-gray-800, .text-gray-900,
+        .text-white {
+            color: revert !important;
+        }
+>>>>>>> origin/main
     """)
 
     from ui.dashboard import nav_bar
@@ -2594,7 +2690,10 @@ async def rag_studio_page():
         pass
 
     user_id = app.storage.user.get("user_id", 1)
+<<<<<<< HEAD
     _role   = app.storage.user.get("role", "viewer")
+=======
+>>>>>>> origin/main
 
     with ui.column().classes("w-full p-4 gap-2"):
         with ui.row().classes("items-center gap-3"):
@@ -2603,6 +2702,7 @@ async def rag_studio_page():
             ui.label("Production-Grade Retrieval Engineering Platform"
                       ).classes("text-sm text-gray-500 ml-2")
 
+<<<<<<< HEAD
         _help("RAG Studio — Knowledge Retrieval", [
             "RAG (Retrieval-Augmented Generation) lets agents search your documents for accurate answers.",
             "Step 1: Upload documents in the Documents page (/documents) — they are chunked and indexed automatically.",
@@ -2615,6 +2715,8 @@ async def rag_studio_page():
             "Re-index a collection after adding new documents to include them in search results.",
         ])
 
+=======
+>>>>>>> origin/main
         with ui.tabs().classes("w-full") as tabs:
             t_overview  = ui.tab("Overview",     icon="dashboard")
             t_pipelines = ui.tab("Pipelines",    icon="account_tree")
@@ -2635,12 +2737,17 @@ async def rag_studio_page():
             with ui.tab_panel(t_pipelines):
                 await _tab_pipelines(user_id)
             with ui.tab_panel(t_colls):
+<<<<<<< HEAD
                 await _tab_collections(user_id, _role)
+=======
+                await _tab_collections(user_id)
+>>>>>>> origin/main
             with ui.tab_panel(t_embed):
                 await _tab_embeddings()
             with ui.tab_panel(t_chunk):
                 await _tab_chunking()
             with ui.tab_panel(t_index):
+<<<<<<< HEAD
                 await _tab_index(user_id, _role)
             with ui.tab_panel(t_retrieval):
                 await _tab_retrieval_lab(user_id, _role)
@@ -2650,6 +2757,17 @@ async def rag_studio_page():
                 await _tab_evaluation(user_id, _role)
             with ui.tab_panel(t_dq):
                 await _tab_data_quality(user_id, _role)
+=======
+                await _tab_index(user_id)
+            with ui.tab_panel(t_retrieval):
+                await _tab_retrieval_lab(user_id)
+            with ui.tab_panel(t_rerank):
+                await _tab_reranking_lab(user_id)
+            with ui.tab_panel(t_eval):
+                await _tab_evaluation(user_id)
+            with ui.tab_panel(t_dq):
+                await _tab_data_quality(user_id)
+>>>>>>> origin/main
             with ui.tab_panel(t_mon):
                 await _tab_monitoring()
             with ui.tab_panel(t_cost):

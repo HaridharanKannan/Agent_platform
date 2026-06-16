@@ -253,8 +253,12 @@ svg .edge-arrow{fill:#4a5568}
 }
 .itab.active{color:var(--accent);border-bottom-color:var(--accent)}
 .itab:hover{color:var(--text-primary)}
+<<<<<<< HEAD
 #inspector-body{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column}
 #inspector-body.acfg-mode{padding:0}
+=======
+#inspector-body{flex:1;overflow-y:auto;padding:10px}
+>>>>>>> origin/main
 .no-sel{color:var(--text-dim);font-size:12px;text-align:center;padding-top:40px}
 .ifield{margin-bottom:12px}
 .ifield label{
@@ -416,10 +420,13 @@ svg .edge-arrow{fill:#4a5568}
 ::-webkit-scrollbar-thumb{background:#2d3748;border-radius:3px}
 ::-webkit-scrollbar-thumb:hover{background:#4a5568}
 
+<<<<<<< HEAD
 /* ── Embedded mode (no toolbar) ── */
 body.embedded #toolbar{display:none!important}
 body.embedded #app{height:100vh}
 
+=======
+>>>>>>> origin/main
 /* canvas toolbar */
 #canvas-toolbar{
   position:absolute;top:10px;left:50%;transform:translateX(-50%);
@@ -455,6 +462,7 @@ body.embedded #app{height:100vh}
   background:var(--bg-card);border:1px solid var(--border);border-radius:3px;
   padding:1px 5px;font-size:10px;font-family:monospace;color:var(--text-muted)
 }
+<<<<<<< HEAD
 
 /* ── Agent Config editor (inspector ⚙ Agent tab) ── */
 .acfg-section{
@@ -496,6 +504,11 @@ body.embedded #app{height:100vh}
 </head>
 <body>
 <script>if(new URLSearchParams(location.search).get('embedded')==='1')document.body.classList.add('embedded');</script>
+=======
+</style>
+</head>
+<body>
+>>>>>>> origin/main
 <div id="app">
 
 <!-- TOOLBAR -->
@@ -519,8 +532,11 @@ body.embedded #app{height:100vh}
   <button class="tb-btn" onclick="Studio.showImport()" title="Import">📥 Import</button>
   <button class="tb-btn" onclick="Studio.createVersion()" title="Save Version">🔖 Version</button>
   <div class="tb-sep"></div>
+<<<<<<< HEAD
   <button class="tb-btn" onclick="loadCAEWorkflow(true)" title="Reset canvas to CAE multi-agent workflow" style="border-color:#0e7490;color:#22d3ee">⚙ CAE Workflow</button>
   <div class="tb-sep"></div>
+=======
+>>>>>>> origin/main
   <span class="version-badge" id="version-badge">v1 · draft</span>
   <span id="status-bar">Ready</span>
 </div>
@@ -659,8 +675,12 @@ body.embedded #app{height:100vh}
     <div id="inspector-tabs">
       <div class="itab active" onclick="Inspector.switchTab('general')" data-itab="general">General</div>
       <div class="itab" onclick="Inspector.switchTab('config')" data-itab="config">Config</div>
+<<<<<<< HEAD
       <div class="itab" onclick="Inspector.switchTab('agent-cfg')" data-itab="agent-cfg" id="itab-agent-cfg" style="display:none;color:#22d3ee">⚙ Agent</div>
       <div class="itab" onclick="Inspector.switchTab('exec')" data-itab="exec">Exec</div>
+=======
+      <div class="itab" onclick="Inspector.switchTab('exec')" data-itab="exec">Execution</div>
+>>>>>>> origin/main
       <div class="itab" onclick="Inspector.switchTab('output')" data-itab="output">Output</div>
     </div>
     <div id="inspector-body">
@@ -746,6 +766,7 @@ const NODE_CATALOG = [
     {type:"code",     label:"Code",     icon:"📟", color:"#1a365d"},
     {type:"transform",label:"Transform",icon:"⚙",  color:"#1a365d"},
   ]},
+<<<<<<< HEAD
   {group:"CAE Agents",color:"#0e4d4d",types:[
     {type:"cae_assistant",      label:"CAE Assistant",      icon:"🎯", color:"#1e3a5f"},
     {type:"ansa_agent",         label:"ANSA Pre-processing", icon:"🔧", color:"#065666"},
@@ -757,6 +778,8 @@ const NODE_CATALOG = [
     {type:"model_study_agent",  label:"Model Study",         icon:"🔬", color:"#1d4044"},
     {type:"hpc_agent",          label:"HPC Infrastructure",  icon:"🖥", color:"#7c2d12"},
   ]},
+=======
+>>>>>>> origin/main
 ];
 
 const NODE_PORTS = {
@@ -807,6 +830,7 @@ const NODE_PORTS = {
   schedule_event:{in:[],out:["triggered"]},
   db_change:{in:[],out:["payload"]},
   custom_event:{in:[],out:["payload"]},
+<<<<<<< HEAD
   cae_assistant:{in:["input"],out:["result","error"]},
   ansa_agent:{in:["task"],out:["result","error"]},
   ansa_coder_agent:{in:["task"],out:["script","error"]},
@@ -816,6 +840,8 @@ const NODE_PORTS = {
   frontal_crash_expert:{in:["task"],out:["verdict","error"]},
   model_study_agent:{in:["task"],out:["study","error"]},
   hpc_agent:{in:["task"],out:["result","error"]},
+=======
+>>>>>>> origin/main
 };
 
 function getNodeDef(type){
@@ -1162,6 +1188,7 @@ const Nodes=(()=>{
       case'loop': return `max: ${cfg.max_iterations||10}`;
       case'webhook': return cfg.path||'';
       case'file_arrival': return cfg.path||'';
+<<<<<<< HEAD
       case'cae_assistant': return '🎯 Orchestrator → 7 specialists';
       case'ansa_agent': return '🔧 '+( cfg.description||'Pre-processing');
       case'ansa_coder_agent': return '💻 '+(cfg.description||'Scripting');
@@ -1171,6 +1198,8 @@ const Nodes=(()=>{
       case'frontal_crash_expert': return '💥 '+(cfg.description||'NCAP / IIHS');
       case'model_study_agent': return '🔬 '+(cfg.description||'DoE / Sensitivity');
       case'hpc_agent': return '🖥 '+(cfg.description||'HPC / SSH / Slurm');
+=======
+>>>>>>> origin/main
       default: return n.label||'';
     }
   }
@@ -1211,6 +1240,7 @@ const Nodes=(()=>{
   function defaultConfig(type){
     const defs={
       agent:{system_prompt:'You are a helpful AI assistant.',model:'',agent_id:'',temperature:0.7,on_error:'continue'},
+<<<<<<< HEAD
       cae_assistant:{agent_id:'cae_assistant',model:'',temperature:0.3,on_error:'continue',description:'CAE orchestrator — delegates to specialist agents'},
       ansa_agent:{agent_id:'ansa_agent',model:'',temperature:0.1,on_error:'continue',description:'ANSA pre-processing: geometry, meshing, connections, deck export'},
       ansa_coder_agent:{agent_id:'ansa_coder_agent',model:'',temperature:0.15,on_error:'continue',description:'ANSA Python/MPython scripting and batch automation'},
@@ -1220,6 +1250,8 @@ const Nodes=(()=>{
       frontal_crash_expert:{agent_id:'frontal_crash_expert',model:'',temperature:0.2,on_error:'continue',description:'Euro NCAP, IIHS, FMVSS 208 — frontal impact regulatory assessment'},
       model_study_agent:{agent_id:'model_study_agent',model:'',temperature:0.3,on_error:'continue',description:'Sensitivity analysis, DoE, model validation, robustness'},
       hpc_agent:{agent_id:'hpc_agent',model:'',temperature:0.1,on_error:'continue',description:'HPC/Linux/Cloud: SSH, Slurm/PBS/LSF job management, file transfer, GPU monitoring'},
+=======
+>>>>>>> origin/main
       planner_agent:{system_prompt:'Create a detailed step-by-step plan.',model:'',on_error:'continue'},
       research_agent:{system_prompt:'Research and synthesize information.',model:'',on_error:'continue'},
       developer_agent:{system_prompt:'Write clean, working code.',model:'',on_error:'continue'},
@@ -1385,7 +1417,11 @@ const Nodes=(()=>{
 
   return{renderAll,render,addNode,deleteNode,deleteSelected,toggleBreakpoint,
          updateSelectionClasses,setNodeStatus,clearNodeStatuses,autoLayout,
+<<<<<<< HEAD
          copySelected,pasteClipboard,getNodeSummary,defaultConfig};
+=======
+         copySelected,pasteClipboard,getNodeSummary};
+>>>>>>> origin/main
 })();
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -1428,11 +1464,15 @@ function renderAllEdges(){
     });
     // Visible path
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+<<<<<<< HEAD
     path.setAttribute('d',d);
     path.setAttribute('class','edge-path');
     path.setAttribute('fill','none');
     path.setAttribute('stroke','#4a5568');
     path.setAttribute('stroke-width','2');
+=======
+    path.setAttribute('d',d);path.className='edge-path';
+>>>>>>> origin/main
     path.setAttribute('marker-end','url(#arrowhead)');
     path.setAttribute('pointer-events','none');
     g.appendChild(hit);g.appendChild(path);
@@ -1445,7 +1485,11 @@ function renderAllEdges(){
       bg.setAttribute('pointer-events','none');
       const txt=document.createElementNS('http://www.w3.org/2000/svg','text');
       txt.setAttribute('x',mx);txt.setAttribute('y',my+1);
+<<<<<<< HEAD
       txt.setAttribute('class','edge-label');txt.setAttribute('text-anchor','middle');
+=======
+      txt.className='edge-label';txt.setAttribute('text-anchor','middle');
+>>>>>>> origin/main
       txt.setAttribute('pointer-events','none');
       txt.textContent=e.label.length>10?e.label.slice(0,10)+'…':e.label;
       g.appendChild(bg);g.appendChild(txt);
@@ -1463,7 +1507,11 @@ function onPortDown(e){
     previewPath=document.createElementNS('http://www.w3.org/2000/svg','path');
     previewPath.setAttribute('fill','none');previewPath.setAttribute('stroke','#63b3ed');
     previewPath.setAttribute('stroke-width','2');previewPath.setAttribute('stroke-dasharray','6,3');
+<<<<<<< HEAD
     previewPath.setAttribute('class','edge-preview');
+=======
+    previewPath.className='edge-preview';
+>>>>>>> origin/main
     svgEl().appendChild(previewPath);
     const onMove=ev=>{
       if(!connectingFrom||!previewPath) return;
@@ -1567,6 +1615,7 @@ const Palette=(()=>{
 // ════════════════════════════════════════════════════════════════════════════
 // INSPECTOR PANEL
 // ════════════════════════════════════════════════════════════════════════════
+<<<<<<< HEAD
 const CAE_AGENT_TYPES=new Set([
   'cae_assistant','ansa_agent','ansa_coder_agent','animator_agent',
   'correlation_agent','rear_crash_expert','frontal_crash_expert',
@@ -1576,15 +1625,23 @@ const CAE_AGENT_TYPES=new Set([
 const Inspector=(()=>{
   let currentNode=null;
   let _acfgData=null; // full agent definition fetched from API
+=======
+const Inspector=(()=>{
+  let currentNode=null;
+>>>>>>> origin/main
 
   function switchTab(t){
     currentInspectorTab=t;
     document.querySelectorAll('.itab').forEach(x=>x.classList.toggle('active',x.dataset.itab===t));
+<<<<<<< HEAD
     document.getElementById('inspector-body')?.classList.toggle('acfg-mode', t==='agent-cfg');
+=======
+>>>>>>> origin/main
     if(currentNode) show(currentNode);
     else clear();
   }
 
+<<<<<<< HEAD
   function _showAgentTab(node){
     const tabEl=document.getElementById('itab-agent-cfg');
     if(tabEl) tabEl.style.display=CAE_AGENT_TYPES.has(node.type)?'':'none';
@@ -1604,6 +1661,14 @@ const Inspector=(()=>{
     if(tab==='general') body.innerHTML=buildGeneral(n);
     else if(tab==='config') body.innerHTML=buildConfig(n);
     else if(tab==='agent-cfg'){ body.innerHTML='<div class="acfg-loading">⏳ Loading agent config…</div>'; loadAgentCfg(n); return; }
+=======
+  function show(n){
+    currentNode=n;
+    const body=document.getElementById('inspector-body');
+    const tab=currentInspectorTab;
+    if(tab==='general') body.innerHTML=buildGeneral(n);
+    else if(tab==='config') body.innerHTML=buildConfig(n);
+>>>>>>> origin/main
     else if(tab==='exec') body.innerHTML=buildExec(n);
     else if(tab==='output') body.innerHTML=buildOutput(n);
     populateSelects(n);
@@ -1611,11 +1676,15 @@ const Inspector=(()=>{
 
   function clear(){
     currentNode=null;
+<<<<<<< HEAD
     const body=document.getElementById('inspector-body');
     body.classList.remove('acfg-mode');
     body.innerHTML='<p class="no-sel">Select a node to inspect it</p>';
     const tabEl=document.getElementById('itab-agent-cfg');
     if(tabEl) tabEl.style.display='none';
+=======
+    document.getElementById('inspector-body').innerHTML='<p class="no-sel">Select a node to inspect it</p>';
+>>>>>>> origin/main
   }
 
   function buildGeneral(n){
@@ -1824,6 +1893,7 @@ const Inspector=(()=>{
         fields=`<div class="ifield"><label>Note Text</label>
           <textarea id="ip-text" style="min-height:120px">${esc(c.text||'')}</textarea></div>`;
         break;
+<<<<<<< HEAD
       case'cae_assistant':case'ansa_agent':case'ansa_coder_agent':case'animator_agent':
       case'correlation_agent':case'rear_crash_expert':case'frontal_crash_expert':
       case'model_study_agent':case'hpc_agent':{
@@ -1865,6 +1935,8 @@ const Inspector=(()=>{
             <textarea id="ip-note" style="min-height:50px">${esc(n.note||'')}</textarea></div>`;
         break;
       }
+=======
+>>>>>>> origin/main
       default: fields='<p style="font-size:12px;color:var(--text-muted)">No configuration for this node type.</p>';
     }
     return`${fields}<div style="margin-top:12px"><button class="isave-btn" onclick="Inspector.save()">Save Config</button></div>`;
@@ -1996,11 +2068,14 @@ const Inspector=(()=>{
       planner_agent:'system_prompt,model',research_agent:'system_prompt,model',
       developer_agent:'system_prompt,model',reviewer_agent:'system_prompt,model',
       architect_agent:'system_prompt,model',custom_agent:'system_prompt,model,agent_id',
+<<<<<<< HEAD
       cae_assistant:'model,temperature',ansa_agent:'model,temperature',
       ansa_coder_agent:'model,temperature',animator_agent:'model,temperature',
       correlation_agent:'model,temperature',rear_crash_expert:'model,temperature',
       frontal_crash_expert:'model,temperature',model_study_agent:'model,temperature',
       hpc_agent:'model,temperature',
+=======
+>>>>>>> origin/main
       llm:'system_prompt,model,temperature',
       code:'code',python_tool:'code',custom_tool:'code',transform:'transform',
       api_tool:'url,method,headers,body,timeout',
@@ -2041,6 +2116,7 @@ const Inspector=(()=>{
     notify('Config saved','ok');
   }
 
+<<<<<<< HEAD
   // ── Agent Config tab: load + render ──────────────────────────────────
   async function loadAgentCfg(n){
     const agentId=n.type; // CAE agent type === agent_id
@@ -2300,6 +2376,9 @@ ${_sec('guardrails','Guardrails & Safety','🛡',`
 
   return{switchTab,show,clear,save,updateLabel,updateColor,populateSelects,onMcpChange,
          saveAgentCfg,refreshAgentCfg,_toggleSec,_syncCat};
+=======
+  return{switchTab,show,clear,save,updateLabel,updateColor,populateSelects,onMcpChange};
+>>>>>>> origin/main
 })();
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -2501,6 +2580,7 @@ const TemplatesMgr=(()=>{
 })();
 
 // ════════════════════════════════════════════════════════════════════════════
+<<<<<<< HEAD
 // CAE WORKFLOW LOADER
 // ════════════════════════════════════════════════════════════════════════════
 const CAE_WF_ID = 'wf-cae-default';
@@ -2569,6 +2649,8 @@ async function loadCAEWorkflow(askConfirm=false){
 }
 
 // ════════════════════════════════════════════════════════════════════════════
+=======
+>>>>>>> origin/main
 // VARIABLES MANAGER
 // ════════════════════════════════════════════════════════════════════════════
 const VarsMgr=(()=>{
@@ -2840,11 +2922,16 @@ function fromJSON(data){
     collapsed:n.collapsed||false,note:n.note||'',
   }));
   edges=(data.edges||[]).map(e=>({
+<<<<<<< HEAD
     id:e.id,source:e.source,
     // Handle both camelCase (JS) and snake_case (Python API serialization)
     sourceHandle:e.sourceHandle||e.source_handle||'output',
     target:e.target,
     targetHandle:e.targetHandle||e.target_handle||'input',
+=======
+    id:e.id,source:e.source,sourceHandle:e.sourceHandle||'output',
+    target:e.target,targetHandle:e.targetHandle||'input',
+>>>>>>> origin/main
     label:e.label||'',condition:e.condition||'',
   }));
   if(data.viewport){Canvas.setPan({x:data.viewport.x||0,y:data.viewport.y||0});Canvas.setScale(data.viewport.scale||1);}
@@ -2898,6 +2985,7 @@ const Studio=(()=>{
   }
 
   function newWorkflow(){
+<<<<<<< HEAD
     if(!confirm('Create a blank workflow? (The CAE workflow is saved in the library — use Load to get it back.)')) return;
     nodes=[];
     edges=[];
@@ -2907,6 +2995,18 @@ const Studio=(()=>{
     Nodes.renderAll(); Nodes.clearNodeStatuses(); Inspector.clear();
     setTimeout(Canvas.fitView,60);
     setStatus('Blank canvas — drag node types from the palette to get started');
+=======
+    if(!confirm('Start a new workflow? Unsaved changes will be lost.')) return;
+    nodes=[{id:'n-start',type:'start',label:'Start',x:100,y:220,config:{},color:'',group_id:'',collapsed:false,note:''},
+           {id:'n-end',type:'end',label:'End',x:560,y:220,config:{},color:'',group_id:'',collapsed:false,note:''}];
+    edges=[{id:'e-start',source:'n-start',sourceHandle:'output',target:'n-end',targetHandle:'input',label:'',condition:''}];
+    currentWorkflowId=null; undoStack.length=0; redoStack.length=0;
+    document.getElementById('wf-name').value='My Workflow';
+    document.getElementById('version-badge').textContent='v1 · draft';
+    Nodes.renderAll(); Nodes.clearNodeStatuses(); Inspector.clear();
+    setTimeout(Canvas.fitView,60);
+    setStatus('New workflow');
+>>>>>>> origin/main
   }
 
   async function saveWorkflow(){
@@ -3115,6 +3215,7 @@ const Studio=(()=>{
     await VersionsMgr.createVersion();
   }
 
+<<<<<<< HEAD
   function loadGraph(data){
     fromJSON({nodes:data.nodes||[],edges:data.edges||[]});
     if(data.name) document.getElementById('wf-name').value=data.name;
@@ -3126,6 +3227,11 @@ const Studio=(()=>{
   return{switchTab,newWorkflow,saveWorkflow,showLoad,loadWorkflow,runWorkflow,
          toggleDebug,highlightNode,addStickyNote,updateStickyNote,
          showExport,showImport,doImport,createVersion,loadGraph};
+=======
+  return{switchTab,newWorkflow,saveWorkflow,showLoad,loadWorkflow,runWorkflow,
+         toggleDebug,highlightNode,addStickyNote,updateStickyNote,
+         showExport,showImport,doImport,createVersion};
+>>>>>>> origin/main
 })();
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -3256,11 +3362,30 @@ document.addEventListener('DOMContentLoaded',async()=>{
   try{
     Canvas.initPanZoom();
     Palette.build();
+<<<<<<< HEAD
     await loadMeta();
     // Load CAE workflow from DB (or generate + save on first run)
     await loadCAEWorkflow(false);
     TemplatesMgr.load();
     setStatus('CAE Multi-Agent Workflow Studio — select a node to inspect or edit its configuration');
+=======
+    // Default starter workflow
+    nodes=[
+      {id:'n-start',type:'start',label:'Start',x:80,y:200,config:{},color:'',group_id:'',collapsed:false,note:''},
+      {id:'n-agent',type:'agent',label:'AI Agent',x:320,y:200,config:{system_prompt:'You are a helpful AI assistant.',model:'',agent_id:'',temperature:0.7},color:'',group_id:'',collapsed:false,note:''},
+      {id:'n-end',type:'end',label:'End',x:570,y:200,config:{},color:'',group_id:'',collapsed:false,note:''},
+    ];
+    edges=[
+      {id:'e-1',source:'n-start',sourceHandle:'output',target:'n-agent',targetHandle:'input',label:'',condition:''},
+      {id:'e-2',source:'n-agent',sourceHandle:'output',target:'n-end',targetHandle:'input',label:'',condition:''},
+    ];
+    Nodes.renderAll();
+    setTimeout(Canvas.fitView,80);
+    await loadMeta();
+    TemplatesMgr.load();
+    setStatus('Enterprise Workflow Studio ready — drag nodes from the left panel');
+    notify('Enterprise Workflow Studio loaded','ok');
+>>>>>>> origin/main
   }catch(err){
     console.error('Studio init error:',err);
     setStatus('Init error: '+err.message);
@@ -3282,6 +3407,7 @@ def _require_auth():
 
 @ui.page("/workflow-studio")
 async def workflow_studio_page():
+<<<<<<< HEAD
     """Embedded workflow studio inside nav bar (accessible directly too)."""
     from ui.dashboard import require_panel, nav_bar
     if not require_panel("workflows"):
@@ -3317,6 +3443,11 @@ async def workflow_studio_page():
 })();
 </script>
 """)
+=======
+    if not _require_auth():
+        return
+    ui.navigate.to("/workflow-studio-editor")
+>>>>>>> origin/main
 
 
 # ─── FastAPI routes ────────────────────────────────────────────────────────────

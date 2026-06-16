@@ -9,8 +9,11 @@ This is used by:
 
 from __future__ import annotations
 
+<<<<<<< HEAD
 import asyncio
 import time
+=======
+>>>>>>> origin/main
 from typing import AsyncGenerator, Optional
 
 from loguru import logger
@@ -19,9 +22,12 @@ from agents.agent_definition import AgentDefinition, load_agent_definition
 from agents.state import AgentState
 from memory.short_term import ShortTermMemory
 
+<<<<<<< HEAD
 # Per-session short-term memory registry (in-process, lives for server lifetime)
 _short_term_sessions: dict[str, ShortTermMemory] = {}
 
+=======
+>>>>>>> origin/main
 
 class CustomAgentExecutor:
     """
@@ -40,9 +46,13 @@ class CustomAgentExecutor:
         from mcp.registry import mcp_registry
 
         system_prompt = defn.build_system_prompt()
+<<<<<<< HEAD
         from agents.agent_definition import apply_training_overlay
         system_prompt = await apply_training_overlay(defn.agent_id, system_prompt)
         model = session_ctx.get("preferred_model") or defn.model or None
+=======
+        model = defn.model or None
+>>>>>>> origin/main
 
         # ── Block 6: Memory — load relevant context ──────────────────
         memory_ctx = await self._load_memory(defn, task, session_ctx)
@@ -55,11 +65,16 @@ class CustomAgentExecutor:
             return rejection
 
         # ── Build messages ────────────────────────────────────────────
+<<<<<<< HEAD
         # Prepend caller identity to the task message (not the system prompt)
         # so the agent knows who it is talking to without mixing it into the
         # agent's domain knowledge.
         messages: list[dict] = list(history or [])
         messages.append({"role": "user", "content": _prepend_user_ctx(task, session_ctx)})
+=======
+        messages: list[dict] = list(history or [])
+        messages.append({"role": "user", "content": task})
+>>>>>>> origin/main
 
         # ── Block 3: Tools — execute tool calls if model requests ─────
         # For now: inject tool descriptions into system prompt and run one LLM turn.
@@ -84,7 +99,10 @@ class CustomAgentExecutor:
         task: str,
         session_ctx: dict,
         history: Optional[list[dict]] = None,
+<<<<<<< HEAD
         emit=None,  # callable(str) — pushes live status via LangGraph stream writer
+=======
+>>>>>>> origin/main
     ) -> AsyncGenerator[dict, None]:
         """
         ReAct loop — unified platform + MCP tool calling.
@@ -104,6 +122,7 @@ class CustomAgentExecutor:
         from mcp.registry import mcp_registry
 
         system_prompt = defn.build_system_prompt()
+<<<<<<< HEAD
         from agents.agent_definition import apply_training_overlay
         system_prompt = await apply_training_overlay(defn.agent_id, system_prompt)
         # Chat UI preferred_model overrides the agent definition's default model.
@@ -136,24 +155,37 @@ class CustomAgentExecutor:
             "platform will display an interactive form automatically.\n\n"
         ) + system_prompt
 
+=======
+        model = defn.model or None
+        role = session_ctx.get("role", "viewer")
+        workspace = session_ctx.get("workspace", "default")
+
+>>>>>>> origin/main
         # Block 6: Memory
         memory_ctx = await self._load_memory(defn, task, session_ctx)
         if memory_ctx:
             system_prompt += "\n\n" + memory_ctx
 
+<<<<<<< HEAD
         # ── Budget: compress system prompt (context compression) ──────────
         if _budget_mode != BudgetMode.OFF and _budget_cfg.get("context_compression", True):
             from budget.prompt_optimizer import optimize_prompt
             _opt = optimize_prompt(system_prompt, _budget_mode, task=task)
             system_prompt = _opt["optimized_prompt"]
 
+=======
+>>>>>>> origin/main
         # Block 5: Guardrails
         rejection = self._check_guardrails(defn, task)
         if rejection:
             yield {"type": "final", "content": rejection}
             return
 
+<<<<<<< HEAD
         # ── Build unified tool map via Discovery Engine ───────────────────
+=======
+        # ── Build unified tool map ────────────────────────────────────────
+>>>>>>> origin/main
         # tool_schemas  : list of Ollama function schemas
         # tool_exec_map : tool_name → async callable(args: dict) → str
         # tool_desc_lines: human-readable lines for system prompt
@@ -161,6 +193,7 @@ class CustomAgentExecutor:
         tool_exec_map: dict[str, any] = {}
         tool_desc_lines: list[str] = []
 
+<<<<<<< HEAD
         from tools.discovery import tool_discovery_engine
 
         def _st(msg: str) -> None:
@@ -189,6 +222,13 @@ class CustomAgentExecutor:
             if tdef.tool_type == ToolType.MCP:
                 continue  # MCP tools handled below
             tname = tdef.name
+=======
+        # 1. Platform tools
+        for tname in defn.tools_config.platform_tools:
+            tdef = tool_registry.get(tname)
+            if not tdef or not tool_registry.can_use(role, tname):
+                continue
+>>>>>>> origin/main
             tool_schemas.append(tdef.to_ollama_schema())
             params = _param_names(tdef)
             tool_desc_lines.append(f"  • {tname}({', '.join(params)}): {tdef.description}")
@@ -197,6 +237,7 @@ class CustomAgentExecutor:
                 async def _exec(args):
                     if name.startswith("fs_") and "workspace" not in args:
                         args["workspace"] = workspace
+<<<<<<< HEAD
                     raw = await _exec_tool(tool_registry, name, r, args)
                     if _budget_mode != BudgetMode.OFF:
                         from budget.tool_output_controller import control_tool_output
@@ -210,10 +251,14 @@ class CustomAgentExecutor:
                         )
                         _tool_saved_total += saved
                     return raw
+=======
+                    return await _exec_tool(tool_registry, name, r, args)
+>>>>>>> origin/main
                 return _exec
 
             tool_exec_map[tname] = _make_platform_exec(tname, role)
 
+<<<<<<< HEAD
         # 2. MCP server tools — with timeout so a slow/down server doesn't block startup
         _st("Discovering MCP tools…")
         try:
@@ -286,6 +331,69 @@ class CustomAgentExecutor:
             f"[run_agentic] model={model or 'default'} "
             f"discovered={len(discovered)} "
             f"mcp_tools={len(mcp_tools)} "
+=======
+        # 2. MCP server tools — load from every checked MCP server
+        for server_id in (defn.tools_config.mcp_servers or []):
+            cached = await mcp_registry.get_cached_tools(server_id)
+
+            # If cache is empty try connecting now (server may not have been
+            # connected at startup, or tools were never fetched)
+            if not cached:
+                logger.info(f"[run_agentic] MCP {server_id}: no cache, connecting…")
+                ok, err = await mcp_registry.connect(server_id)
+                if ok:
+                    cached = await mcp_registry.get_cached_tools(server_id)
+                else:
+                    logger.warning(f"[run_agentic] MCP {server_id} connect failed: {err}")
+
+            if not cached:
+                logger.warning(f"[run_agentic] MCP {server_id}: no tools found")
+                continue
+
+            server_info = await mcp_registry.get_server(server_id)
+            server_name = (server_info or {}).get("name", server_id[:8])
+            logger.debug(f"[run_agentic] MCP {server_name}: {len(cached)} tool(s)")
+
+            for tool_dict in cached:
+                mcp_name = tool_dict["name"]
+                mcp_desc = tool_dict.get("description", "")
+                # MCP input_schema is already a valid JSON Schema object
+                mcp_params = tool_dict.get("input_schema") or {"type": "object", "properties": {}, "required": []}
+
+                # Ollama schema — keep the original MCP tool name (no prefix)
+                tool_schemas.append({
+                    "type": "function",
+                    "function": {
+                        "name": mcp_name,
+                        "description": f"[{server_name}] {mcp_desc}",
+                        "parameters": mcp_params,
+                    },
+                })
+
+                # Describe in system prompt
+                props = list(mcp_params.get("properties", {}).keys())
+                tool_desc_lines.append(
+                    f"  • {mcp_name}({', '.join(props)}): [{server_name}] {mcp_desc}"
+                )
+
+                # Executor: route through MCP registry with the caller's identity
+                def _make_mcp_exec(sid, tname, uid):
+                    async def _exec(args):
+                        result = await mcp_registry.call_tool(
+                            sid, tname, args, caller_user_id=uid
+                        )
+                        return str(result)[:1000]
+                    return _exec
+
+                tool_exec_map[mcp_name] = _make_mcp_exec(
+                    server_id, mcp_name, session_ctx.get("user_id", 0)
+                )
+
+        logger.info(
+            f"[run_agentic] model={model or 'default'} "
+            f"platform_tools={list(defn.tools_config.platform_tools)} "
+            f"mcp_servers={list(defn.tools_config.mcp_servers or [])} "
+>>>>>>> origin/main
             f"resolved_tools({len(tool_exec_map)})={list(tool_exec_map.keys())[:10]}{'…' if len(tool_exec_map)>10 else ''} "
             f"task='{task[:80]}'"
         )
@@ -294,6 +402,7 @@ class CustomAgentExecutor:
             logger.warning(
                 "[run_agentic] No tools resolved — agent will respond from knowledge only. "
                 "Check: (1) MCP server is connected in MCP Manager, "
+<<<<<<< HEAD
                 "(2) platform_tools are checked in Agent Builder Tab 3, "
                 "(3) Tool category is not blocked in agent config."
             )
@@ -308,6 +417,34 @@ class CustomAgentExecutor:
                     tool_desc_lines[:] = [l for l in tool_desc_lines if not l.strip().startswith(f"• {mpk}")]
                     logger.debug(f"[run_agentic] deduped {mpk} → {bare_name}")
 
+=======
+                "(2) platform_tools are checked in Agent Builder Tab 3."
+            )
+        else:
+            # ── Deduplicate: if mcp_<id>_<name> AND <name> both exist, keep only <name>
+            mcp_prefix_keys = [k for k in tool_exec_map if k.startswith("mcp_") and "_" in k[4:]]
+            for mpk in mcp_prefix_keys:
+                # mcp_73f8bed6_ansa_custom_ImportPamCrash → ansa_custom_ImportPamCrash
+                bare_name = "_".join(mpk.split("_")[2:])  # strip mcp_<id8>_
+                if bare_name in tool_exec_map:
+                    del tool_exec_map[mpk]
+                    tool_schemas[:] = [s for s in tool_schemas if s.get("function",{}).get("name") != mpk]
+                    tool_desc_lines[:] = [l for l in tool_desc_lines if not l.strip().startswith(f"• {mpk}")]
+                    logger.debug(f"[run_agentic] deduped {mpk} → {bare_name}")
+
+            # ── Trim to MAX_TOOLS most relevant tools ─────────────────────
+            # Small models (< 7B) fail with 300+ tools — they reason instead of calling.
+            MAX_TOOLS = 20
+            if len(tool_exec_map) > MAX_TOOLS:
+                tool_schemas, tool_exec_map, tool_desc_lines = _top_relevant_tools(
+                    task, tool_schemas, tool_exec_map, tool_desc_lines, MAX_TOOLS
+                )
+                logger.info(
+                    f"[run_agentic] trimmed to {len(tool_exec_map)} relevant tools: "
+                    f"{list(tool_exec_map.keys())}"
+                )
+
+>>>>>>> origin/main
         # ── Inject XML-tag instructions (fallback for any model) ──────────
         if tool_exec_map:
             system_prompt += f"""
@@ -315,6 +452,7 @@ class CustomAgentExecutor:
 You have access to the following tools:
 {chr(10).join(tool_desc_lines)}
 
+<<<<<<< HEAD
 CRITICAL RULE — missing parameters:
 - NEVER ask the user for missing tool parameters in your text response.
 - ALWAYS call the tool immediately, even when you do not know some required parameters.
@@ -383,6 +521,35 @@ Use the result to continue reasoning. When fully done, write your final answer a
                 )
             else:
                 content = _result
+=======
+To call a tool, output EXACTLY this XML block — one block per call:
+<tool_use>
+<name>tool_name_here</name>
+<arguments>{{"param": "value"}}</arguments>
+</tool_use>
+
+After each <tool_use> block you will receive a <tool_result> with the output.
+Use the result to continue. When done, write your final answer as plain text with NO XML tags.
+"""
+
+        messages: list[dict] = list(history or [])
+        messages.append({"role": "user", "content": task})
+
+        last_content = ""
+        for iteration in range(defn.max_iterations):
+            if tool_schemas:
+                api_result = await ollama_client.chat_with_tools(
+                    messages, tools=tool_schemas, model=model,
+                    system=system_prompt, temperature=defn.temperature,
+                )
+                content = api_result["content"]
+                native_calls = api_result["tool_calls"]
+            else:
+                content = await ollama_client.chat(
+                    messages, model=model, system=system_prompt,
+                    temperature=defn.temperature,
+                )
+>>>>>>> origin/main
                 native_calls = []
 
             last_content = content
@@ -405,6 +572,7 @@ Use the result to continue reasoning. When fully done, write your final answer a
                     fn = tc.get("function", {})
                     tname = fn.get("name", "")
                     targs = fn.get("arguments", {})
+<<<<<<< HEAD
                     if not isinstance(targs, dict):
                         targs = {}
                     yield {"type": "tool_call", "content": f"{tname}({targs})"}
@@ -438,6 +606,11 @@ Use the result to continue reasoning. When fully done, write your final answer a
                         obs = await executor(targs)
                     else:
                         obs = f"[Error: unknown tool '{tname}']"
+=======
+                    yield {"type": "tool_call", "content": f"{tname}({targs})"}
+                    executor = tool_exec_map.get(tname)
+                    obs = await executor(targs) if executor else f"[Error: unknown tool '{tname}']"
+>>>>>>> origin/main
                     yield {"type": "observation", "content": obs}
                     messages.append({"role": "tool", "content": obs})
                 continue
@@ -453,6 +626,7 @@ Use the result to continue reasoning. When fully done, write your final answer a
                     yield {"type": "thought", "content": thought}
                 messages.append({"role": "assistant", "content": content})
                 for tname, targs in xml_calls:
+<<<<<<< HEAD
                     if not isinstance(targs, dict):
                         targs = {}
                     yield {"type": "tool_call", "content": f"{tname}({targs})"}
@@ -486,6 +660,11 @@ Use the result to continue reasoning. When fully done, write your final answer a
                         obs = await executor(targs)
                     else:
                         obs = f"[Error: unknown tool '{tname}']"
+=======
+                    yield {"type": "tool_call", "content": f"{tname}({targs})"}
+                    executor = tool_exec_map.get(tname)
+                    obs = await executor(targs) if executor else f"[Error: unknown tool '{tname}']"
+>>>>>>> origin/main
                     yield {"type": "observation", "content": obs}
                     messages.append({
                         "role": "user",
@@ -494,6 +673,7 @@ Use the result to continue reasoning. When fully done, write your final answer a
                 continue
 
             # ── Final answer — no tool calls ──────────────────────────────
+<<<<<<< HEAD
             # Strip think-blocks. If the entire response was inside <think>...</think>
             # (common with qwen3/deepseek-r1 thinking models) ask the model once more
             # for a plain-text answer. Never fall back to the raw think-tagged content.
@@ -505,6 +685,18 @@ Use the result to continue reasoning. When fully done, write your final answer a
                     "content": (
                         "Please provide your answer as plain text in English. "
                         "Do not use <think> tags — write only the final response."
+=======
+            # Strip think-blocks; if content is empty after tools ran,
+            # ask the model once more for a plain-text summary.
+            visible = _strip_think(content)
+            if not visible and iteration > 0:
+                logger.info("[run_agentic] empty content after tool use — requesting summary")
+                summary_msgs = list(messages) + [{
+                    "role": "user",
+                    "content": (
+                        "Please provide a concise plain-text summary of what was "
+                        "accomplished based on the tool results above."
+>>>>>>> origin/main
                     ),
                 }]
                 summary = await ollama_client.chat(
@@ -513,6 +705,7 @@ Use the result to continue reasoning. When fully done, write your final answer a
                 )
                 visible = _strip_think(summary) or summary or "Task completed."
 
+<<<<<<< HEAD
             final_text = visible or "Done."
             # Guard against the model reporting success when a tool actually failed.
             # qwen3 with think:false sometimes ignores [Tool Error] in observations.
@@ -553,6 +746,15 @@ Use the result to continue reasoning. When fully done, write your final answer a
             )
             final_text = f"The tool execution failed:\n\n{_terr}"
         yield {"type": "final", "content": final_text, "tokens": _total_tokens}
+=======
+            final_text = visible or content or "Done."
+            yield {"type": "final", "content": final_text}
+            await self._save_memory(defn, task, final_text, session_ctx)
+            return
+
+        visible_last = _strip_think(last_content)
+        yield {"type": "final", "content": visible_last or last_content or "Max iterations reached."}
+>>>>>>> origin/main
 
     # ── Block 5: Guardrails helpers ───────────────────────────────────────
 
@@ -597,6 +799,7 @@ Use the result to continue reasoning. When fully done, write your final answer a
     async def _load_memory(self, defn: AgentDefinition, task: str, ctx: dict) -> str:
         mc = defn.memory_config
         user_id = ctx.get("user_id", 0)
+<<<<<<< HEAD
         session_id = ctx.get("session_id", "") or ctx.get("thread_id", "")
         parts: list[str] = []
 
@@ -624,6 +827,12 @@ Use the result to continue reasoning. When fully done, write your final answer a
                 if plines:
                     parts.append("[User profile] " + ", ".join(plines))
             # Load any explicitly configured keys
+=======
+        parts: list[str] = []
+
+        if mc.long_term and mc.long_term_keys:
+            from memory.long_term import long_term_memory
+>>>>>>> origin/main
             for key in mc.long_term_keys:
                 val = await long_term_memory.load_memory(user_id, key)
                 if val:
@@ -642,6 +851,7 @@ Use the result to continue reasoning. When fully done, write your final answer a
         self, defn: AgentDefinition, task: str, response: str, ctx: dict
     ) -> None:
         mc = defn.memory_config
+<<<<<<< HEAD
         user_id    = ctx.get("user_id", 0)
         session_id = ctx.get("session_id", "") or ctx.get("thread_id", "")
         username   = ctx.get("username", "")
@@ -664,6 +874,9 @@ Use the result to continue reasoning. When fully done, write your final answer a
             stm = _short_term_sessions[session_id]
             stm.add("user", task[:1000])
             stm.add("assistant", response[:1000])
+=======
+        user_id = ctx.get("user_id", 0)
+>>>>>>> origin/main
 
         if mc.semantic:
             from memory.semantic_memory import semantic_memory
@@ -673,6 +886,7 @@ Use the result to continue reasoning. When fully done, write your final answer a
                 metadata={"agent": defn.name},
             )
 
+<<<<<<< HEAD
         # Long-term: always save when flag is set (not just when "remember" is in task)
         if mc.long_term:
             from memory.long_term import long_term_memory
@@ -681,10 +895,17 @@ Use the result to continue reasoning. When fully done, write your final answer a
                 "task": task[:500],
                 "response": response[:500],
             })
+=======
+        if mc.long_term and "remember" in task.lower():
+            from memory.long_term import long_term_memory
+            key = f"agent_{defn.name}_last_task"
+            await long_term_memory.save_memory(user_id, key, task[:500])
+>>>>>>> origin/main
 
 
 # ── Module-level helpers ──────────────────────────────────────────────────────
 
+<<<<<<< HEAD
 
 def _prepend_user_ctx(task: str, session_ctx: dict) -> str:
     """Prepend a compact caller-identity line to the user message.
@@ -709,6 +930,8 @@ def _prepend_user_ctx(task: str, session_ctx: dict) -> str:
         return task
     return f"[Context: {', '.join(parts)}]\n\n{task}"
 
+=======
+>>>>>>> origin/main
 import inspect as _inspect
 import json as _json
 import re as _re
@@ -722,6 +945,7 @@ def _strip_think(text: str) -> str:
     return cleaned.strip()
 
 
+<<<<<<< HEAD
 def _first_tool_error(messages: list[dict], final_text: str) -> str | None:
     """
     Return the most recent tool error if the LLM's final text doesn't acknowledge it.
@@ -758,6 +982,8 @@ def _first_tool_error(messages: list[dict], final_text: str) -> str | None:
     return last_error
 
 
+=======
+>>>>>>> origin/main
 def _top_relevant_tools(
     task: str,
     tool_schemas: list[dict],
@@ -805,6 +1031,7 @@ def _param_names(tool_def) -> list[str]:
         return []
 
 
+<<<<<<< HEAD
 # Fields that must always be collected interactively from the user even if the
 # LLM fabricated a value for them.  The LLM's value is shown pre-filled so the
 # user can confirm or correct it — it is never used silently.
@@ -914,6 +1141,8 @@ def _auto_fill_from_context(
     return filled, still_missing
 
 
+=======
+>>>>>>> origin/main
 def _extract_xml_tool_calls(text: str) -> list[tuple[str, dict]]:
     """Parse every <tool_use>...</tool_use> block in the LLM response."""
     results = []
@@ -973,6 +1202,7 @@ async def custom_agent_node(state: AgentState) -> dict:
         from agents.researcher import researcher_node
         return await researcher_node(state)
 
+<<<<<<< HEAD
     # Override MCP credentials with this agent's specific identity so every
     # MCP call within this node carries X-Agent-ID for per-agent tool whitelisting.
     from mcp.credentials import set_mcp_credentials, reset_mcp_credentials
@@ -1000,6 +1230,14 @@ async def custom_agent_node(state: AgentState) -> dict:
         "budget_mode":      state.get("budget_mode", "OFF"),
         "tool_output_mode": state.get("tool_output_mode", "FULL"),
         "budget_config":    state.get("budget_config") or {},
+=======
+    task = state.get("task", "")
+    session_ctx = {
+        "session_id": state.get("session_id", ""),
+        "user_id": state.get("user_id", 0),
+        "workspace": state.get("workspace", "default"),
+        "role": state.get("role", "viewer"),
+>>>>>>> origin/main
     }
 
     # Build history from existing messages, excluding the current user turn
@@ -1016,6 +1254,7 @@ async def custom_agent_node(state: AgentState) -> dict:
         for m in raw_messages
     ]
 
+<<<<<<< HEAD
     # Get LangGraph stream writer so we can push live status to the UI
     # without waiting for the node to return.
     _stream_writer = None
@@ -1125,12 +1364,30 @@ async def custom_agent_node(state: AgentState) -> dict:
             logger.debug(f"[training] capture skipped (non-fatal): {_exc}")
 
     asyncio.ensure_future(_capture_training_task())
+=======
+    executor = CustomAgentExecutor()
+    response = ""
+    tool_results_log: list[dict] = []
+
+    # Use run_agentic so tools are actually called, not just described
+    async for event in executor.run_agentic(defn, task, session_ctx, history):
+        if event["type"] == "final":
+            response = event["content"]
+        elif event["type"] == "tool_call":
+            tool_results_log.append({"call": event["content"]})
+        elif event["type"] == "observation":
+            if tool_results_log:
+                tool_results_log[-1]["result"] = event["content"]
+>>>>>>> origin/main
 
     existing = list(state.get("tool_results") or [])
     return {
         "final_response": response,
         "tool_results": existing + tool_results_log,
+<<<<<<< HEAD
         "agent_thoughts": thoughts_log,
+=======
+>>>>>>> origin/main
     }
 
 

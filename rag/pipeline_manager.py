@@ -83,12 +83,17 @@ class PipelineManager:
     async def list(self, owner_id: int | None = None) -> List[dict]:
         async with get_connection() as db:
             if owner_id is not None:
+<<<<<<< HEAD
                 # Show: pipelines owned by this user, admin-owned pipelines (owner_id=1),
                 # and unowned pipelines.  Pipelines are shared platform resources.
                 cur = await db.execute(
                     "SELECT * FROM rag_pipelines"
                     " WHERE owner_id=? OR owner_id=1 OR owner_id IS NULL"
                     " ORDER BY created_at DESC",
+=======
+                cur = await db.execute(
+                    "SELECT * FROM rag_pipelines WHERE owner_id=? OR owner_id IS NULL ORDER BY created_at DESC",
+>>>>>>> origin/main
                     (owner_id,),
                 )
             else:

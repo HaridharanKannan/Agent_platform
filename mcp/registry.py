@@ -7,7 +7,10 @@ into the platform's tool registry.
 from __future__ import annotations
 
 import json
+<<<<<<< HEAD
 import time
+=======
+>>>>>>> origin/main
 import uuid
 from typing import Optional
 
@@ -18,6 +21,7 @@ from mcp.client import MCPClient, MCPTool
 
 
 class MCPRegistry:
+<<<<<<< HEAD
     # Seconds before a per-user list_tools result is re-fetched from the server.
     _USER_TOOLS_TTL = 60
 
@@ -26,6 +30,11 @@ class MCPRegistry:
         self._clients: dict[str, MCPClient] = {}
         # Cache: (server_id, user_id, agent_id) → (timestamp, [tool_dicts])
         self._user_tools_cache: dict[tuple, tuple] = {}
+=======
+    def __init__(self):
+        # Active client sessions keyed by server_id
+        self._clients: dict[str, MCPClient] = {}
+>>>>>>> origin/main
 
     # ------------------------------------------------------------------ #
     # CRUD                                                                  #
@@ -148,10 +157,13 @@ class MCPRegistry:
         client = self._clients.pop(server_id, None)
         if client:
             await client.disconnect()
+<<<<<<< HEAD
         # Invalidate per-user cache so next connect gets a fresh tool list
         stale = [k for k in self._user_tools_cache if k[0] == server_id]
         for k in stale:
             del self._user_tools_cache[k]
+=======
+>>>>>>> origin/main
 
     async def reconnect(self, server_id: str) -> tuple[bool, str]:
         await self.disconnect(server_id)
@@ -179,6 +191,7 @@ class MCPRegistry:
         server = await self.get_server(server_id)
         return server.get("tools_cache", []) if server else []
 
+<<<<<<< HEAD
     async def list_tools_for_user(
         self, server_id: str, user_id: str, api_key: str, agent_id: str = ""
     ) -> list[dict]:
@@ -233,6 +246,8 @@ class MCPRegistry:
             )
             return await self.get_cached_tools(server_id)
 
+=======
+>>>>>>> origin/main
     async def _cache_tools(self, server_id: str, tools: list[MCPTool]) -> None:
         cache = [t.to_dict() for t in tools]
         async with get_connection() as db:
@@ -268,7 +283,11 @@ class MCPRegistry:
                     # Priority: mcp.credentials context var → NiceGUI session
                     # storage → DB lookup by session user_id
                     from mcp.credentials import get_mcp_credentials as _get_ctx
+<<<<<<< HEAD
                     ctx_uid, ctx_key, _ = _get_ctx()
+=======
+                    ctx_uid, ctx_key = _get_ctx()
+>>>>>>> origin/main
 
                     resolved_uid = ctx_uid or ""
                     resolved_key = ctx_key or ""

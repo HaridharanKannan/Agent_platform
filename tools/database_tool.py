@@ -71,18 +71,24 @@ async def db_schema() -> str:
 
 
 def register_database_tools(registry) -> None:
+<<<<<<< HEAD
     from tools.registry import ToolCategory, ToolType
     _kw = dict(tool_type=ToolType.PLATFORM, category=ToolCategory.DATA, source="tools.database_tool", tags=["database", "sql"])
+=======
+>>>>>>> origin/main
     registry.register(
         name="db_query",
         description="Execute a read-only SQL query on the platform database",
         permission="tools:database:read",
         handler=db_query,
+<<<<<<< HEAD
         metadata={
             "param_sql":    "SELECT SQL statement to run (read-only; no INSERT/UPDATE/DROP allowed)",
             "param_params": "Optional list of positional bind parameters for the SQL query (e.g. ['value1', 2])",
         },
         **_kw,
+=======
+>>>>>>> origin/main
     )
     registry.register(
         name="db_execute",
@@ -90,16 +96,22 @@ def register_database_tools(registry) -> None:
         permission="tools:database:write",
         handler=db_execute,
         requires_approval=True,
+<<<<<<< HEAD
         metadata={
             "param_sql":    "INSERT or UPDATE SQL statement to execute (destructive operations are blocked)",
             "param_params": "Optional list of positional bind parameters for the SQL statement",
         },
         **_kw,
+=======
+>>>>>>> origin/main
     )
     registry.register(
         name="db_schema",
         description="Retrieve the current database schema",
         permission="tools:database:read",
         handler=db_schema,
+<<<<<<< HEAD
         **_kw,
+=======
+>>>>>>> origin/main
     )

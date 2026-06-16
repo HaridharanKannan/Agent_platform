@@ -2,16 +2,24 @@
 
 from __future__ import annotations
 
+<<<<<<< HEAD
 import asyncio
+=======
+>>>>>>> origin/main
 from typing import List
 
 from loguru import logger
 
+<<<<<<< HEAD
 from config import settings
+=======
+from config import settings, BASE_DIR
+>>>>>>> origin/main
 from rag.embedding import embedding_model
 
 
 class Retriever:
+<<<<<<< HEAD
     async def _get_collection_async(self, workspace: str = "default"):
         """Return a ChromaDB collection using the shared process-wide client."""
         from rag.chroma_client import get_chroma_client
@@ -21,6 +29,22 @@ class Retriever:
             return await asyncio.to_thread(
                 client.get_or_create_collection,
                 collection_name,
+=======
+    def __init__(self):
+        self._chroma = None
+
+    def _get_collection(self, workspace: str = "default"):
+        if self._chroma is None:
+            import chromadb
+            vector_path = BASE_DIR / settings.storage.vectors
+            vector_path.mkdir(parents=True, exist_ok=True)
+            self._chroma = chromadb.PersistentClient(path=str(vector_path))
+
+        collection_name = f"{settings.rag.collection_name}_{workspace}"
+        try:
+            return self._chroma.get_or_create_collection(
+                name=collection_name,
+>>>>>>> origin/main
                 metadata={"hnsw:space": "cosine"},
             )
         except Exception as e:
@@ -36,11 +60,19 @@ class Retriever:
         top_k = top_k or settings.rag.top_k
 
         try:
+<<<<<<< HEAD
             collection = await self._get_collection_async(workspace)
             if collection is None:
                 return []
 
             count = await asyncio.to_thread(collection.count)
+=======
+            collection = self._get_collection(workspace)
+            if collection is None:
+                return []
+
+            count = collection.count()
+>>>>>>> origin/main
             if count == 0:
                 return []
 
@@ -48,12 +80,18 @@ class Retriever:
             if not query_embedding:
                 return []
 
+<<<<<<< HEAD
             _tk = top_k
             _qe = query_embedding
             results = await asyncio.to_thread(
                 collection.query,
                 query_embeddings=[_qe],
                 n_results=min(_tk, count),
+=======
+            results = collection.query(
+                query_embeddings=[query_embedding],
+                n_results=min(top_k, count),
+>>>>>>> origin/main
                 include=["documents", "metadatas", "distances"],
             )
 
@@ -140,10 +178,17 @@ class Retriever:
 
     async def list_documents(self, workspace: str = "default") -> List[dict]:
         try:
+<<<<<<< HEAD
             collection = await self._get_collection_async(workspace)
             if collection is None:
                 return []
             all_meta = await asyncio.to_thread(collection.get, include=["metadatas"])
+=======
+            collection = self._get_collection(workspace)
+            if collection is None:
+                return []
+            all_meta = collection.get(include=["metadatas"])
+>>>>>>> origin/main
             seen: dict[str, dict] = {}
             for meta in all_meta.get("metadatas", []):
                 doc_id = meta.get("doc_id", "")

@@ -25,6 +25,7 @@ from agents.agent_definition import (
 from config import settings
 
 
+<<<<<<< HEAD
 # ── Contextual help helper ────────────────────────────────────────────────────
 
 def _help(title: str, steps: list[str], tips: list[str] | None = None) -> None:
@@ -72,6 +73,8 @@ def _help(title: str, steps: list[str], tips: list[str] | None = None) -> None:
         _hdr.on("click", _toggle)
 
 
+=======
+>>>>>>> origin/main
 def _require_auth():
     if not app.storage.user.get("token"):
         ui.navigate.to("/login")
@@ -94,10 +97,17 @@ async def _delete_agent(agent_id: str) -> None:
 
 @ui.page("/agents")
 async def agents_page():
+<<<<<<< HEAD
     from ui.dashboard import require_panel, nav_bar
     if not require_panel("agents"):
         return
 
+=======
+    if not _require_auth():
+        return
+
+    from ui.dashboard import nav_bar
+>>>>>>> origin/main
     nav_bar("agents")
 
     user_id = app.storage.user.get("user_id", 1)
@@ -246,7 +256,11 @@ async def agents_page():
                         form["description"] = desc_inp
 
                         # ── Tab navigation bar ────────────────────────
+<<<<<<< HEAD
                         _TAB_NAMES = ["role","focus","tools","coop","guard","memory","test","training"]
+=======
+                        _TAB_NAMES = ["role","focus","tools","coop","guard","memory","test"]
+>>>>>>> origin/main
                         _tab_panels: dict = {}   # name → ui.column
                         _active_tab = {"v": "role"}
 
@@ -263,6 +277,7 @@ async def agents_page():
 
                         _tab_btns = []
                         _TAB_DEFS = [
+<<<<<<< HEAD
                             ("role",     "1 · Role",        "person"),
                             ("focus",    "2 · Focus",       "my_location"),
                             ("tools",    "3 · Tools",       "build"),
@@ -271,6 +286,15 @@ async def agents_page():
                             ("memory",   "6 · Memory",      "psychology"),
                             ("test",     "Test",            "play_arrow"),
                             ("training", "Training",        "school"),
+=======
+                            ("role",   "1 · Role",        "person"),
+                            ("focus",  "2 · Focus",       "my_location"),
+                            ("tools",  "3 · Tools",       "build"),
+                            ("coop",   "4 · Cooperation", "group"),
+                            ("guard",  "5 · Guardrails",  "security"),
+                            ("memory", "6 · Memory",      "psychology"),
+                            ("test",   "Test",            "play_arrow"),
+>>>>>>> origin/main
                         ]
                         with ui.row().classes("w-full gap-1 mt-2 flex-wrap border-b pb-1"):
                             for _tname, _tlabel, _ticon in _TAB_DEFS:
@@ -294,6 +318,7 @@ async def agents_page():
                             # ═══════════════════════════════════════════
                             _tab_panels["role"] = ui.column().classes("w-full gap-3")
                             with _tab_panels["role"]:
+<<<<<<< HEAD
                                 _help("Role — Agent Persona", [
                                     "Give your agent a name and persona — this shapes HOW it communicates (tone, style, language).",
                                     "Set Role Name to a short descriptor like 'ANSA Engineer' or 'Customer Support Bot'.",
@@ -304,6 +329,8 @@ async def agents_page():
                                     "Persona affects communication style only — knowledge and tools are configured in other tabs.",
                                     "A clear, specific role name helps users understand when to use this agent.",
                                 ])
+=======
+>>>>>>> origin/main
                                 ui.label("Define who this agent IS").classes("text-xs text-gray-400 mb-3")
 
                                 with ui.card().classes("w-full bg-blue-50 border-0 mb-3"):
@@ -364,6 +391,7 @@ async def agents_page():
                             _tab_panels["focus"] = ui.column().classes("w-full gap-3")
                             _tab_panels["focus"].set_visibility(False)
                             with _tab_panels["focus"]:
+<<<<<<< HEAD
                                 _help("Focus — Domain & Objective", [
                                     "Define WHAT the agent knows and is responsible for — its area of expertise.",
                                     "Primary Objective: one clear sentence describing the agent's main job (e.g. 'Help engineers run ANSA simulations').",
@@ -374,6 +402,8 @@ async def agents_page():
                                     "A narrow, specific focus makes the agent more reliable than a broad, general one.",
                                     "Constraints here act as soft guardrails — hard limits go in the Guardrails tab.",
                                 ])
+=======
+>>>>>>> origin/main
                                 ui.label("Define WHAT the agent does").classes("text-xs text-gray-400 mb-3")
 
                                 with ui.card().classes("w-full bg-green-50 border-0 mb-3"):
@@ -452,6 +482,7 @@ async def agents_page():
                             _tab_panels["tools"] = ui.column().classes("w-full gap-3")
                             _tab_panels["tools"].set_visibility(False)
                             with _tab_panels["tools"]:
+<<<<<<< HEAD
                                 _help("Tools — Integrations", [
                                     "Select which tools this agent is allowed to use when answering requests.",
                                     "Platform Tools: built-in capabilities like file access, code execution, web search.",
@@ -463,6 +494,8 @@ async def agents_page():
                                     "The agent sees only the tools you enable here — it cannot use others.",
                                     "Tool permissions are also enforced server-side via the MCP user/agent ID.",
                                 ])
+=======
+>>>>>>> origin/main
                                 ui.label("Grant the agent access to specific tools").classes("text-xs text-gray-400 mb-3")
 
                                 from tools.registry import tool_registry
@@ -533,6 +566,7 @@ async def agents_page():
                             _tab_panels["coop"] = ui.column().classes("w-full gap-3")
                             _tab_panels["coop"].set_visibility(False)
                             with _tab_panels["coop"]:
+<<<<<<< HEAD
                                 _help("Cooperation — Multi-Agent Delegation", [
                                     "Configure whether this agent can hand off tasks to other agents.",
                                     "Enable delegation if this agent acts as a coordinator that routes tasks to specialists.",
@@ -542,6 +576,8 @@ async def agents_page():
                                     "For simple, single-purpose agents, leave delegation disabled.",
                                     "Circular delegation (A→B→A) can cause infinite loops — avoid it.",
                                 ])
+=======
+>>>>>>> origin/main
                                 ui.label("Configure how this agent works WITH other agents").classes("text-xs text-gray-400 mb-3")
 
                                 with ui.card().classes("w-full bg-yellow-50 border-0 mb-3"):
@@ -598,6 +634,7 @@ async def agents_page():
                             _tab_panels["guard"] = ui.column().classes("w-full gap-3")
                             _tab_panels["guard"].set_visibility(False)
                             with _tab_panels["guard"]:
+<<<<<<< HEAD
                                 _help("Guardrails — Safety & Limits", [
                                     "Define what the agent must never do, regardless of what the user asks.",
                                     "Forbidden Topics: list topics the agent should refuse (e.g. 'competitors', 'legal advice').",
@@ -608,6 +645,8 @@ async def agents_page():
                                     "Guardrails apply before the agent processes the request — they are fast and reliable.",
                                     "Be specific in forbidden topics — 'finance' blocks everything; 'personal financial advice' is more targeted.",
                                 ])
+=======
+>>>>>>> origin/main
                                 ui.label("Set hard constraints on agent behaviour").classes("text-xs text-gray-400 mb-3")
 
                                 with ui.card().classes("w-full bg-red-50 border-0 mb-3"):
@@ -666,6 +705,7 @@ async def agents_page():
                             _tab_panels["memory"] = ui.column().classes("w-full gap-3")
                             _tab_panels["memory"].set_visibility(False)
                             with _tab_panels["memory"]:
+<<<<<<< HEAD
                                 _help("Memory — What the Agent Remembers", [
                                     "Short-term memory: the agent remembers recent messages within a conversation (window size = number of turns).",
                                     "Long-term memory: facts saved across sessions — the agent recalls user preferences and past outcomes.",
@@ -676,6 +716,8 @@ async def agents_page():
                                     "For a personal assistant, enable all three.",
                                     "Short-term window of 10-20 messages is usually enough — larger windows use more tokens.",
                                 ])
+=======
+>>>>>>> origin/main
                                 ui.label("Control which memory systems the agent uses").classes("text-xs text-gray-400 mb-3")
 
                                 with ui.row().classes("gap-3 flex-wrap w-full"):
@@ -735,6 +777,7 @@ async def agents_page():
                             _tab_panels["test"] = ui.column().classes("w-full gap-3")
                             _tab_panels["test"].set_visibility(False)
                             with _tab_panels["test"]:
+<<<<<<< HEAD
                                 _help("Test — Try Your Agent", [
                                     "Type a message and press Enter to run the agent — you'll see its full ReAct loop.",
                                     "Watch the pipeline area to see which tools were called and what they returned.",
@@ -746,6 +789,8 @@ async def agents_page():
                                     "If the agent loops or times out, reduce Max Iterations in the Focus tab.",
                                     "Check the Thinking block (▶) to see the agent's reasoning before tool calls.",
                                 ])
+=======
+>>>>>>> origin/main
                                 ui.label("Run a live test against this agent (auto-saves first)").classes("text-xs text-gray-400 mb-3")
 
                                 task_inp = ui.input(
@@ -808,6 +853,7 @@ async def agents_page():
                                 ui.button("▶ Run Test", icon="play_arrow",
                                           on_click=run_test).classes("bg-green-600 text-white mt-2").props("dense")
 
+<<<<<<< HEAD
                             # ═══════════════════════════════════════════
                             # TAB: TRAINING
                             # ═══════════════════════════════════════════
@@ -847,6 +893,8 @@ async def agents_page():
                                         "Save the agent first to enable the Training panel."
                                     ).classes("text-gray-400 text-sm p-4")
 
+=======
+>>>>>>> origin/main
                         # ── Save / Delete buttons ─────────────────────
                         with ui.row().classes("gap-3 mt-4"):
 

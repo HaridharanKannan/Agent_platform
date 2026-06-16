@@ -6,7 +6,10 @@ import asyncio
 import json
 import time
 import uuid
+<<<<<<< HEAD
 from collections import OrderedDict
+=======
+>>>>>>> origin/main
 from typing import List, Optional
 
 from loguru import logger
@@ -14,6 +17,7 @@ from loguru import logger
 from database.init_db import get_connection
 
 
+<<<<<<< HEAD
 class _EmbedCache:
     """Simple in-process LRU cache for embedding vectors.
 
@@ -48,6 +52,8 @@ class _EmbedCache:
 _embed_cache = _EmbedCache(maxsize=256)
 
 
+=======
+>>>>>>> origin/main
 # Pre-defined local model catalogue
 LOCAL_CATALOGUE = {
     "BAAI/bge-small-en-v1.5":   {"dimensions": 384,  "max_tokens": 512},
@@ -219,6 +225,7 @@ class EmbeddingRegistry:
         """
         config = config or {}
 
+<<<<<<< HEAD
         # Cache hit check (before prefix expansion so key is on raw text).
         # Query embeddings are deterministic — no need to re-call Ollama/local
         # model for the same text+model combination within this process lifetime.
@@ -226,6 +233,8 @@ class EmbeddingRegistry:
         if cached is not None:
             return cached
 
+=======
+>>>>>>> origin/main
         # Apply model-specific task prefix before sending to the provider.
         prefix = self._task_prefix(model_name, task)
         if prefix:
@@ -263,6 +272,7 @@ class EmbeddingRegistry:
                     f"embed: detected Ollama model tag in '{model_name}', using ollama provider"
                 )
 
+<<<<<<< HEAD
         # raw_texts holds original text (before prefix) for cache key consistency
         raw_texts = [t[len(prefix):] if prefix and t.startswith(prefix) else t for t in texts]
 
@@ -279,6 +289,17 @@ class EmbeddingRegistry:
 
         _embed_cache.put(raw_texts, model_name, task, vectors)
         return vectors
+=======
+        if provider == "local":
+            return await self._embed_local(texts, model_name, config)
+        if provider == "openai":
+            return await self._embed_openai(texts, model_name, config)
+        if provider == "cohere":
+            return await self._embed_cohere(texts, model_name, config)
+        if provider == "ollama":
+            return await self._embed_ollama(texts, model_name, config)
+        raise ValueError(f"Provider '{provider}' not supported")
+>>>>>>> origin/main
 
     async def _find_registered(self, model_name: str) -> dict | None:
         """Look up a model in the registry by model_name or name (case-insensitive)."""
@@ -408,11 +429,17 @@ class EmbeddingRegistry:
         safe_texts = [t[:max_chars] if len(t) > max_chars else t for t in texts]
 
         try:
+<<<<<<< HEAD
             # ── Ollama >= 0.3: batched /api/embed ────────────────────────────
             # Use a separate client so a failure here doesn't taint the pool
             # used by the per-text fallback below.
             try:
                 async with httpx.AsyncClient(timeout=120.0) as client:
+=======
+            async with httpx.AsyncClient(timeout=120.0) as client:
+                # ── Ollama >= 0.3: batched /api/embed ────────────────────────
+                try:
+>>>>>>> origin/main
                     resp = await client.post(
                         f"{base_url}/api/embed",
                         json={"model": model_name, "input": safe_texts},
@@ -421,6 +448,7 @@ class EmbeddingRegistry:
                         data = resp.json()
                         if "embeddings" in data:
                             return data["embeddings"]
+<<<<<<< HEAD
             except httpx.ConnectError:
                 raise  # propagate so outer except can wrap it
             except Exception:
@@ -435,6 +463,19 @@ class EmbeddingRegistry:
                 )
                 embeddings.append(vec)
             return embeddings
+=======
+                except Exception:
+                    pass
+
+                # ── Ollama < 0.3: legacy /api/embeddings one at a time ───────
+                embeddings = []
+                for text in safe_texts:
+                    vec = await self._ollama_embed_one(
+                        client, base_url, model_name, text
+                    )
+                    embeddings.append(vec)
+                return embeddings
+>>>>>>> origin/main
 
         except httpx.ConnectError:
             raise RuntimeError(
@@ -444,23 +485,37 @@ class EmbeddingRegistry:
 
     @staticmethod
     async def _ollama_embed_one(
+<<<<<<< HEAD
         base_url: str, model_name: str, text: str
+=======
+        client, base_url: str, model_name: str, text: str
+>>>>>>> origin/main
     ) -> list[float]:
         """Embed a single text with progressive fallback on 500 errors.
 
         Some texts cause Ollama 500s due to special characters or unusual
         token patterns.  On failure, progressively strips and shortens the
         text until it succeeds or falls back to a zero vector.
+<<<<<<< HEAD
         Each attempt uses a fresh httpx client to avoid reusing tainted connections.
+=======
+>>>>>>> origin/main
         """
         import re as _re
 
         async def _try(t: str) -> list[float] | None:
+<<<<<<< HEAD
             async with httpx.AsyncClient(timeout=60.0) as client:
                 resp = await client.post(
                     f"{base_url}/api/embeddings",
                     json={"model": model_name, "prompt": t},
                 )
+=======
+            resp = await client.post(
+                f"{base_url}/api/embeddings",
+                json={"model": model_name, "prompt": t},
+            )
+>>>>>>> origin/main
             if resp.status_code == 200:
                 data = resp.json()
                 if "embedding" in data:

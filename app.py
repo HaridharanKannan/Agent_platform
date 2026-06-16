@@ -22,7 +22,10 @@ for key in ("documents", "workspaces", "vectors", "chats", "audit"):
 
 from loguru import logger
 from fastapi import FastAPI, Depends, HTTPException, Header, Request
+<<<<<<< HEAD
 from typing import Optional
+=======
+>>>>>>> origin/main
 from pydantic import BaseModel
 
 # Import nicegui module object BEFORE the local 'ui' package is imported below
@@ -59,13 +62,19 @@ async def _platform_startup() -> None:
     from tools.shell_tool import register_shell_tools
     from tools.rag_tool import register_rag_tools
     from tools.ansa_tool import register_ansa_tools
+<<<<<<< HEAD
     from tools.agent_delegation_tool import register_delegation_tools
+=======
+>>>>>>> origin/main
     register_filesystem_tools(tool_registry)
     register_database_tools(tool_registry)
     register_shell_tools(tool_registry)
     register_rag_tools(tool_registry)
     register_ansa_tools(tool_registry)
+<<<<<<< HEAD
     register_delegation_tools(tool_registry)
+=======
+>>>>>>> origin/main
 
     from agents.graph import agent_graph
     await agent_graph.initialize()
@@ -114,6 +123,7 @@ async def _platform_startup() -> None:
     except Exception as e:
         logger.warning(f"Monitoring start warning: {e}")
 
+<<<<<<< HEAD
     # ── Unified Tool Discovery Framework ────────────────────────────
     try:
         from tools.registry import tool_registry
@@ -132,6 +142,8 @@ async def _platform_startup() -> None:
     except Exception as e:
         logger.warning(f"Tool discovery framework init warning: {e}")
 
+=======
+>>>>>>> origin/main
     logger.info("Platform ready ✓")
 
 
@@ -224,9 +236,13 @@ async def api_login(req: LoginRequest, request: Request):
 @fastapi_app.post("/api/auth/logout")
 async def api_logout(session=Depends(_get_session)):
     from sessions.session_manager import session_manager
+<<<<<<< HEAD
     from tools.discovery_cache import discovery_cache
     await session_manager.terminate_session(session["session_id"])
     discovery_cache.invalidate_user(session["user_id"])
+=======
+    await session_manager.terminate_session(session["session_id"])
+>>>>>>> origin/main
     return {"status": "logged out"}
 
 
@@ -292,6 +308,7 @@ async def api_tools(session=Depends(_get_session)):
     return tool_registry.list_tools(role=session["role"])
 
 
+<<<<<<< HEAD
 # ── Tool Discovery & Registry API ────────────────────────────────────
 
 @fastapi_app.get("/api/tools/discover")
@@ -458,6 +475,8 @@ async def api_tools_cache_clear(session=Depends(_get_session)):
     return {"status": "cleared"}
 
 
+=======
+>>>>>>> origin/main
 @fastapi_app.get("/api/audit")
 async def api_audit(
     limit: int = 100,
@@ -704,6 +723,7 @@ async def api_list_backups(session=Depends(_get_session)):
     return await memory_service.list_backups()
 
 
+<<<<<<< HEAD
 # ── Memory Center extended CRUD ───────────────────────────────────────
 
 class FactUpdateRequest(BaseModel):
@@ -838,6 +858,8 @@ async def api_delete_domain_knowledge(knowledge_id: str, session=Depends(_get_se
     return {"deleted": True}
 
 
+=======
+>>>>>>> origin/main
 # ── RAG Studio REST API ───────────────────────────────────────────────
 
 class RagPipelineRequest(BaseModel):
@@ -897,7 +919,11 @@ async def rag_delete_pipeline(pipeline_id: str, session=Depends(_get_session)):
 @fastapi_app.get("/api/rag/collections")
 async def rag_list_collections(session=Depends(_get_session)):
     from rag.collection_manager import collection_manager
+<<<<<<< HEAD
     return await collection_manager.list(owner_id=session["user_id"], role=session.get("role", "viewer"))
+=======
+    return await collection_manager.list(owner_id=session["user_id"])
+>>>>>>> origin/main
 
 
 @fastapi_app.post("/api/rag/collections")
@@ -921,6 +947,7 @@ async def rag_list_docs(collection_id: str, session=Depends(_get_session)):
     return await collection_manager.list_documents(collection_id)
 
 
+<<<<<<< HEAD
 @fastapi_app.get("/api/rag/documents/{doc_id}/chunks")
 async def rag_list_chunks(doc_id: str, session=Depends(_get_session)):
     from rag.collection_manager import collection_manager
@@ -936,6 +963,8 @@ async def rag_export_chunks(doc_id: str, session=Depends(_get_session)):
                              headers={"Content-Disposition": f"attachment; filename=chunks_{doc_id[:8]}.md"})
 
 
+=======
+>>>>>>> origin/main
 @fastapi_app.post("/api/rag/collections/{collection_id}/search")
 async def rag_search(collection_id: str, req: RagSearchRequest, session=Depends(_get_session)):
     from rag.collection_manager import collection_manager
@@ -1112,6 +1141,7 @@ async def agent_definitions_list():
     return result
 
 
+<<<<<<< HEAD
 @fastapi_app.get("/api/agents/{agent_id}")
 async def get_agent_definition(agent_id: str):
     """Return the full agent definition as a JSON dict for the workflow studio editor."""
@@ -1169,6 +1199,8 @@ async def update_agent_definition(agent_id: str, request: Request, session=Depen
     return {"status": "ok", "agent_id": agent_id}
 
 
+=======
+>>>>>>> origin/main
 # ── Context & Memory Management REST API ─────────────────────────────
 
 class CompactionRequest(BaseModel):
@@ -1442,6 +1474,7 @@ async def api_memory_export(req: MemoryExportRequest, session=Depends(_get_sessi
     )
 
 
+<<<<<<< HEAD
 # ── Agent Training REST API routes ────────────────────────────────────
 
 class TrainingSessionCreateRequest(BaseModel):
@@ -1821,6 +1854,8 @@ async def budget_optimize_preview(
     return optimize_prompt(text, mode, task=task)
 
 
+=======
+>>>>>>> origin/main
 # ── NiceGUI page registrations ────────────────────────────────────────
 # These imports register @ui.page decorators with the nicegui runtime.
 # They must come AFTER fastapi_app is defined so pages can reference it.
@@ -1837,7 +1872,10 @@ for _page_module in (
     "ui.profile",               # User profile & MCP credential settings
     "ui.monitoring_dashboard",  # Infrastructure Monitoring Dashboard
     "ui.context_memory_dashboard",  # Context & Memory Management Dashboard
+<<<<<<< HEAD
     "ui.tool_registry_ui",     # Unified Tool Registry Admin Panel
+=======
+>>>>>>> origin/main
 ):
     _il.import_module(_page_module)
 

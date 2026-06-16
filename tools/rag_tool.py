@@ -71,19 +71,28 @@ async def rag_index_document(doc_id: str, workspace: str = "default") -> str:
 
 
 def register_rag_tools(registry) -> None:
+<<<<<<< HEAD
     from tools.registry import ToolCategory, ToolType
     _kw = dict(tool_type=ToolType.PLATFORM, category=ToolCategory.KNOWLEDGE, source="tools.rag_tool", tags=["rag", "search", "knowledge"])
+=======
+>>>>>>> origin/main
     registry.register(
         name="rag_search",
         description="Semantic search over indexed documents in the knowledge base",
         permission="tools:rag:search",
         handler=rag_search,
+<<<<<<< HEAD
         **_kw,
+=======
+>>>>>>> origin/main
     )
     registry.register(
         name="rag_index",
         description="Index a document into the vector knowledge base",
         permission="tools:rag:search",
         handler=rag_index_document,
+<<<<<<< HEAD
         **_kw,
+=======
+>>>>>>> origin/main
     )

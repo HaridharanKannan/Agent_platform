@@ -21,6 +21,7 @@ def _require_auth():
     return True
 
 
+<<<<<<< HEAD
 # ── Contextual help helper ────────────────────────────────────────────────────
 
 def _help(title: str, steps: list[str], tips: list[str] | None = None) -> None:
@@ -68,6 +69,8 @@ def _help(title: str, steps: list[str], tips: list[str] | None = None) -> None:
         _hdr.on("click", _toggle)
 
 
+=======
+>>>>>>> origin/main
 # ── Shared helpers ────────────────────────────────────────────────────────────
 
 def _pct_color(pct: float) -> str:
@@ -116,6 +119,7 @@ def _stat(label: str, value: str, icon: str, color: str = "#3b82f6") -> None:
 async def _tab_token_dashboard(session_id: str, user_id: int):
     from memory.context_manager import context_manager
 
+<<<<<<< HEAD
     _help("Context & Memory Management", [
         "This dashboard shows how much of the LLM's context window is used and by what.",
         "Token Dashboard: see the breakdown of tokens — if total exceeds 80% of the window, compaction is needed.",
@@ -127,6 +131,8 @@ async def _tab_token_dashboard(session_id: str, user_id: int):
         "The Forecasting tab predicts when the context will fill up based on current message velocity.",
     ])
 
+=======
+>>>>>>> origin/main
     container = ui.column().classes("w-full gap-4")
 
     async def load():
@@ -1217,10 +1223,17 @@ async def _tab_snapshots(session_id: str, user_id: int):
 
 @ui.page("/context-memory")
 async def context_memory_page():
+<<<<<<< HEAD
     from ui.dashboard import require_panel, nav_bar
     if not require_panel("context-memory"):
         return
 
+=======
+    if not _require_auth():
+        return
+
+    from ui.dashboard import nav_bar
+>>>>>>> origin/main
     nav_bar("context-memory")
 
     user_id    = app.storage.user.get("user_id", 1)

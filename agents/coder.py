@@ -41,10 +41,13 @@ async def coder_node(state: AgentState) -> dict:
     else:
         system = CODER_SYSTEM
 
+<<<<<<< HEAD
     from agents.agent_definition import apply_training_overlay
     _agent_id = state.get("preferred_agent", "") or "coder"
     system = await apply_training_overlay(_agent_id, system)
 
+=======
+>>>>>>> origin/main
     # Include plan context if available
     plan_context = ""
     if plan.get("steps"):

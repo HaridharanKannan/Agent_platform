@@ -22,6 +22,7 @@ def _require_auth():
     return True
 
 
+<<<<<<< HEAD
 # ── Contextual help helper ────────────────────────────────────────────────────
 
 def _help(title: str, steps: list[str], tips: list[str] | None = None) -> None:
@@ -69,6 +70,8 @@ def _help(title: str, steps: list[str], tips: list[str] | None = None) -> None:
         _hdr.on("click", _toggle)
 
 
+=======
+>>>>>>> origin/main
 # ── Shared dark-theme CSS (injected once) ────────────────────────────────────
 
 _DARK_CSS = """<style>
@@ -1104,10 +1107,17 @@ def _export_panel() -> None:
 
 @ui.page("/monitoring")
 async def monitoring_dashboard():
+<<<<<<< HEAD
     from ui.dashboard import require_panel, nav_bar
     if not require_panel("monitoring"):
         return
 
+=======
+    if not _require_auth():
+        return
+
+    from ui.dashboard import nav_bar
+>>>>>>> origin/main
     nav_bar("monitoring")
 
     ui.add_head_html(_DARK_CSS)
@@ -1146,6 +1156,7 @@ async def monitoring_dashboard():
                     "color:#60a5fa;font-size:.78rem;"
                 )
 
+<<<<<<< HEAD
         # ── Help guide ───────────────────────────────────────────────────
         with ui.element("div").style("padding:10px 28px;"):
             _help("Infrastructure Monitoring", [
@@ -1159,6 +1170,8 @@ async def monitoring_dashboard():
                 "If agent latency is high, check the LLM tab — the model may be overloaded.",
             ])
 
+=======
+>>>>>>> origin/main
         # ── Time range selector (shared) ─────────────────────────────────
         hours_ref = [24]
 

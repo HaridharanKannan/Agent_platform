@@ -21,12 +21,28 @@ def _require_auth():
 
 @ui.page("/audit")
 async def audit_page():
+<<<<<<< HEAD
     from ui.dashboard import require_panel, nav_bar
     if not require_panel("audit"):
         return
 
     nav_bar("audit")
 
+=======
+    if not _require_auth():
+        return
+
+    from ui.dashboard import nav_bar
+    nav_bar("audit")
+
+    role = app.storage.user.get("role", "viewer")
+    if role not in ("admin", "developer"):
+        with ui.column().classes("p-6"):
+            ui.label("Access Denied").classes("text-xl font-bold text-red-600")
+            ui.label("Audit logs are only accessible to admin and developer roles.")
+        return
+
+>>>>>>> origin/main
     state = {
         "action_filter": "",
         "user_filter": "",
@@ -72,6 +88,7 @@ async def audit_page():
                     action_input.set_value(""),
                     user_input.set_value(""),
                     limit_select.set_value(100),
+<<<<<<< HEAD
                     apply_filters(),
                 )).props("dense flat")
 
@@ -80,6 +97,28 @@ async def audit_page():
         #  row so the visual order is preserved, and it's always defined before
         #  refresh_table / export_csv are actually *called*.)
         with ui.card().classes("w-full"):
+=======
+                    asyncio.ensure_future(apply_filters()),
+                )).props("dense flat")
+
+        # Table
+        with ui.card().classes("w-full"):
+            with ui.row().classes("items-center gap-2 mb-3"):
+                ui.label("Log Entries").classes("text-lg font-semibold")
+                refresh_icon = ui.button(
+                    icon="refresh",
+                    on_click=lambda: asyncio.ensure_future(refresh_table()),
+                ).props("flat round dense")
+
+                ui.button(
+                    "Export CSV",
+                    icon="download",
+                    on_click=lambda: asyncio.ensure_future(export_csv()),
+                ).props("flat dense").classes("ml-auto")
+
+            table_container = ui.column().classes("w-full")
+
+>>>>>>> origin/main
             columns = [
                 {"name": "timestamp", "label": "Timestamp", "field": "timestamp", "sortable": True},
                 {"name": "username", "label": "User", "field": "username"},
@@ -106,6 +145,10 @@ async def audit_page():
                         data_str = json.dumps(l["action_data"])
                         if len(data_str) > 80:
                             data_str = data_str[:80] + "…"
+<<<<<<< HEAD
+=======
+                        result_color = "text-green-600" if l["result"] == "success" else "text-red-600"
+>>>>>>> origin/main
                         rows.append({
                             "timestamp": l["timestamp"][:19],
                             "username": l["username"],
@@ -140,6 +183,7 @@ async def audit_page():
                 ui.download(csv_data.encode(), "audit_logs.csv")
                 ui.notify("CSV export ready.", type="positive")
 
+<<<<<<< HEAD
             with ui.row().classes("items-center gap-2 mb-3"):
                 ui.label("Log Entries").classes("text-lg font-semibold")
                 ui.button(
@@ -155,6 +199,8 @@ async def audit_page():
 
             table_container = ui.column().classes("w-full")
 
+=======
+>>>>>>> origin/main
             await refresh_table()
 
         # Pagination

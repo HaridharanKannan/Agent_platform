@@ -7,12 +7,16 @@ Accessible only to super_admin and admin roles.
 
 from __future__ import annotations
 
+<<<<<<< HEAD
 import asyncio
+=======
+>>>>>>> origin/main
 import json
 from datetime import datetime
 
 from nicegui import ui, app
 
+<<<<<<< HEAD
 
 # ── Contextual help helper ────────────────────────────────────────────────────
 
@@ -61,6 +65,8 @@ def _help(title: str, steps: list[str], tips: list[str] | None = None) -> None:
         _hdr.on("click", _toggle)
 
 
+=======
+>>>>>>> origin/main
 COLOR_MAP = {
     "red": "bg-red-100 text-red-800",
     "orange": "bg-orange-100 text-orange-800",
@@ -238,6 +244,7 @@ async def _render_users():
     from auth.rbac import rbac_engine
     from database.init_db import get_connection
 
+<<<<<<< HEAD
     _help("User Management", [
         "Create new user accounts and assign roles that control what each user can access.",
         "Roles are pre-defined permission sets — 'admin' can do everything, 'viewer' can only read.",
@@ -247,6 +254,8 @@ async def _render_users():
         "Create a test user to verify permission settings before rolling out to real users.",
     ])
 
+=======
+>>>>>>> origin/main
     # ── State ──
     search_val = {"v": ""}
     role_filter = {"v": ""}
@@ -697,6 +706,7 @@ async def _render_roles():
 async def _render_api_keys():
     from auth.api_key_manager import api_key_manager
 
+<<<<<<< HEAD
     _help("API Keys", [
         "Issue API keys for programmatic access to the platform (CI/CD, integrations, scripts).",
         "Each key is scoped to specific permissions — issue read-only keys for monitoring tools.",
@@ -706,6 +716,8 @@ async def _render_api_keys():
         "Never embed API keys in source code — use environment variables or a secrets manager.",
     ])
 
+=======
+>>>>>>> origin/main
     container = ui.column().classes("w-full")
 
     async def _refresh():
@@ -1410,6 +1422,7 @@ async def _render_models():
                 )
 
 
+<<<<<<< HEAD
 async def _render_budget_mode():
     """Budget Mode — token/cost reduction settings + savings dashboard. Available to all users."""
     from budget.config import (
@@ -1647,6 +1660,8 @@ async def _render_panel_visibility():
     ui.label("Note: super_admin and admin should always keep Console visible.").classes(
         "text-xs text-orange-500 mt-2"
     )
+=======
+>>>>>>> origin/main
 
 
 @ui.page("/admin")
@@ -1682,7 +1697,10 @@ async def admin_page():
         with ui.tabs().classes("w-full border-b") as tabs:
             tab_profile = ui.tab("My Profile", icon="person")
             tab_models  = ui.tab("Models",     icon="memory")
+<<<<<<< HEAD
             tab_budget  = ui.tab("Budget Mode", icon="savings")
+=======
+>>>>>>> origin/main
             if is_admin:
                 tab_overview  = ui.tab("Overview",    icon="dashboard")
                 tab_users     = ui.tab("Users",       icon="people")
@@ -1691,7 +1709,10 @@ async def admin_page():
                 tab_sessions  = ui.tab("Sessions",    icon="devices")
                 tab_quotas    = ui.tab("Quotas",      icon="data_usage")
                 tab_perms     = ui.tab("Permissions", icon="lock")
+<<<<<<< HEAD
                 tab_panels    = ui.tab("Panel Access", icon="visibility")
+=======
+>>>>>>> origin/main
                 tab_audit     = ui.tab("Audit Log",   icon="fact_check")
 
         with ui.tab_panels(tabs, value=tab_profile).classes("w-full pt-4"):
@@ -1699,8 +1720,11 @@ async def admin_page():
                 await _render_profile()
             with ui.tab_panel(tab_models):
                 await _render_models()
+<<<<<<< HEAD
             with ui.tab_panel(tab_budget):
                 await _render_budget_mode()
+=======
+>>>>>>> origin/main
             if is_admin:
                 with ui.tab_panel(tab_overview):
                     await _render_overview()
@@ -1716,8 +1740,11 @@ async def admin_page():
                     await _render_quotas()
                 with ui.tab_panel(tab_perms):
                     await _render_permissions()
+<<<<<<< HEAD
                 with ui.tab_panel(tab_panels):
                     await _render_panel_visibility()
+=======
+>>>>>>> origin/main
                 with ui.tab_panel(tab_audit):
                     await _render_audit()
 

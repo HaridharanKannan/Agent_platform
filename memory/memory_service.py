@@ -639,6 +639,7 @@ class MemoryService:
             })
         return result
 
+<<<<<<< HEAD
     # ------------------------------------------------------------------ #
     # Semantic memory — full CRUD                                         #
     # ------------------------------------------------------------------ #
@@ -928,5 +929,7 @@ class MemoryService:
             )
             await db.commit()
 
+=======
+>>>>>>> origin/main
 
 memory_service = MemoryService()

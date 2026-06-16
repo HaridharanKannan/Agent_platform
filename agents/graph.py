@@ -11,7 +11,10 @@ from langgraph.graph import StateGraph, END, START
 from langgraph.types import Command
 
 from agents.state import AgentState
+<<<<<<< HEAD
 from budget.middleware import budget_processor_node
+=======
+>>>>>>> origin/main
 from agents.planner import planner_node
 from agents.researcher import researcher_node
 from agents.coder import coder_node
@@ -19,8 +22,11 @@ from agents.document_agent import document_agent_node
 from agents.approval_node import approval_node
 from agents.custom_agent import custom_agent_node
 from agents.ansa_agent import ansa_agent_node
+<<<<<<< HEAD
 from agents.animator_agent import animator_agent_node
 from agents.cae_orchestrator import cae_orchestrator_node
+=======
+>>>>>>> origin/main
 from config import BASE_DIR, settings
 
 
@@ -30,7 +36,10 @@ from config import BASE_DIR, settings
 
 async def memory_load_node(state: AgentState) -> dict:
     """L1-L5: load all memory layers and attach them to state."""
+<<<<<<< HEAD
     logger.info(f"[memory_load] starting sid={state.get('session_id','')[:8]}")
+=======
+>>>>>>> origin/main
     try:
         from memory.memory_service import memory_service
         ctx = await memory_service.load_agent_context(
@@ -109,10 +118,14 @@ async def error_node(state: AgentState) -> dict:
 # Routing functions
 # ------------------------------------------------------------------
 
+<<<<<<< HEAD
 _BUILTIN_AGENTS = {
     "researcher", "coder", "document_agent",
     "ansa_agent", "animator_agent", "cae_orchestrator",
 }
+=======
+_BUILTIN_AGENTS = {"researcher", "coder", "document_agent", "ansa_agent"}
+>>>>>>> origin/main
 
 
 def route_after_memory_load(state: AgentState) -> str:
@@ -175,20 +188,27 @@ def _build_graph() -> StateGraph:
 
     # Add nodes
     workflow.add_node("memory_load", memory_load_node)
+<<<<<<< HEAD
     workflow.add_node("budget_processor", budget_processor_node)
+=======
+>>>>>>> origin/main
     workflow.add_node("planner", planner_node)
     workflow.add_node("researcher", researcher_node)
     workflow.add_node("coder", coder_node)
     workflow.add_node("document_agent", document_agent_node)
     workflow.add_node("custom_agent", custom_agent_node)
     workflow.add_node("ansa_agent", ansa_agent_node)
+<<<<<<< HEAD
     workflow.add_node("animator_agent", animator_agent_node)
     workflow.add_node("cae_orchestrator", cae_orchestrator_node)
+=======
+>>>>>>> origin/main
     workflow.add_node("approval_node", approval_node)
     workflow.add_node("response_formatter", response_formatter_node)
     workflow.add_node("memory_save", memory_save_node)
     workflow.add_node("error_node", error_node)
 
+<<<<<<< HEAD
     # Entry point: load memory → compress via budget processor → route to agent
     workflow.add_edge(START, "memory_load")
     workflow.add_edge("memory_load", "budget_processor")
@@ -204,6 +224,20 @@ def _build_graph() -> StateGraph:
             "ansa_agent":       "ansa_agent",
             "animator_agent":   "animator_agent",
             "cae_orchestrator": "cae_orchestrator",
+=======
+    # Entry point: load memory, then route — skip planner if agent is explicit
+    workflow.add_edge(START, "memory_load")
+    workflow.add_conditional_edges(
+        "memory_load",
+        route_after_memory_load,
+        {
+            "planner":        "planner",
+            "researcher":     "researcher",
+            "coder":          "coder",
+            "document_agent": "document_agent",
+            "custom_agent":   "custom_agent",
+            "ansa_agent":     "ansa_agent",
+>>>>>>> origin/main
         },
     )
 
@@ -220,7 +254,11 @@ def _build_graph() -> StateGraph:
     )
 
     # Each agent may need approval or can go directly to response
+<<<<<<< HEAD
     for agent in ["researcher", "coder", "document_agent", "custom_agent", "animator_agent"]:
+=======
+    for agent in ["researcher", "coder", "document_agent", "custom_agent"]:
+>>>>>>> origin/main
         workflow.add_conditional_edges(
             agent,
             route_after_agent,
@@ -230,9 +268,12 @@ def _build_graph() -> StateGraph:
             },
         )
 
+<<<<<<< HEAD
     # CAE orchestrator manages its own sub-agents internally; goes straight to formatter
     workflow.add_edge("cae_orchestrator", "response_formatter")
 
+=======
+>>>>>>> origin/main
     # ANSA agent — uses requires_approval flag (set by ansa_dynamic_call)
     workflow.add_conditional_edges(
         "ansa_agent",
@@ -266,6 +307,7 @@ class AgentGraph:
         db_path = BASE_DIR / settings.database.path
         db_path.parent.mkdir(parents=True, exist_ok=True)
 
+<<<<<<< HEAD
         checkpoint_path = db_path.parent / "checkpoints.db"
         self._conn = await aiosqlite.connect(str(checkpoint_path))
 
@@ -286,6 +328,16 @@ class AgentGraph:
         workflow = _build_graph()
         self._compiled = workflow.compile(checkpointer=self._checkpointer)
         logger.info("AgentGraph initialized with SQLite checkpointer (busy_timeout=15s).")
+=======
+        # Keep a dedicated persistent connection for the checkpointer
+        checkpoint_path = db_path.parent / "checkpoints.db"
+        self._conn = await aiosqlite.connect(str(checkpoint_path))
+        self._checkpointer = AsyncSqliteSaver(self._conn)
+
+        workflow = _build_graph()
+        self._compiled = workflow.compile(checkpointer=self._checkpointer)
+        logger.info("AgentGraph initialized with SQLite checkpointer.")
+>>>>>>> origin/main
 
     @property
     def compiled(self):
@@ -319,7 +371,10 @@ class AgentGraph:
         tokens = set_mcp_credentials(
             user_id=state.get("mcp_user_id", ""),
             api_key=state.get("mcp_api_key", ""),
+<<<<<<< HEAD
             agent_id=state.get("mcp_agent_id", ""),
+=======
+>>>>>>> origin/main
         )
         status = "success"
         error_msg = ""
@@ -358,7 +413,10 @@ class AgentGraph:
         tokens = set_mcp_credentials(
             user_id=state.get("mcp_user_id", ""),
             api_key=state.get("mcp_api_key", ""),
+<<<<<<< HEAD
             agent_id=state.get("mcp_agent_id", ""),
+=======
+>>>>>>> origin/main
         )
         try:
             config = {"configurable": {"thread_id": thread_id}}

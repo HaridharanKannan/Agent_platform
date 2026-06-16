@@ -103,6 +103,7 @@ class MCPClient:
     # Tools                                                                 #
     # ------------------------------------------------------------------ #
 
+<<<<<<< HEAD
     async def list_tools(self, creds: dict | None = None) -> list[MCPTool]:
         """Fetch the tool list from the MCP server.
 
@@ -129,6 +130,14 @@ class MCPClient:
                 # Only update shared state for the "global" (no-creds) call
                 self._tools = tools
             return tools
+=======
+    async def list_tools(self) -> list[MCPTool]:
+        try:
+            result = await self._rpc("tools/list", {})
+            raw_tools = result.get("tools", []) if result else []
+            self._tools = [MCPTool.from_dict(t) for t in raw_tools]
+            return self._tools
+>>>>>>> origin/main
         except Exception as e:
             logger.error(f"MCP list_tools error: {e}")
             return []
@@ -142,7 +151,11 @@ class MCPClient:
 
             if _needs_auth or _needs_session:
                 from mcp.credentials import get_mcp_credentials
+<<<<<<< HEAD
                 ctx_uid, ctx_key, _ = get_mcp_credentials()
+=======
+                ctx_uid, ctx_key = get_mcp_credentials()
+>>>>>>> origin/main
                 _uid = ctx_uid or (creds or {}).get("user_id", "")
                 _key = ctx_key or (creds or {}).get("api_key", "")
                 if not _uid or not _key:
@@ -249,6 +262,7 @@ class MCPClient:
                     for item in content
                     if item.get("type") == "text"
                 ]
+<<<<<<< HEAD
                 text = "\n".join(parts) if parts else str(result)
             else:
                 text = str(content)
@@ -269,6 +283,11 @@ class MCPClient:
                 self._session_id = None
                 self._session_pool.clear()
                 self._session_owners.clear()
+=======
+                return "\n".join(parts) if parts else str(result)
+            return str(content)
+        except Exception as e:
+>>>>>>> origin/main
             logger.error(f"MCP call_tool [{name}] error: {e}")
             return f"[Error: {e}]"
 
@@ -400,8 +419,12 @@ class MCPClient:
         return self._req_id
 
     async def _rpc(
+<<<<<<< HEAD
         self, method: str, params: dict, creds: dict | None = None,
         include_session: bool = True,
+=======
+        self, method: str, params: dict, creds: dict | None = None
+>>>>>>> origin/main
     ) -> Optional[Any]:
         req = {
             "jsonrpc": "2.0",
@@ -411,7 +434,11 @@ class MCPClient:
         }
         if self.transport == "stdio":
             return await self._stdio_rpc(req)
+<<<<<<< HEAD
         return await self._http_rpc(req, creds=creds, include_session=include_session)
+=======
+        return await self._http_rpc(req, creds=creds)
+>>>>>>> origin/main
 
     async def _notify(self, method: str, params: dict) -> None:
         msg = {"jsonrpc": "2.0", "method": method, "params": params}
@@ -440,11 +467,16 @@ class MCPClient:
     # HTTP / Streamable-HTTP transport                                      #
     # ------------------------------------------------------------------ #
 
+<<<<<<< HEAD
     def _build_headers(self, creds: dict | None = None, include_session: bool = True) -> dict:
+=======
+    def _build_headers(self, creds: dict | None = None) -> dict:
+>>>>>>> origin/main
         """
         Build HTTP headers for MCP Streamable HTTP transport.
 
         Credential priority (highest wins):
+<<<<<<< HEAD
           1. Async context variables (set per-agent by stream_run/custom_agent_node)
           2. Explicit `creds` dict passed to this call (per-user list_tools calls)
           3. NiceGUI session storage (mcp_user_id / mcp_api_key) — reliable
@@ -457,6 +489,15 @@ class MCPClient:
         the Mcp-Session-Id header — the server always needs it to route requests to
         the correct session.  Response-side session capture is controlled separately
         in ``_http_rpc``.
+=======
+          1. Async context variables (set by stream_run/run per logged-in user)
+          2. Explicit `creds` dict passed to this call
+          3. NiceGUI session storage (mcp_user_id / mcp_api_key) — reliable
+             fallback when LangGraph task creation breaks contextvars propagation
+          4. Static user_id / api_key stored in the server config
+          5. Extra headers dict in server config
+        Followed by Mcp-Session-Id if a session is established.
+>>>>>>> origin/main
         """
         from mcp.credentials import get_mcp_credentials
 
@@ -471,11 +512,16 @@ class MCPClient:
         # This means a user who has only set their user_id still gets the
         # server-level api_key (and vice-versa), rather than silently dropping
         # whichever field is empty.
+<<<<<<< HEAD
         ctx_uid, ctx_key, ctx_agent_id = get_mcp_credentials()
+=======
+        ctx_uid, ctx_key = get_mcp_credentials()
+>>>>>>> origin/main
 
         # NiceGUI's own context vars propagate through asyncio task chains even
         # when LangGraph's internal tasks break the mcp.credentials propagation.
         # Read once here so every _pick() call can use it without re-importing.
+<<<<<<< HEAD
         _nicegui_uid = _nicegui_key = _nicegui_agent_id = ""
         try:
             from nicegui import app as _ng_app
@@ -483,6 +529,14 @@ class MCPClient:
             _nicegui_uid      = (_s.get("mcp_user_id", "") or _s.get("username", "")).strip().strip("\"'")
             _nicegui_key      = (_s.get("mcp_api_key", "")).strip().strip("\"'")
             _nicegui_agent_id = (_s.get("mcp_agent_id", "")).strip().strip("\"'")
+=======
+        _nicegui_uid = _nicegui_key = ""
+        try:
+            from nicegui import app as _ng_app
+            _s = _ng_app.storage.user
+            _nicegui_uid = (_s.get("mcp_user_id", "") or _s.get("username", "")).strip().strip("\"'")
+            _nicegui_key = (_s.get("mcp_api_key", "")).strip().strip("\"'")
+>>>>>>> origin/main
         except Exception:
             pass
 
@@ -505,6 +559,7 @@ class MCPClient:
             # 4. Server-config fallback (only when no per-user source exists)
             return self.config.get(config_key, "").strip().strip("\"'")
 
+<<<<<<< HEAD
         uid      = _pick(ctx_uid,      "user_id", "user_id")
         key      = _pick(ctx_key,      "api_key",  "api_key")
         # agent_id resolution:
@@ -523,14 +578,27 @@ class MCPClient:
             f"ctx_uid={ctx_uid!r} ctx_key={ctx_key[:8]!r} ctx_agent_id={ctx_agent_id!r} "
             f"ng_uid={_nicegui_uid!r} ng_key={_nicegui_key[:8]!r} "
             f"→ sending uid={uid!r} key={key[:8]!r} agent_id={agent_id!r}"
+=======
+        uid = _pick(ctx_uid, "user_id", "user_id")
+        key = _pick(ctx_key, "api_key", "api_key")
+
+        logger.info(
+            f"MCP [{self.config.get('name')}] cred-resolve: "
+            f"ctx_uid={ctx_uid!r} ctx_key={ctx_key[:8]!r} "
+            f"ng_uid={_nicegui_uid!r} ng_key={_nicegui_key[:8]!r} "
+            f"→ sending uid={uid!r} key={key[:8]!r}"
+>>>>>>> origin/main
         )
 
         if uid:
             headers["x-user-id"] = uid
         if key:
             headers["x-api-key"] = key
+<<<<<<< HEAD
         if agent_id:
             headers["x-agent-id"] = agent_id
+=======
+>>>>>>> origin/main
 
         # Extra / override headers from server config
         extra = self.config.get("headers", {})
@@ -544,21 +612,34 @@ class MCPClient:
         return headers
 
     async def _http_rpc(
+<<<<<<< HEAD
         self, req: dict, creds: dict | None = None, include_session: bool = True,
     ) -> Optional[Any]:
         url = self.config.get("url", "")
         headers = self._build_headers(creds, include_session=include_session)
+=======
+        self, req: dict, creds: dict | None = None
+    ) -> Optional[Any]:
+        url = self.config.get("url", "")
+        headers = self._build_headers(creds)
+>>>>>>> origin/main
         timeout = self.config.get("timeout", 30)
         method = req.get("method", "?")
 
         try:
             async with httpx.AsyncClient(timeout=timeout) as client:
                 resp = await client.post(url, json=req, headers=headers)
+<<<<<<< HEAD
                 # Capture session ID only for shared-session requests; skip for
                 # per-user probes (include_session=False) so they never overwrite
                 # the shared MCPClient session that other callers depend on.
                 sid = resp.headers.get("mcp-session-id")
                 if include_session and sid and sid != self._session_id:
+=======
+                # Capture session ID sent by the server (Streamable HTTP spec)
+                sid = resp.headers.get("mcp-session-id")
+                if sid and sid != self._session_id:
+>>>>>>> origin/main
                     self._session_id = sid
                     logger.debug(
                         f"MCP [{self.config.get('name')}] session ID: {sid[:20]}…"

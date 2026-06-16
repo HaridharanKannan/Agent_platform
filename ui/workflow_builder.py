@@ -15,6 +15,7 @@ from fastapi import Request
 from fastapi.responses import HTMLResponse
 from nicegui import ui, app
 
+<<<<<<< HEAD
 
 # ── Contextual help helper ────────────────────────────────────────────────────
 
@@ -63,6 +64,8 @@ def _help(title: str, steps: list[str], tips: list[str] | None = None) -> None:
         _hdr.on("click", _toggle)
 
 
+=======
+>>>>>>> origin/main
 # ─── Full-page canvas HTML ────────────────────────────────────────────────────
 
 FLOW_EDITOR_HTML = r"""<!DOCTYPE html>
@@ -1142,6 +1145,7 @@ def _require_auth():
 
 @ui.page("/workflows")
 async def workflows_page():
+<<<<<<< HEAD
     """Workflow landing page with guide — launches the full-screen canvas editor."""
     from ui.dashboard import require_panel, nav_bar
     if not require_panel("workflows"):
@@ -1175,6 +1179,12 @@ async def workflows_page():
             "Open Workflow Editor", icon="open_in_new",
             on_click=lambda: ui.navigate.to("/workflow-studio-editor"),
         ).classes("bg-blue-600 text-white").props("dense")
+=======
+    """Redirect /workflows → Enterprise Workflow Studio."""
+    if not _require_auth():
+        return
+    ui.navigate.to("/workflow-studio-editor")
+>>>>>>> origin/main
 
 
 # ─── FastAPI routes for workflow editor (registered in app.py) ────────────────

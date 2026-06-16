@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+<<<<<<< HEAD
 import asyncio
+=======
+>>>>>>> origin/main
 import hashlib
 import json
 import re
@@ -56,10 +59,18 @@ def _filter_clean_chunks(chunks: list[str], min_chars: int = 20) -> list[str]:
     return cleaned
 
 
+<<<<<<< HEAD
 from rag.chroma_client import get_chroma_client
 
 # Alias kept for backwards-compat with rag_studio.py and any other callers.
 _chroma_client_async = get_chroma_client
+=======
+def _chroma_client():
+    import chromadb
+    p = BASE_DIR / settings.storage.vectors
+    p.mkdir(parents=True, exist_ok=True)
+    return chromadb.PersistentClient(path=str(p))
+>>>>>>> origin/main
 
 
 # ── File parsers ─────────────────────────────────────────────────────────────
@@ -165,11 +176,17 @@ class CollectionManager:
         now        = datetime.utcnow().isoformat()
 
         # Create ChromaDB collection
+<<<<<<< HEAD
         client = await _chroma_client_async()
         _cname = chroma_name
         await asyncio.to_thread(
             client.get_or_create_collection,
             _cname,
+=======
+        client = _chroma_client()
+        client.get_or_create_collection(
+            name=chroma_name,
+>>>>>>> origin/main
             metadata={"hnsw:space": "cosine"},
         )
 
@@ -224,6 +241,7 @@ class CollectionManager:
             d["index_embedding_config"] = {}
         return d
 
+<<<<<<< HEAD
     async def list(
         self,
         owner_id: int | None = None,
@@ -236,6 +254,10 @@ class CollectionManager:
         Everyone else: own + admin-owned + public/internal + explicitly granted.
         agent_id: when set, also includes collections granted to that agent.
         """
+=======
+    async def list(self, owner_id: int | None = None) -> List[dict]:
+        # Live counts from rag_collection_docs + pipeline embedding info.
+>>>>>>> origin/main
         sql = """
             SELECT rc.*,
                    COALESCE(live.doc_count,   0) AS document_count,
@@ -260,6 +282,7 @@ class CollectionManager:
             ORDER  BY rc.created_at DESC
         """
         async with get_connection() as db:
+<<<<<<< HEAD
             is_admin = role in ("admin", "super_admin")
             if is_admin or owner_id is None:
                 cur = await db.execute(sql.format(where=""))
@@ -358,14 +381,29 @@ class CollectionManager:
                 (collection_id, target_type, target_id),
             )
             await db.commit()
+=======
+            if owner_id is not None:
+                cur = await db.execute(
+                    sql.format(where="WHERE rc.owner_id = ?"), (owner_id,)
+                )
+            else:
+                cur = await db.execute(sql.format(where=""))
+            rows = await cur.fetchall()
+        return [dict(r) for r in rows]
+>>>>>>> origin/main
 
     async def delete(self, collection_id: str) -> None:
         coll = await self.get(collection_id)
         if coll:
             try:
+<<<<<<< HEAD
                 client = await _chroma_client_async()
                 _cname = coll["chroma_name"]
                 await asyncio.to_thread(client.delete_collection, _cname)
+=======
+                client = _chroma_client()
+                client.delete_collection(coll["chroma_name"])
+>>>>>>> origin/main
             except Exception as exc:
                 logger.warning(f"ChromaDB delete: {exc}")
         async with get_connection() as db:
@@ -481,6 +519,24 @@ class CollectionManager:
         doc_id = str(uuid.uuid4())
         now    = datetime.utcnow().isoformat()
 
+<<<<<<< HEAD
+=======
+        # Store in ChromaDB
+        client     = _chroma_client()
+        collection = client.get_or_create_collection(
+            name=coll["chroma_name"],
+            metadata={"hnsw:space": "cosine"},
+        )
+
+        # Remove stale chunks for this doc
+        try:
+            old = collection.get(where={"doc_id": doc_id})
+            if old["ids"]:
+                collection.delete(ids=old["ids"])
+        except Exception:
+            pass
+
+>>>>>>> origin/main
         chunk_ids  = [f"{doc_id}_{i}" for i in range(len(chunks))]
         metadatas  = [
             {
@@ -491,6 +547,7 @@ class CollectionManager:
             }
             for i in range(len(chunks))
         ]
+<<<<<<< HEAD
 
         # Store in ChromaDB — run sync chroma calls off the event loop
         client     = await _chroma_client_async()
@@ -515,6 +572,10 @@ class CollectionManager:
                     documents=_chunks, metadatas=_metas)
 
         await asyncio.to_thread(_chroma_store)
+=======
+        collection.add(ids=chunk_ids, embeddings=embeddings,
+                        documents=chunks, metadatas=metadatas)
+>>>>>>> origin/main
 
         # Persist chunks to SQLite (needed for BM25)
         total_tokens = 0
@@ -568,6 +629,7 @@ class CollectionManager:
             rows = await cur.fetchall()
         return [dict(r) for r in rows]
 
+<<<<<<< HEAD
     async def list_chunks(self, doc_id: str, limit: int = 500) -> list[dict]:
         async with get_connection() as db:
             cur = await db.execute(
@@ -613,10 +675,13 @@ class CollectionManager:
             ]
         return "\n".join(lines)
 
+=======
+>>>>>>> origin/main
     async def delete_document(self, collection_id: str, doc_id: str) -> None:
         coll = await self.get(collection_id)
         if coll:
             try:
+<<<<<<< HEAD
                 client = await _chroma_client_async()
                 _cname = coll["chroma_name"]
                 _did   = doc_id
@@ -628,6 +693,13 @@ class CollectionManager:
                         col.delete(ids=old["ids"])
 
                 await asyncio.to_thread(_chroma_del)
+=======
+                client = _chroma_client()
+                col    = client.get_or_create_collection(name=coll["chroma_name"])
+                old    = col.get(where={"doc_id": doc_id})
+                if old["ids"]:
+                    col.delete(ids=old["ids"])
+>>>>>>> origin/main
             except Exception as exc:
                 logger.warning(f"ChromaDB doc delete: {exc}")
         async with get_connection() as db:
@@ -663,6 +735,7 @@ class CollectionManager:
         if not coll:
             return {"success": False, "error": "Collection not found"}
         try:
+<<<<<<< HEAD
             client = await _chroma_client_async()
             _cname = coll["chroma_name"]
 
@@ -674,6 +747,17 @@ class CollectionManager:
                 client.get_or_create_collection(name=_cname, metadata={"hnsw:space": "cosine"})
 
             await asyncio.to_thread(_chroma_rebuild)
+=======
+            client = _chroma_client()
+            try:
+                client.delete_collection(coll["chroma_name"])
+            except Exception:
+                pass
+            client.get_or_create_collection(
+                name=coll["chroma_name"],
+                metadata={"hnsw:space": "cosine"},
+            )
+>>>>>>> origin/main
             async with get_connection() as db:
                 await db.execute(
                     "UPDATE rag_collections SET chunk_count=0, document_count=0, total_tokens=0 "
@@ -796,12 +880,18 @@ class CollectionManager:
         cfg        = pipeline.get("embedding_config") or {}
         em_model   = pipeline["embedding_model"]
         em_provider= pipeline.get("embedding_provider", "local")
+<<<<<<< HEAD
         chroma_cli = await _chroma_client_async()
         _coll_name = coll["chroma_name"]
         chroma_col = await asyncio.to_thread(
             chroma_cli.get_or_create_collection,
             _coll_name,
             metadata={"hnsw:space": "cosine"},
+=======
+        chroma_cli = _chroma_client()
+        chroma_col = chroma_cli.get_or_create_collection(
+            name=coll["chroma_name"], metadata={"hnsw:space": "cosine"}
+>>>>>>> origin/main
         )
         now          = datetime.utcnow().isoformat()
         total_docs   = 0
@@ -837,6 +927,7 @@ class CollectionManager:
             # Per-file update when not doing a full clear
             if not clear_first:
                 try:
+<<<<<<< HEAD
                     _fname = html_file.name
                     _col   = chroma_col
                     old    = await asyncio.to_thread(
@@ -845,6 +936,11 @@ class CollectionManager:
                     if old["ids"]:
                         _ids = old["ids"]
                         await asyncio.to_thread(_col.delete, ids=_ids)
+=======
+                    old = chroma_col.get(where={"source": html_file.name})
+                    if old["ids"]:
+                        chroma_col.delete(ids=old["ids"])
+>>>>>>> origin/main
                 except Exception:
                     pass
 
@@ -858,6 +954,7 @@ class CollectionManager:
                 all_embeddings.extend(embs)
 
             chunk_ids = [f"{doc_id}_{i}" for i in range(len(chunks))]
+<<<<<<< HEAD
             _cids  = chunk_ids
             _embs  = all_embeddings
             _cks   = chunks
@@ -866,6 +963,10 @@ class CollectionManager:
             await asyncio.to_thread(
                 lambda: _col.add(ids=_cids, embeddings=_embs, documents=_cks, metadatas=_mds)
             )
+=======
+            chroma_col.add(ids=chunk_ids, embeddings=all_embeddings,
+                           documents=chunks, metadatas=mds)
+>>>>>>> origin/main
 
             file_tokens = sum(max(1, len(c) // 4) for c in chunks)
             total_tokens += file_tokens
@@ -1014,6 +1115,7 @@ class CollectionManager:
         total_tokens = sum(r["token_count"] for r in html_docs)
 
         try:
+<<<<<<< HEAD
             chroma_cli = await _chroma_client_async()
             _cname     = coll["chroma_name"]
             chroma_col = await asyncio.to_thread(chroma_cli.get_or_create_collection, _cname)
@@ -1025,6 +1127,15 @@ class CollectionManager:
                     if old["ids"]:
                         _ids = old["ids"]
                         await asyncio.to_thread(_col.delete, ids=_ids)
+=======
+            chroma_cli = _chroma_client()
+            chroma_col = chroma_cli.get_or_create_collection(name=coll["chroma_name"])
+            for doc_id in doc_ids:
+                try:
+                    old = chroma_col.get(where={"doc_id": doc_id})
+                    if old["ids"]:
+                        chroma_col.delete(ids=old["ids"])
+>>>>>>> origin/main
                 except Exception:
                     pass
         except Exception as exc:
@@ -1066,6 +1177,7 @@ class CollectionManager:
         if not coll:
             return None
         try:
+<<<<<<< HEAD
             chroma_cli = await _chroma_client_async()
             _cname = coll["chroma_name"]
             _fname = full_name
@@ -1075,6 +1187,14 @@ class CollectionManager:
                 return col.get(where={"full_name": {"$eq": _fname}}, include=["metadatas"])
 
             result = await asyncio.to_thread(_get)
+=======
+            chroma_cli = _chroma_client()
+            chroma_col = chroma_cli.get_or_create_collection(name=coll["chroma_name"])
+            result     = chroma_col.get(
+                where={"full_name": {"$eq": full_name}},
+                include=["metadatas"],
+            )
+>>>>>>> origin/main
             if result.get("metadatas"):
                 return result["metadatas"][0]
         except Exception as exc:

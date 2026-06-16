@@ -1,7 +1,17 @@
 /storage/models
+<<<<<<< HEAD
 /storage/checkpoints
 /storage/vectors
 /storage/checkpoints.db
 /storage/checkpoints.db-shm
 /storage/checkpoints.db-wal
 /storage/database.db
+=======
+/storage/vectors
+/storage/database
+/storage/agent_logs
+/storage/checkpoints.db
+/storage/database.db
+/storage/checkpoints.db-shm
+/storage/checkpoints.db-wal
+>>>>>>> origin/main

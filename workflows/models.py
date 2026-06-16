@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
+<<<<<<< HEAD
 from pydantic import BaseModel, Field, model_validator
+=======
+from pydantic import BaseModel, Field
+>>>>>>> origin/main
 
 
 class NodePosition(BaseModel):
@@ -33,6 +37,7 @@ class WorkflowEdge(BaseModel):
     label: str = ""
     condition: str = ""
 
+<<<<<<< HEAD
     @model_validator(mode="before")
     @classmethod
     def _normalise_handles(cls, v: Any) -> Any:
@@ -44,6 +49,8 @@ class WorkflowEdge(BaseModel):
                 v = dict(v, target_handle=v["targetHandle"])
         return v
 
+=======
+>>>>>>> origin/main
 
 class WorkflowGraph(BaseModel):
     nodes: List[WorkflowNode] = Field(default_factory=list)

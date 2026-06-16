@@ -2,14 +2,21 @@
 
 from __future__ import annotations
 
+<<<<<<< HEAD
 import asyncio
+=======
+>>>>>>> origin/main
 import uuid
 from pathlib import Path
 from typing import Optional
 
 from loguru import logger
 
+<<<<<<< HEAD
 from config import settings
+=======
+from config import settings, BASE_DIR
+>>>>>>> origin/main
 from database.init_db import get_connection
 from rag.chunking import chunk_text
 from rag.embedding import embedding_model
@@ -54,6 +61,7 @@ PARSERS = {
 
 
 class IngestionPipeline:
+<<<<<<< HEAD
     async def _get_collection_async(self, workspace: str = "default"):
         """Return a ChromaDB collection using the shared process-wide client."""
         from rag.chroma_client import get_chroma_client
@@ -62,6 +70,21 @@ class IngestionPipeline:
         return await asyncio.to_thread(
             client.get_or_create_collection,
             collection_name,
+=======
+    def __init__(self):
+        self._chroma = None
+
+    def _get_collection(self, workspace: str = "default"):
+        if self._chroma is None:
+            import chromadb
+            vector_path = BASE_DIR / settings.storage.vectors
+            vector_path.mkdir(parents=True, exist_ok=True)
+            self._chroma = chromadb.PersistentClient(path=str(vector_path))
+
+        collection_name = f"{settings.rag.collection_name}_{workspace}"
+        return self._chroma.get_or_create_collection(
+            name=collection_name,
+>>>>>>> origin/main
             metadata={"hnsw:space": "cosine"},
         )
 
@@ -97,7 +120,11 @@ class IngestionPipeline:
 
         # Store in ChromaDB
         doc_id = doc_id or str(uuid.uuid4())
+<<<<<<< HEAD
         collection = await self._get_collection_async(workspace)
+=======
+        collection = self._get_collection(workspace)
+>>>>>>> origin/main
 
         chunk_ids = [f"{doc_id}_chunk_{i}" for i in range(len(chunks))]
         metadatas = [
@@ -110,6 +137,7 @@ class IngestionPipeline:
             for i in range(len(chunks))
         ]
 
+<<<<<<< HEAD
         _doc_id   = doc_id
         _col      = collection
         _cids     = chunk_ids
@@ -127,6 +155,22 @@ class IngestionPipeline:
             _col.add(ids=_cids, embeddings=_embs, documents=_cks, metadatas=_metas)
 
         await asyncio.to_thread(_chroma_store)
+=======
+        # Remove existing chunks for this doc
+        try:
+            existing = collection.get(where={"doc_id": doc_id})
+            if existing["ids"]:
+                collection.delete(ids=existing["ids"])
+        except Exception:
+            pass
+
+        collection.add(
+            ids=chunk_ids,
+            embeddings=embeddings,
+            documents=chunks,
+            metadatas=metadatas,
+        )
+>>>>>>> origin/main
 
         # Update database record
         async with get_connection() as db:
@@ -170,6 +214,7 @@ class IngestionPipeline:
 
     async def delete_document(self, doc_id: str, workspace: str = "default") -> None:
         try:
+<<<<<<< HEAD
             collection = await self._get_collection_async(workspace)
             _did = doc_id
             _col = collection
@@ -180,6 +225,12 @@ class IngestionPipeline:
                     _col.delete(ids=existing["ids"])
 
             await asyncio.to_thread(_chroma_del)
+=======
+            collection = self._get_collection(workspace)
+            existing = collection.get(where={"doc_id": doc_id})
+            if existing["ids"]:
+                collection.delete(ids=existing["ids"])
+>>>>>>> origin/main
         except Exception as e:
             logger.warning(f"ChromaDB delete warning: {e}")
 

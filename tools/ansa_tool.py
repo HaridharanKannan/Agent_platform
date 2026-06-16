@@ -265,6 +265,7 @@ async def ansa_discover(query: str = "", top_k: int = 5, **_ignored) -> str:
                 f"Indexed document count: {doc_count}"
             )
 
+<<<<<<< HEAD
         # ── Step 2: Hybrid retrieval (forced) ────────────────────────────────
         # Always use hybrid (BM25 + dense) for ANSA discovery — BM25 strongly
         # prefers chunks whose text contains the exact keyword (e.g. "imports"
@@ -305,6 +306,13 @@ async def ansa_discover(query: str = "", top_k: int = 5, **_ignored) -> str:
             key=lambda r: (-_direction_boost(r), -r.get("score", 0.0)),
         )[:top_k]
 
+=======
+        # ── Step 2: Hybrid retrieval ──────────────────────────────────────────
+        results = await collection_manager.search(cid, query, top_k=top_k)
+        if not results:
+            return f"No matching ANSA API items found for: '{query}'."
+
+>>>>>>> origin/main
         lines = [f"Found {len(results)} ANSA API match(es) for '{query}':\n"]
         for i, r in enumerate(results, 1):
             meta      = r.get("metadata", {})
@@ -546,9 +554,12 @@ async def ansa_dynamic_call(
 # ── Registration ───────────────────────────────────────────────────────────────
 
 def register_ansa_tools(registry) -> None:
+<<<<<<< HEAD
     from tools.registry import ToolCategory, ToolType
     _kw = dict(tool_type=ToolType.PLATFORM, category=ToolCategory.CAE,
                source="tools.ansa_tool", owner="ansa_agent", tags=["ansa", "cae", "simulation"])
+=======
+>>>>>>> origin/main
     registry.register(
         name        = "ansa_discover",
         description = (
@@ -559,6 +570,7 @@ def register_ansa_tools(registry) -> None:
         ),
         permission  = "tools:ansa:discover",
         handler     = ansa_discover,
+<<<<<<< HEAD
         metadata    = {
             "param_query": (
                 "Natural language search query describing the ANSA operation "
@@ -567,6 +579,8 @@ def register_ansa_tools(registry) -> None:
             "param_top_k": "Number of top matching API methods to return (default: 5)",
         },
         **_kw,
+=======
+>>>>>>> origin/main
     )
     registry.register(
         name             = "ansa_dynamic_call",
@@ -580,6 +594,7 @@ def register_ansa_tools(registry) -> None:
         permission       = "tools:ansa:execute",
         handler          = ansa_dynamic_call,
         requires_approval= True,
+<<<<<<< HEAD
         metadata         = {
             "param_method":    (
                 "Full dotted ANSA API method name obtained from ansa_discover "
@@ -591,5 +606,7 @@ def register_ansa_tools(registry) -> None:
             ),
         },
         **_kw,
+=======
+>>>>>>> origin/main
     )
     logger.info("Registered ANSA tools: ansa_discover, ansa_dynamic_call")

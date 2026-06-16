@@ -114,9 +114,12 @@ async def ansa_agent_node(state: AgentState) -> dict:
         system_parts.append(dk_text)
 
     system_prompt = "\n\n".join(system_parts)
+<<<<<<< HEAD
     from agents.agent_definition import apply_training_overlay
     _agent_id = state.get("preferred_agent", "") or "ansa_agent"
     system_prompt = await apply_training_overlay(_agent_id, system_prompt)
+=======
+>>>>>>> origin/main
 
     if tool_exec_map:
         desc_lines: list[str] = []

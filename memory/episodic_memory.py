@@ -6,24 +6,41 @@ and lessons learned — enabling agents to recall similar past experiences.
 
 from __future__ import annotations
 
+<<<<<<< HEAD
 import asyncio
+=======
+>>>>>>> origin/main
 import json
 import uuid
 from datetime import datetime, timezone
 from typing import Optional
 
+<<<<<<< HEAD
 from loguru import logger
 
 from config import settings
+=======
+import chromadb
+from loguru import logger
+
+from config import settings, BASE_DIR
+>>>>>>> origin/main
 from database.init_db import get_connection
 from rag.embedding import embedding_model
 
 
 class EpisodicMemory:
+<<<<<<< HEAD
+=======
+    def __init__(self):
+        self._chroma: Optional[chromadb.PersistentClient] = None
+
+>>>>>>> origin/main
     # ------------------------------------------------------------------ #
     # ChromaDB helpers                                                     #
     # ------------------------------------------------------------------ #
 
+<<<<<<< HEAD
     async def _get_collection_async(self):
         """Return the episodic memory collection using the shared process-wide client."""
         from rag.chroma_client import get_chroma_client
@@ -31,6 +48,15 @@ class EpisodicMemory:
         return await asyncio.to_thread(
             client.get_or_create_collection,
             "episodic_memory",
+=======
+    def _get_collection(self):
+        if self._chroma is None:
+            path = BASE_DIR / settings.storage.vectors
+            path.mkdir(parents=True, exist_ok=True)
+            self._chroma = chromadb.PersistentClient(path=str(path))
+        return self._chroma.get_or_create_collection(
+            name="episodic_memory",
+>>>>>>> origin/main
             metadata={"hnsw:space": "cosine"},
         )
 
@@ -75,9 +101,14 @@ class EpisodicMemory:
         try:
             embedding = await embedding_model.embed_one_async(embed_text)
             if embedding:
+<<<<<<< HEAD
                 collection = await self._get_collection_async()
                 await asyncio.to_thread(
                     collection.add,
+=======
+                collection = self._get_collection()
+                collection.add(
+>>>>>>> origin/main
                     ids=[episode_id],
                     embeddings=[embedding],
                     documents=[embed_text[:1000]],
@@ -111,8 +142,13 @@ class EpisodicMemory:
         top_k: int = 5,
     ) -> list[dict]:
         try:
+<<<<<<< HEAD
             collection = await self._get_collection_async()
             count = await asyncio.to_thread(collection.count)
+=======
+            collection = self._get_collection()
+            count = collection.count()
+>>>>>>> origin/main
             if count == 0:
                 return []
 
@@ -120,8 +156,12 @@ class EpisodicMemory:
             if not embedding:
                 return []
 
+<<<<<<< HEAD
             results = await asyncio.to_thread(
                 collection.query,
+=======
+            results = collection.query(
+>>>>>>> origin/main
                 query_embeddings=[embedding],
                 n_results=min(top_k, count),
                 where={"user_id": str(user_id)},
@@ -213,8 +253,13 @@ class EpisodicMemory:
             )
             await db.commit()
         try:
+<<<<<<< HEAD
             collection = await self._get_collection_async()
             await asyncio.to_thread(collection.delete, ids=[episode_id])
+=======
+            collection = self._get_collection()
+            collection.delete(ids=[episode_id])
+>>>>>>> origin/main
         except Exception:
             pass
 

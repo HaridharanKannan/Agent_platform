@@ -78,12 +78,16 @@ class OllamaClient:
                 return data["message"]["content"]
         except httpx.TimeoutException:
             success = False
+<<<<<<< HEAD
             logger.warning(f"chat timeout after {self.timeout}s for model={model}")
             return (
                 f"[The model ({model}) did not respond within {self.timeout}s. "
                 f"Ollama is running but the request took too long — "
                 f"try a smaller model or reduce the conversation length.]"
             )
+=======
+            return "[Error: LLM request timed out. Ensure Ollama is running and the model is loaded.]"
+>>>>>>> origin/main
         except Exception as e:
             success = False
             logger.error(f"Ollama chat error: {e}")
@@ -200,12 +204,15 @@ class OllamaClient:
     # Chat with native tool calling (Ollama >= 0.3 / llama3.1+)
     # ------------------------------------------------------------------
 
+<<<<<<< HEAD
     @staticmethod
     def _is_thinking_model(model: str) -> bool:
         """qwen3, deepseek-r1, qwq, etc. support think:false to skip CoT."""
         m = model.lower()
         return any(x in m for x in ("qwen3", "deepseek-r1", "qwq", "qvq"))
 
+=======
+>>>>>>> origin/main
     async def chat_with_tools(
         self,
         messages: List[dict],
@@ -229,18 +236,25 @@ class OllamaClient:
             payload_messages.append({"role": "system", "content": system})
         payload_messages.extend(messages)
 
+<<<<<<< HEAD
         options: dict = {"temperature": temperature}
         # Thinking models (qwen3, deepseek-r1, qwq) spend 60-120s on CoT before
         # tool routing — unnecessary overhead. Disable it for tool calls.
         if self._is_thinking_model(model):
             options["think"] = False
 
+=======
+>>>>>>> origin/main
         payload = {
             "model": model,
             "messages": payload_messages,
             "tools": tools,
             "stream": False,
+<<<<<<< HEAD
             "options": options,
+=======
+            "options": {"temperature": temperature},
+>>>>>>> origin/main
         }
 
         t0 = time.monotonic()
@@ -261,6 +275,7 @@ class OllamaClient:
             if not content and msg.get("thinking"):
                 content = msg["thinking"]
             return {
+<<<<<<< HEAD
                 "content":           content,
                 "tool_calls":        msg.get("tool_calls") or [],
                 "prompt_tokens":     prompt_tokens,
@@ -289,6 +304,17 @@ class OllamaClient:
             logger.warning(f"chat_with_tools error ({type(e).__name__}, will fall back to plain chat): {e}")
             text = await self.chat(messages, model=model, system=system, temperature=temperature)
             return {"content": text, "tool_calls": [], "prompt_tokens": 0, "completion_tokens": 0}
+=======
+                "content": content,
+                "tool_calls": msg.get("tool_calls") or [],
+            }
+        except Exception as e:
+            success = False
+            logger.warning(f"chat_with_tools error (will fall back to plain chat): {e}")
+            # Fallback: plain chat, no tool execution this turn
+            text = await self.chat(messages, model=model, system=system, temperature=temperature)
+            return {"content": text, "tool_calls": []}
+>>>>>>> origin/main
         finally:
             if success:
                 try:

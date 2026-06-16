@@ -887,6 +887,7 @@ CREATE TABLE IF NOT EXISTS panel_visibility (
     UNIQUE(role_id, panel_id)
 );
 
+<<<<<<< HEAD
 -- ── Collection Access Control ─────────────────────────────────────────
 -- Admin grants specific collections to agents and/or users.
 -- target_type: 'agent' | 'user'
@@ -901,6 +902,8 @@ CREATE TABLE IF NOT EXISTS collection_access (
     UNIQUE(collection_id, target_type, target_id)
 );
 
+=======
+>>>>>>> origin/main
 -- ── Password History ──────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS password_history (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -985,6 +988,7 @@ CREATE TABLE IF NOT EXISTS compaction_audit (
     created_at  TEXT    NOT NULL DEFAULT (datetime('now'))
 );
 
+<<<<<<< HEAD
 -- ── Agent Training System ────────────────────────────────────────────
 
 -- Training sessions: grouping of training tasks
@@ -1263,6 +1267,8 @@ CREATE INDEX IF NOT EXISTS idx_tool_policies_tool ON tool_access_policies(tool_i
 CREATE INDEX IF NOT EXISTS idx_tool_policies_entity ON tool_access_policies(entity_type, entity_value);
 CREATE INDEX IF NOT EXISTS idx_tool_health_status ON tool_health_metrics(health_status);
 
+=======
+>>>>>>> origin/main
 -- Indexes
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 CREATE INDEX IF NOT EXISTS idx_chat_thread ON chat_history(thread_id);
@@ -1303,6 +1309,7 @@ CREATE INDEX IF NOT EXISTS idx_mcp_exec_tool ON mcp_exec_metrics(tool_name, mcp_
 CREATE INDEX IF NOT EXISTS idx_llm_ts ON llm_metrics(created_at);
 CREATE INDEX IF NOT EXISTS idx_llm_model ON llm_metrics(model_name);
 CREATE INDEX IF NOT EXISTS idx_alert_history ON alert_history(created_at, acknowledged);
+<<<<<<< HEAD
 
 -- Budget Mode: per-user configuration
 CREATE TABLE IF NOT EXISTS budget_mode_config (
@@ -1330,6 +1337,8 @@ CREATE TABLE IF NOT EXISTS budget_metrics (
 
 CREATE INDEX IF NOT EXISTS idx_budget_config_user  ON budget_mode_config(user_id);
 CREATE INDEX IF NOT EXISTS idx_budget_metrics_user ON budget_metrics(user_id, created_at);
+=======
+>>>>>>> origin/main
 """
 
 
@@ -1409,6 +1418,7 @@ _MIGRATIONS = [
     ("memory_versions", "is_active",           "INTEGER NOT NULL DEFAULT 1"),
     ("memory_importance_scores", "retention_policy", "TEXT NOT NULL DEFAULT 'standard'"),
     ("context_snapshots", "mcp_tokens",        "INTEGER NOT NULL DEFAULT 0"),
+<<<<<<< HEAD
     # Agent Training v13
     ("training_tasks",    "context",           "TEXT NOT NULL DEFAULT '{}'"),
     ("training_feedback", "context",           "TEXT NOT NULL DEFAULT '{}'"),
@@ -1420,6 +1430,8 @@ _MIGRATIONS = [
     ("agent_definitions", "max_tools_per_req", "INTEGER NOT NULL DEFAULT 20"),
     # MCP per-agent identity v15: X-Agent-ID header for per-agent tool whitelisting
     ("agent_definitions", "mcp_agent_id",      "TEXT NOT NULL DEFAULT ''"),
+=======
+>>>>>>> origin/main
 ]
 
 

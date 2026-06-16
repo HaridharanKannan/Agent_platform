@@ -15,6 +15,7 @@ def _require_auth():
     return True
 
 
+<<<<<<< HEAD
 # ── Contextual help helper ────────────────────────────────────────────────────
 
 def _help(title: str, steps: list[str], tips: list[str] | None = None) -> None:
@@ -68,6 +69,14 @@ async def mcp_manager_page():
     if not require_panel("mcp"):
         return
 
+=======
+@ui.page("/mcp")
+async def mcp_manager_page():
+    if not _require_auth():
+        return
+
+    from ui.dashboard import nav_bar
+>>>>>>> origin/main
     nav_bar("mcp")
 
     user_id = app.storage.user.get("user_id", 1)
@@ -79,6 +88,7 @@ async def mcp_manager_page():
             "text-sm text-gray-500 -mt-2"
         )
 
+<<<<<<< HEAD
         _help("MCP Server Manager", [
             "MCP (Model Context Protocol) servers extend the agent with external tools and APIs.",
             "Step 1: Click 'Add Server' — choose HTTP transport for remote servers, stdio for local processes.",
@@ -93,6 +103,8 @@ async def mcp_manager_page():
             "Use 'Test Tool' to verify a tool works before enabling it on an agent.",
         ])
 
+=======
+>>>>>>> origin/main
         # ── Add server card ─────────────────────────────────────────────
         with ui.card().classes("w-full"):
             with ui.expansion("Add MCP Server", icon="add_circle").classes("w-full"):

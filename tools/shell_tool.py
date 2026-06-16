@@ -65,7 +65,10 @@ async def shell_execute(
 
 
 def register_shell_tools(registry) -> None:
+<<<<<<< HEAD
     from tools.registry import ToolCategory, ToolType
+=======
+>>>>>>> origin/main
     registry.register(
         name="shell_execute",
         description="Execute a shell command inside the workspace (ALWAYS requires approval)",
@@ -73,8 +76,11 @@ def register_shell_tools(registry) -> None:
         handler=shell_execute,
         requires_approval=True,
         metadata={"risk_level": "high"},
+<<<<<<< HEAD
         tool_type=ToolType.PLATFORM,
         category=ToolCategory.DEPLOYMENT,
         source="tools.shell_tool",
         tags=["shell", "command", "execution"],
+=======
+>>>>>>> origin/main
     )

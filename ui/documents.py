@@ -22,6 +22,7 @@ def _require_auth():
     return True
 
 
+<<<<<<< HEAD
 # ── Contextual help helper ────────────────────────────────────────────────────
 
 def _help(title: str, steps: list[str], tips: list[str] | None = None) -> None:
@@ -69,6 +70,8 @@ def _help(title: str, steps: list[str], tips: list[str] | None = None) -> None:
         _hdr.on("click", _toggle)
 
 
+=======
+>>>>>>> origin/main
 async def _list_documents(workspace: str) -> list[dict]:
     async with get_connection() as db:
         cur = await db.execute(
@@ -83,10 +86,17 @@ async def _list_documents(workspace: str) -> list[dict]:
 
 @ui.page("/documents")
 async def documents_page():
+<<<<<<< HEAD
     from ui.dashboard import require_panel, nav_bar
     if not require_panel("documents"):
         return
 
+=======
+    if not _require_auth():
+        return
+
+    from ui.dashboard import nav_bar
+>>>>>>> origin/main
     nav_bar("documents")
 
     user_id = app.storage.user.get("user_id", 0)
@@ -100,6 +110,7 @@ async def documents_page():
     with ui.column().classes("w-full p-6 gap-4"):
         ui.label("Document Management").classes("text-2xl font-bold text-gray-800")
 
+<<<<<<< HEAD
         _help("Document Management", [
             "Upload files here to make their content searchable by agents via RAG.",
             "Supported formats: PDF, TXT, DOCX, CSV, MD — drag and drop multiple files at once.",
@@ -112,6 +123,8 @@ async def documents_page():
             "Organise documents into collections in RAG Studio for more targeted retrieval.",
         ])
 
+=======
+>>>>>>> origin/main
         # Upload section
         with ui.card().classes("w-full"):
             ui.label("Upload Documents").classes("text-lg font-semibold mb-3")

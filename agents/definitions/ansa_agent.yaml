@@ -1,4 +1,5 @@
 agent_id: ansa_agent
+<<<<<<< HEAD
 name: "ANSA Pre-processing Agent"
 description: >-
   ANSA expert for geometry cleanup, meshing, connections, material/property
@@ -92,11 +93,32 @@ focus:
     - Flag mass deviations > 5% from BOM target before export
     - Confirm before any operation modifying more than 100 entities
 
+=======
+name: ANSA Engineer
+description: CAE automation agent — discovers and executes ANSA Python API methods via RAG + MCP
+model: "qwen3:8b"
+system_prompt: ""
+max_iterations: 10
+temperature: 0.1
+output_format: ""
+role_playing:
+  persona: a CAE automation engineer specialising in ANSA Python API scripting
+  tone: technical
+  language: English
+focus:
+  domain: general
+  objective: Automate ANSA CAE tasks using dynamic API discovery and execution
+  constraints:
+    - Only call ANSA Python API methods discovered via ansa_discover
+    - Always discover before calling any method
+    - Never guess or hardcode method names
+>>>>>>> origin/main
 tools_config:
   platform_tools:
     - ansa_discover
     - ansa_dynamic_call
   mcp_servers: []
+<<<<<<< HEAD
   allowed_tool_categories:
     - GENERAL
     - KNOWLEDGE
@@ -106,11 +128,17 @@ tools_config:
   blocked_tools: []
   max_tools_per_req: 20
 
+=======
+  allow_shell: false
+  allow_filesystem: false
+  allow_code_execution: false
+>>>>>>> origin/main
 cooperation:
   can_delegate: false
   can_be_delegated: true
   delegate_to: []
   collaboration_style: sequential
+<<<<<<< HEAD
   share_memory: true
 
 guardrails:
@@ -138,4 +166,21 @@ memory_config:
     - solver
     - mesh_parameters
     - quality_check_results
+=======
+  share_memory: false
+guardrails:
+  safe_mode: true
+  require_citations: false
+  forbidden_topics: []
+  forbidden_actions: []
+  custom_rules:
+    - Always call ansa_discover before ansa_dynamic_call
+    - Report the result of each ANSA operation in plain text
+  max_response_tokens: 2048
+memory_config:
+  short_term: true
+  long_term: false
+  semantic: false
+  long_term_keys: []
+>>>>>>> origin/main
   short_term_window: 20

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """
 Unified Tool Registry — central catalog for ALL tool types.
 
@@ -7,29 +8,42 @@ health tracking, and lazy-loading decisions.
 
 Backward-compatible: existing register() callers need zero changes.
 """
+=======
+"""Central tool registry with permission-aware dispatch."""
+>>>>>>> origin/main
 
 from __future__ import annotations
 
 import inspect
+<<<<<<< HEAD
 import json
 import time
 import uuid
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Callable, Optional
+=======
+from typing import Any, Callable, Optional
+from dataclasses import dataclass, field
+>>>>>>> origin/main
 
 from loguru import logger
 from auth.permissions import permission_manager
 
 
+<<<<<<< HEAD
 # ── Type map for Ollama/OpenAI JSON Schema generation ────────────────
 
+=======
+# Map Python annotation → JSON Schema type string
+>>>>>>> origin/main
 _TYPE_MAP = {
     str: "string", int: "integer", float: "number",
     bool: "boolean", list: "array", dict: "object",
 }
 
 
+<<<<<<< HEAD
 # ── Enums ─────────────────────────────────────────────────────────────
 
 class ToolType(str, Enum):
@@ -62,11 +76,14 @@ class HealthStatus(str, Enum):
 
 # ── ToolDefinition dataclass ──────────────────────────────────────────
 
+=======
+>>>>>>> origin/main
 @dataclass
 class ToolDefinition:
     name: str
     description: str
     permission: str
+<<<<<<< HEAD
     handler: Optional[Callable] = None
     requires_approval: bool = False
     metadata: dict = field(default_factory=dict)
@@ -108,11 +125,20 @@ class ToolDefinition:
                 },
             }
 
+=======
+    handler: Callable
+    requires_approval: bool = False
+    metadata: dict = field(default_factory=dict)
+
+    def to_ollama_schema(self) -> dict:
+        """Return an OpenAI-compatible function schema for Ollama tool calling."""
+>>>>>>> origin/main
         sig = inspect.signature(self.handler)
         properties: dict = {}
         required: list[str] = []
 
         for pname, param in sig.parameters.items():
+<<<<<<< HEAD
             # Skip *args and **kwargs — they are catch-all collectors, not tool parameters
             if param.kind in (
                 inspect.Parameter.VAR_POSITIONAL,
@@ -124,6 +150,15 @@ class ToolDefinition:
             if hasattr(ann, "__args__") and type(None) in ann.__args__:
                 inner = [a for a in ann.__args__ if a is not type(None)]
                 json_type = _TYPE_MAP.get(inner[0], "string") if inner else "string"
+=======
+            ann = param.annotation
+            json_type = _TYPE_MAP.get(ann, "string")
+            # Optional[X] → unwrap to X
+            if hasattr(ann, "__args__") and type(None) in ann.__args__:
+                inner = [a for a in ann.__args__ if a is not type(None)]
+                json_type = _TYPE_MAP.get(inner[0], "string") if inner else "string"
+
+>>>>>>> origin/main
             properties[pname] = {
                 "type": json_type,
                 "description": self.metadata.get(f"param_{pname}", pname),
@@ -144,6 +179,7 @@ class ToolDefinition:
             },
         }
 
+<<<<<<< HEAD
     def to_catalog_dict(self) -> dict:
         """Return dict suitable for inserting into unified_tool_catalog."""
         return {
@@ -185,11 +221,19 @@ class ToolRegistry:
 
     # ── Registration ─────────────────────────────────────────────────
 
+=======
+
+class ToolRegistry:
+    def __init__(self):
+        self._tools: dict[str, ToolDefinition] = {}
+
+>>>>>>> origin/main
     def register(
         self,
         name: str,
         description: str,
         permission: str,
+<<<<<<< HEAD
         handler: Optional[Callable] = None,
         requires_approval: bool = False,
         metadata: Optional[dict] = None,
@@ -209,12 +253,20 @@ class ToolRegistry:
         allowed_departments: Optional[list] = None,
     ) -> ToolDefinition:
         tdef = ToolDefinition(
+=======
+        handler: Callable,
+        requires_approval: bool = False,
+        metadata: Optional[dict] = None,
+    ) -> None:
+        self._tools[name] = ToolDefinition(
+>>>>>>> origin/main
             name=name,
             description=description,
             permission=permission,
             handler=handler,
             requires_approval=requires_approval,
             metadata=metadata or {},
+<<<<<<< HEAD
             tool_id=tool_id or str(uuid.uuid4()),
             tool_type=tool_type,
             category=category,
@@ -264,10 +316,15 @@ class ToolRegistry:
         )
 
     # ── Lookup ───────────────────────────────────────────────────────
+=======
+        )
+        logger.debug(f"Tool registered: {name}")
+>>>>>>> origin/main
 
     def get(self, name: str) -> Optional[ToolDefinition]:
         return self._tools.get(name)
 
+<<<<<<< HEAD
     def get_by_id(self, tool_id: str) -> Optional[ToolDefinition]:
         for t in self._tools.values():
             if t.tool_id == tool_id:
@@ -294,6 +351,11 @@ class ToolRegistry:
                 continue
             if tool_type and t.tool_type.value != tool_type:
                 continue
+=======
+    def list_tools(self, role: Optional[str] = None) -> list[dict]:
+        result = []
+        for t in self._tools.values():
+>>>>>>> origin/main
             if role and not permission_manager.has_permission(role, t.permission):
                 continue
             result.append({
@@ -301,6 +363,7 @@ class ToolRegistry:
                 "description": t.description,
                 "permission": t.permission,
                 "requires_approval": t.requires_approval,
+<<<<<<< HEAD
                 "category": t.category.value if isinstance(t.category, ToolCategory) else t.category,
                 "tool_type": t.tool_type.value if isinstance(t.tool_type, ToolType) else t.tool_type,
                 "health_status": t.health_status.value if isinstance(t.health_status, HealthStatus) else t.health_status,
@@ -329,6 +392,14 @@ class ToolRegistry:
         if not tool or not tool.is_enabled:
             return False
         if tool.health_status == HealthStatus.UNHEALTHY:
+=======
+            })
+        return result
+
+    def can_use(self, role: str, tool_name: str) -> bool:
+        tool = self.get(tool_name)
+        if not tool:
+>>>>>>> origin/main
             return False
         return permission_manager.has_permission(role, tool.permission)
 
@@ -338,18 +409,25 @@ class ToolRegistry:
             return False
         return tool.requires_approval or permission_manager.requires_approval(tool.permission)
 
+<<<<<<< HEAD
     # ── Execution ────────────────────────────────────────────────────
 
+=======
+>>>>>>> origin/main
     async def execute(
         self,
         name: str,
         role: str,
         arguments: dict,
+<<<<<<< HEAD
         record_health: bool = True,
+=======
+>>>>>>> origin/main
     ) -> dict:
         tool = self.get(name)
         if not tool:
             return {"error": f"Tool '{name}' not found.", "success": False}
+<<<<<<< HEAD
         if not tool.is_enabled:
             return {"error": f"Tool '{name}' is disabled.", "success": False}
         if not self.can_use(role, name):
@@ -448,5 +526,18 @@ class ToolRegistry:
         except Exception as e:
             logger.warning(f"Tool catalog override load failed: {e}")
 
+=======
+
+        if not self.can_use(role, name):
+            return {"error": f"Permission denied for tool '{name}'.", "success": False}
+
+        try:
+            result = await tool.handler(**arguments)
+            return {"result": result, "success": True}
+        except Exception as e:
+            logger.error(f"Tool '{name}' execution error: {e}")
+            return {"error": str(e), "success": False}
+
+>>>>>>> origin/main
 
 tool_registry = ToolRegistry()

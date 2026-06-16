@@ -131,9 +131,13 @@ class RBACEngine:
     # ------------------------------------------------------------------ #
 
     async def seed_system_roles(self) -> None:
+<<<<<<< HEAD
         """Idempotently insert built-in roles and panel visibility defaults."""
         from ui.dashboard import _ROLE_PANELS, _ALL_PANELS
 
+=======
+        """Idempotently insert built-in roles."""
+>>>>>>> origin/main
         async with get_connection() as db:
             for r in _SYSTEM_ROLES:
                 try:
@@ -151,6 +155,7 @@ class RBACEngine:
                         )
                 except Exception as exc:
                     logger.warning(f"Role seed skipped {r['role_id']}: {exc}")
+<<<<<<< HEAD
 
             # Seed panel_visibility defaults (INSERT OR IGNORE — never overwrite admin changes)
             for role_id, visible_set in _ROLE_PANELS.items():
@@ -165,6 +170,8 @@ class RBACEngine:
                     except Exception:
                         pass
 
+=======
+>>>>>>> origin/main
             await db.commit()
         logger.info("System roles seeded.")
 

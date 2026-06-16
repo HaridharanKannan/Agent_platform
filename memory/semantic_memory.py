@@ -2,18 +2,26 @@
 
 from __future__ import annotations
 
+<<<<<<< HEAD
 import asyncio
+=======
+>>>>>>> origin/main
 import uuid
 from datetime import datetime, timezone
 from typing import List, Optional
 
 from loguru import logger
 
+<<<<<<< HEAD
 from config import settings
+=======
+from config import settings, BASE_DIR
+>>>>>>> origin/main
 from rag.embedding import embedding_model
 
 
 class SemanticMemory:
+<<<<<<< HEAD
     async def _get_collection_async(self, user_id: int):
         """Return a ChromaDB collection using the shared process-wide client."""
         from rag.chroma_client import get_chroma_client
@@ -22,6 +30,21 @@ class SemanticMemory:
         return await asyncio.to_thread(
             client.get_or_create_collection,
             name,
+=======
+    def __init__(self):
+        self._chroma = None
+
+    def _get_collection(self, user_id: int):
+        if self._chroma is None:
+            import chromadb
+            vector_path = BASE_DIR / settings.storage.vectors
+            vector_path.mkdir(parents=True, exist_ok=True)
+            self._chroma = chromadb.PersistentClient(path=str(vector_path))
+
+        name = f"{settings.memory.semantic_collection}_u{user_id}"
+        return self._chroma.get_or_create_collection(
+            name=name,
+>>>>>>> origin/main
             metadata={"hnsw:space": "cosine"},
         )
 
@@ -43,9 +66,14 @@ class SemanticMemory:
         }
 
         try:
+<<<<<<< HEAD
             collection = await self._get_collection_async(user_id)
             await asyncio.to_thread(
                 collection.add,
+=======
+            collection = self._get_collection(user_id)
+            collection.add(
+>>>>>>> origin/main
                 ids=[mem_id],
                 embeddings=[embedding],
                 documents=[content],
@@ -63,8 +91,13 @@ class SemanticMemory:
         top_k: int = 5,
     ) -> List[dict]:
         try:
+<<<<<<< HEAD
             collection = await self._get_collection_async(user_id)
             count = await asyncio.to_thread(collection.count)
+=======
+            collection = self._get_collection(user_id)
+            count = collection.count()
+>>>>>>> origin/main
             if count == 0:
                 return []
 
@@ -72,8 +105,12 @@ class SemanticMemory:
             if not query_emb:
                 return []
 
+<<<<<<< HEAD
             results = await asyncio.to_thread(
                 collection.query,
+=======
+            results = collection.query(
+>>>>>>> origin/main
                 query_embeddings=[query_emb],
                 n_results=min(top_k, count),
                 include=["documents", "metadatas", "distances"],
@@ -98,8 +135,13 @@ class SemanticMemory:
 
     async def delete(self, user_id: int, mem_id: str) -> None:
         try:
+<<<<<<< HEAD
             collection = await self._get_collection_async(user_id)
             await asyncio.to_thread(collection.delete, ids=[mem_id])
+=======
+            collection = self._get_collection(user_id)
+            collection.delete(ids=[mem_id])
+>>>>>>> origin/main
         except Exception as e:
             logger.warning(f"SemanticMemory delete warning: {e}")
 

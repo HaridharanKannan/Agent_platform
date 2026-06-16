@@ -12,7 +12,10 @@ from nicegui import ui, app
 from agents.graph import agent_graph
 from agents.state import initial_state
 from agents.approval_node import get_pending_approvals
+<<<<<<< HEAD
 from agents.cae_orchestrator import get_cae_state
+=======
+>>>>>>> origin/main
 from memory.long_term import long_term_memory
 from memory.working_memory import working_memory
 from audit.audit_logger import audit_logger
@@ -20,6 +23,7 @@ from models.ollama_client import ollama_client
 from database.init_db import get_connection
 
 
+<<<<<<< HEAD
 # ── Model context-window sizes (tokens) ──────────────────────────────────────
 _MODEL_CTX: dict[str, int] = {
     # Qwen3 family
@@ -127,6 +131,8 @@ def _model_ctx_window(model: str) -> int:
     return _DEFAULT_CTX_WIN
 
 
+=======
+>>>>>>> origin/main
 def _require_auth() -> bool:
     if not app.storage.user.get("token"):
         ui.navigate.to("/login")
@@ -186,6 +192,7 @@ async def _fetch_sessions(user_id: int, limit: int = 40) -> list[dict]:
     return [dict(r) for r in rows]
 
 
+<<<<<<< HEAD
 _STATUS_STYLE = {
     "pending":    ("#374151", "#9ca3af", "pending",    "schedule"),
     "running":    ("#1e3a5f", "#3b82f6", "running…",   "play_circle"),
@@ -317,6 +324,8 @@ def _cae_plan_col_update(plan_col, cs: dict) -> None:
         pass
 
 
+=======
+>>>>>>> origin/main
 @ui.page("/chat")
 async def chat_page():
     if not _require_auth():
@@ -346,6 +355,7 @@ async def chat_page():
     custom_agents = await list_agent_definitions()
 
     agent_opts: dict[str, str] = {
+<<<<<<< HEAD
         "":                 "Auto (smart routing)",
         "researcher":       "Researcher",
         "coder":            "Coder",
@@ -353,6 +363,13 @@ async def chat_page():
         "ansa_agent":       "ANSA Engineer",
         "animator_agent":   "Animator Agent",
         "cae_orchestrator": "⚙ CAE Expert (multi-agent)",
+=======
+        "":               "Auto (smart routing)",
+        "researcher":     "Researcher",
+        "coder":          "Coder",
+        "document_agent": "Document Agent",
+        "ansa_agent":     "ANSA Engineer",
+>>>>>>> origin/main
     }
     # Exclude the ANSA plugin if it was saved to DB (already listed above as built-in)
     _ansa_builtin_ids = {"ansa-engineer-v1"}
@@ -379,6 +396,7 @@ async def chat_page():
     open_panels: list[dict] = []      # each entry holds all state + UI refs
     active_idx: list[int]   = [0]     # mutable int wrapper
 
+<<<<<<< HEAD
     # ── Ephemeral document context (in-memory only, never stored) ─────────
     # Shared across all chat panels for the lifetime of this page visit.
     _doc_ctx: dict = {"text": "", "name": "", "chars": 0}
@@ -387,6 +405,8 @@ async def chat_page():
     # Each panel adds a () -> None refresh fn here; called whenever doc changes
     _doc_chip_refreshers: list = []
 
+=======
+>>>>>>> origin/main
     _PHASE = {
         "idle":     ("fiber_manual_record", "#475569",  "Ready"),
         "thinking": ("pending",             "#fbbf24",  "Thinking…"),
@@ -404,8 +424,11 @@ async def chat_page():
         "document_agent":     ("description",       "Analyzing documents…", "running"),
         "custom_agent":       ("smart_toy",         "Agent running…",       "running"),
         "ansa_agent":         ("engineering",       "ANSA Agent running…",  "running"),
+<<<<<<< HEAD
         "animator_agent":     ("movie_creation",    "Animator running…",     "running"),
         "cae_orchestrator":   ("account_tree",      "CAE Orchestrating…",   "running"),
+=======
+>>>>>>> origin/main
         "response_formatter": ("format_align_left", "Formatting response…", "running"),
         "memory_save":        ("save",              "Saving memory…",       "running"),
     }
@@ -417,12 +440,16 @@ async def chat_page():
         "document_agent":     ("description",      "Documents analyzed"),
         "custom_agent":       ("smart_toy",        "Agent done"),
         "ansa_agent":         ("engineering",      "ANSA Agent done"),
+<<<<<<< HEAD
         "animator_agent":     ("movie_creation",   "Animation complete"),
         "cae_orchestrator":   ("account_tree",     "CAE complete"),
+=======
+>>>>>>> origin/main
         "response_formatter": ("format_align_left","Response ready"),
         "memory_save":        ("save",             "Memory saved"),
     }
 
+<<<<<<< HEAD
     # ── CSS: VS Code–style animations (rich animated set) ────────────────────
     ui.add_head_html("""
 <style>
@@ -510,6 +537,28 @@ async def chat_page():
 /* ═══ Live stage latency badge ═══ */
 .stage-lat{font-size:.58rem;font-family:monospace;color:#6b7280;margin-left:auto;padding-left:6px;}
 .stage-lat-done{color:#4ade80;}
+=======
+    # ── CSS: VS Code–style animations ─────────────────────────────────────────
+    ui.add_head_html("""
+<style>
+@keyframes _td_bounce {
+  0%,80%,100%{transform:scale(.55);opacity:.35}
+  40%{transform:scale(1);opacity:1}
+}
+.thinking-dot{animation:_td_bounce 1.4s infinite ease-in-out}
+.td1{animation-delay:.18s}
+.td2{animation-delay:.36s}
+@keyframes _msg_in {
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.vsc-msg{animation:_msg_in .18s ease-out}
+@keyframes _appr_ring {
+  0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.35)}
+  60%{box-shadow:0 0 0 9px rgba(251,191,36,0)}
+}
+.appr-card{animation:_appr_ring 2.2s infinite}
+>>>>>>> origin/main
 </style>
 """)
 
@@ -533,7 +582,11 @@ async def chat_page():
                         )
                         ui.button(
                             icon="add",
+<<<<<<< HEAD
                             on_click=lambda: _new_panel(),
+=======
+                            on_click=lambda: asyncio.ensure_future(_new_panel()),
+>>>>>>> origin/main
                         ).props("flat dense round").style("color:#475569;").tooltip("New chat")
 
                     search_inp = ui.input(
@@ -563,7 +616,11 @@ async def chat_page():
                                 tab_bar = ui.row().classes("items-center gap-0 flex-1")
                                 add_tab_btn = ui.button(
                                     icon="add",
+<<<<<<< HEAD
                                     on_click=lambda: _new_panel(),
+=======
+                                    on_click=lambda: asyncio.ensure_future(_new_panel()),
+>>>>>>> origin/main
                                 ).props("flat dense round").style("color:#3b82f6;margin:0 4px;").tooltip(
                                     f"New parallel session (max {max_parallel})"
                                 )
@@ -581,7 +638,10 @@ async def chat_page():
                                 tab_activity  = ui.tab("Activity",  icon="bolt")
                                 tab_metrics   = ui.tab("Metrics",   icon="monitoring")
                                 tab_approvals = ui.tab("Approvals", icon="approval")
+<<<<<<< HEAD
                                 tab_doc       = ui.tab("Document",  icon="upload_file")
+=======
+>>>>>>> origin/main
 
                             with ui.tab_panels(rtabs, value=tab_info).classes(
                                 "flex-1 overflow-hidden w-full"
@@ -685,6 +745,7 @@ async def chat_page():
                                         "font-size:.85rem;color:#475569;"
                                     )
 
+<<<<<<< HEAD
                                 # DOCUMENT tab
                                 with ui.tab_panel(tab_doc).classes("p-3 overflow-y-auto h-full flex flex-col gap-3"):
                                     ui.label("DOCUMENT CONTEXT").style(
@@ -813,6 +874,8 @@ async def chat_page():
                                         "Clear Document", icon="delete", on_click=_clear_doc,
                                     ).props("flat dense").classes("text-red-400 text-xs w-full")
 
+=======
+>>>>>>> origin/main
     # ═══════════════════════════════════════════════════════════════════
     # RIGHT-PANEL HELPERS  (reflect active panel's state)
     # ═══════════════════════════════════════════════════════════════════
@@ -828,6 +891,7 @@ async def chat_page():
         task_lbl.text          = s.get("last_task", "—")[:80]
         active_agent_lbl.text  = s.get("agent_label", "Auto")
         active_model_lbl.text  = s.get("model_label", "Default")
+<<<<<<< HEAD
         # Redraw events — VS Code–style timeline with dots + timing
         events_col.clear()
         with events_col:
@@ -856,6 +920,27 @@ async def chat_page():
                             ui.label(_el_str).style(
                                 "font-size:.6rem;color:#475569;font-family:monospace;"
                             )
+=======
+        # Redraw events
+        events_col.clear()
+        with events_col:
+            if not a["events"]:
+                ui.label("No events yet.").style("font-size:.72rem;color:#475569;font-style:italic;")
+            else:
+                STATUS_COL = {
+                    "running": "#3b82f6", "done": "#10b981",
+                    "error": "#ef4444",   "waiting": "#f59e0b",
+                }
+                for ev in a["events"][-14:]:
+                    c = STATUS_COL.get(ev["status"], "#475569")
+                    with ui.row().classes("w-full items-start gap-2 py-0.5"):
+                        ui.icon(ev["icon"], size="0.85rem").style(
+                            f"color:{c};flex-shrink:0;margin-top:2px;"
+                        )
+                        ui.label(ev["label"]).style(
+                            "font-size:.72rem;color:#94a3b8;line-height:1.3;word-break:break-word;"
+                        )
+>>>>>>> origin/main
         m = a["memory"]
         mem_ret_lbl.text = f"Retrieved: {m['retrieved']}"
         mem_sem_lbl.text = f"Semantic: {m['semantic']}"
@@ -899,7 +984,11 @@ async def chat_page():
                     with ui.element("div").style(
                         "flex:1;min-width:0;cursor:pointer;"
                     ).on("click", lambda _e, t=s["thread_id"], tl=(s.get("title") or "Chat"):
+<<<<<<< HEAD
                             _load_into_active(t, tl)):
+=======
+                            asyncio.ensure_future(_load_into_active(t, tl))):
+>>>>>>> origin/main
                         ui.label(title).style(
                             "font-size:.75rem;color:#e2e8f0;font-weight:500;"
                             "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;"
@@ -911,10 +1000,13 @@ async def chat_page():
                         await _delete_thread(tid)
                         sessions.clear()
                         sessions.extend(await _fetch_sessions(user_id))
+<<<<<<< HEAD
                         # Notify while the button's slot context is still alive —
                         # _render_sidebar() calls sess_col.clear() which destroys
                         # this button and invalidates its slot parent.
                         ui.notify("Conversation deleted.", type="positive", timeout=2000)
+=======
+>>>>>>> origin/main
                         # Reset any open panel that was showing this thread
                         for _p in open_panels:
                             if _p["_s"]["thread_id"] == tid:
@@ -928,6 +1020,10 @@ async def chat_page():
                         _redraw_tab_bar()
                         _render_sidebar()
                         _sync_right_panel()
+<<<<<<< HEAD
+=======
+                        ui.notify("Conversation deleted.", type="positive", timeout=2000)
+>>>>>>> origin/main
 
                     ui.button(
                         icon="delete_outline",
@@ -956,7 +1052,10 @@ async def chat_page():
                 "agent_label": "Auto",
                 "model_label": "Default",
                 "phase":       "idle",
+<<<<<<< HEAD
                 "enriched_prompt": False,
+=======
+>>>>>>> origin/main
             },
             "_act": {
                 "events":  [],
@@ -973,7 +1072,10 @@ async def chat_page():
             "phase_icon": None,
             "metrics_lbl":None,
             "tab_chip":   None,
+<<<<<<< HEAD
             "stop_btn":   None,
+=======
+>>>>>>> origin/main
         }
 
         with panels_container:
@@ -983,14 +1085,21 @@ async def chat_page():
             p["container"].set_visibility(False)
             with p["container"]:
                 # message scroll area
+<<<<<<< HEAD
                 with ui.scroll_area().classes("flex-1 w-full") as _sa:
                     p["chat_scroll"] = _sa
                     p["chat_col"] = ui.column().classes("w-full px-5 pt-5 pb-3 gap-4")
                     p["chat_col_cid"] = f"c{p['chat_col'].id}"
+=======
+                with ui.scroll_area().classes("flex-1 w-full"):
+                    p["chat_scroll"] = None
+                    p["chat_col"] = ui.column().classes("w-full px-5 pt-5 pb-3 gap-4")
+>>>>>>> origin/main
                     with p["chat_col"]:
                         # welcome quick-start — populated async after panel creation
                         p["_welcome"] = ui.element("div").classes("w-full")
 
+<<<<<<< HEAD
                 # ── Status strip (VS Code–style, multi-segment) ───────────
                 with ui.row().classes(
                     "w-full items-center gap-0 flex-shrink-0"
@@ -1260,6 +1369,50 @@ async def chat_page():
         p["user_input"].on(
             "keydown.enter",
             lambda e, _p=p: _send(_p)
+=======
+                # status strip
+                with ui.row().classes(
+                    "w-full px-4 py-1 items-center gap-2 flex-shrink-0"
+                ).style("background:#070c18;border-top:1px solid #1e293b;"):
+                    p["phase_icon"] = ui.icon("fiber_manual_record", size="0.75rem").style("color:#475569;")
+                    p["status_lbl"] = ui.label("Ready").style(
+                        "font-size:.7rem;color:#475569;flex:1;"
+                    )
+                    p["metrics_lbl"] = ui.label("").style(
+                        "font-size:.7rem;font-family:monospace;color:#3b82f6;"
+                    )
+
+                # composer
+                with ui.element("div").classes("flex-shrink-0 px-4 pb-4 pt-3").style(
+                    "background:#070c18;border-top:1px solid #1e293b;"
+                ):
+                    with ui.row().classes("w-full gap-3 mb-3"):
+                        p["agent_sel"] = ui.select(
+                            options=agent_opts, value="", label="Agent",
+                            on_change=lambda e, _p=p: _on_agent_change(_p, e.value),
+                        ).props("outlined dense options-dense dark").classes("flex-1 text-xs")
+                        p["model_sel"] = ui.select(
+                            options=model_opts, value="", label="Model",
+                            on_change=lambda e, _p=p: _on_model_change(_p, e.value),
+                        ).props("outlined dense options-dense dark").classes("flex-1 text-xs")
+                    with ui.row().classes("w-full gap-3 items-end"):
+                        p["user_input"] = ui.textarea(
+                            placeholder="Ask anything…   Enter = send · Shift+Enter = newline",
+                        ).props("outlined autogrow rows=2 dark").classes("flex-1 text-sm")
+                        p["send_btn"] = ui.button(
+                            icon="send",
+                            on_click=lambda _p=p: asyncio.ensure_future(_send(_p)),
+                        ).props("round unelevated").style(
+                            "height:40px;width:40px;"
+                            "background:linear-gradient(135deg,#3b82f6,#8b5cf6);"
+                            "color:white;box-shadow:0 0 16px rgba(99,102,241,.4);"
+                        )
+
+        # Keyboard shortcut for this panel
+        p["user_input"].on(
+            "keydown.enter",
+            lambda e, _p=p: asyncio.ensure_future(_send(_p))
+>>>>>>> origin/main
             if not (e.args or {}).get("shiftKey") else None,
         )
 
@@ -1289,7 +1442,11 @@ async def chat_page():
                     f"cursor:pointer;font-size:.72rem;font-weight:500;"
                     f"border-right:1px solid #1e293b;min-width:100px;max-width:160px;"
                     f"transition:background .15s;{_style}"
+<<<<<<< HEAD
                 ).on("click", lambda _e, idx=i: _activate_panel(idx)):
+=======
+                ).on("click", lambda _e, idx=i: asyncio.ensure_future(_activate_panel(idx))):
+>>>>>>> origin/main
                     if busy:
                         ui.icon("pending", size="0.8rem").style("color:#f59e0b;flex-shrink:0;")
                     ui.label(title).style(
@@ -1298,7 +1455,11 @@ async def chat_page():
                     if len(open_panels) > 1:
                         ui.icon("close", size="0.7rem").style(
                             "color:#475569;flex-shrink:0;"
+<<<<<<< HEAD
                         ).on("click.stop", lambda _e, idx=i: _close_panel(idx))
+=======
+                        ).on("click.stop", lambda _e, idx=i: asyncio.ensure_future(_close_panel(idx)))
+>>>>>>> origin/main
 
         # Disable "+" when limit reached
         add_tab_btn.set_enabled(len(open_panels) < max_parallel)
@@ -1374,7 +1535,11 @@ async def chat_page():
 
                             def _run_task(t=task_text, _p=p):
                                 _p["user_input"].value = t
+<<<<<<< HEAD
                                 return _send(_p)
+=======
+                                asyncio.ensure_future(_send(_p))
+>>>>>>> origin/main
 
                             ui.button(label_txt, on_click=_run_task).style(
                                 f"background:{bg};color:{fg};"
@@ -1472,6 +1637,7 @@ async def chat_page():
                             "color:#484f58;font-size:.65rem;min-height:unset;padding:2px 4px;"
                         )
 
+<<<<<<< HEAD
     # Per-agent accent colours for bubble icon (key = substring of agent_name lower)
     _AGENT_ACCENT: dict[str, tuple] = {
         "researcher": ("#0a1e2e", "#0ea5e9"),
@@ -1578,12 +1744,55 @@ async def chat_page():
                     p["_cur_exec_lbl"]    = None
                     p["_cur_step_spc"]    = None
 
+=======
+    def _agent_bubble_start(p: dict, agent_name: str) -> tuple:
+        result: list = []
+        with p["chat_col"]:
+            with ui.element("div").classes("vsc-msg w-full flex justify-start items-start gap-2 py-1"):
+                # Square VS Code–style icon
+                with ui.element("div").style(
+                    "width:26px;height:26px;border-radius:6px;flex-shrink:0;margin-top:2px;"
+                    "background:#162032;border:1px solid #1f6feb;"
+                    "display:flex;align-items:center;justify-content:center;"
+                ):
+                    ui.icon("smart_toy", size="0.85rem").style("color:#58a6ff;")
+                with ui.column().classes("flex-1 max-w-3xl gap-0.5"):
+                    ui.label(agent_name).style(
+                        "font-size:.65rem;font-weight:600;color:#58a6ff;padding-left:2px;"
+                    )
+                    msg_card = ui.element("div").style(
+                        "background:#161b22;border:1px solid #21262d;"
+                        "border-radius:0 8px 8px 8px;padding:10px 14px;width:100%;"
+                    )
+                    with msg_card:
+                        # Tool-call badges appear here (hidden until first tool fires)
+                        tool_area = ui.column().classes("w-full gap-1 mb-2")
+                        tool_area.set_visibility(False)
+                        # Response text
+                        stream_lbl = ui.label("").style(
+                            "font-size:.85rem;color:#cdd9e5;"
+                            "white-space:pre-wrap;word-break:break-word;line-height:1.6;"
+                        )
+                        # Thinking animation — three bouncing dots
+                        thinking_row = ui.element("div").style(
+                            "display:flex;align-items:center;gap:5px;padding:4px 0;"
+                        )
+                        with thinking_row:
+                            for _i in range(3):
+                                ui.element("div").classes(f"thinking-dot td{_i}").style(
+                                    "width:7px;height:7px;border-radius:50%;"
+                                    "background:#4b5563;"
+                                )
+                    p["_cur_tool_area"] = tool_area
+                    p["_cur_thinking"]  = thinking_row
+>>>>>>> origin/main
                     result.extend([msg_card, stream_lbl])
         return result[0], result[1]
 
     def _agent_bubble_finish(msg_card, stream_lbl, final_text: str):
         msg_card.clear()
         with msg_card:
+<<<<<<< HEAD
             with ui.element("div").style("padding:10px 14px;"):
                 ui.markdown(final_text).classes(
                     "text-sm prose prose-sm max-w-none leading-relaxed prose-invert "
@@ -1608,6 +1817,18 @@ async def chat_page():
                 ).props("flat dense round").style(
                     "color:#484f58;font-size:.6rem;min-height:unset;padding:2px 4px;"
                 ).tooltip("Copy response")
+=======
+            ui.markdown(final_text).classes(
+                "text-sm prose prose-sm max-w-none leading-relaxed prose-invert "
+                "prose-p:my-1 prose-li:my-0.5 "
+                "prose-pre:bg-[#0d1117] prose-pre:text-green-400 prose-pre:rounded-xl "
+                "prose-pre:text-xs prose-pre:border prose-pre:border-[#1e293b] "
+                "prose-code:bg-[#1a2035] prose-code:text-cyan-400 "
+                "prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-xs "
+                "prose-headings:font-semibold prose-headings:text-blue-300 "
+                "prose-strong:text-white prose-a:text-blue-400"
+            ).style("color:#e2e8f0;")
+>>>>>>> origin/main
 
     def _set_phase(p: dict, phase: str, detail: str = ""):
         p["_s"]["phase"] = phase
@@ -1616,7 +1837,11 @@ async def chat_page():
         p["phase_icon"].name = ico
         p["phase_icon"].style(f"color:{col};")
         p["status_lbl"].text = label
+<<<<<<< HEAD
         p["status_lbl"].style(f"font-size:.65rem;color:{col};white-space:nowrap;")
+=======
+        p["status_lbl"].style(f"font-size:.7rem;color:{col};flex:1;")
+>>>>>>> origin/main
         if open_panels and open_panels[active_idx[0]] is p:
             phase_dot.name = ico
             phase_dot.style(f"color:{col};")
@@ -1624,6 +1849,7 @@ async def chat_page():
             phase_lbl.style(f"font-size:.72rem;font-weight:600;color:{col};")
 
     def _push_ev(p: dict, icon: str, label: str, status: str = "running"):
+<<<<<<< HEAD
         p["_act"]["events"].append({
             "icon": icon, "label": label, "status": status,
             "ts": time.time(),
@@ -1983,6 +2209,35 @@ async def chat_page():
                         )
         return card, plan_col
 
+=======
+        p["_act"]["events"].append({"icon": icon, "label": label, "status": status})
+        if open_panels and open_panels[active_idx[0]] is p:
+            _sync_right_panel()
+
+    def _tool_call_card(p: dict, tool_name: str) -> None:
+        """Inject a compact tool-call badge into the current agent bubble."""
+        ta = p.get("_cur_tool_area")
+        if not ta:
+            return
+        try:
+            ta.set_visibility(True)
+            with ta:
+                with ui.element("div").style(
+                    "display:flex;align-items:center;gap:7px;"
+                    "background:#0d1117;border:1px solid #21262d;"
+                    "border-left:3px solid #1f6feb;"
+                    "border-radius:0 5px 5px 0;padding:4px 10px;"
+                ):
+                    ui.icon("build", size="0.72rem").style("color:#58a6ff;flex-shrink:0;")
+                    ui.label("Calling").style("font-size:.68rem;color:#8b949e;")
+                    ui.label(tool_name).style(
+                        "font-size:.72rem;font-family:monospace;color:#79c0ff;"
+                    )
+                    ui.spinner("dots", size="xs").style("color:#484f58;margin-left:auto;")
+        except Exception:
+            pass
+
+>>>>>>> origin/main
     # ═══════════════════════════════════════════════════════════════════
     # APPROVALS
     # ═══════════════════════════════════════════════════════════════════
@@ -2049,7 +2304,10 @@ async def chat_page():
                 final_text = "Done."
 
             _agent_bubble_finish(msg_card, stream_lbl, final_text)
+<<<<<<< HEAD
             _scroll_chat(p)
+=======
+>>>>>>> origin/main
 
             try:
                 approval_el.delete()
@@ -2124,7 +2382,10 @@ async def chat_page():
                 # Reuse the same dark-themed bubble renderer as live streaming
                 msg_card, stream_lbl = _agent_bubble_start(p, "Agent")
                 _agent_bubble_finish(msg_card, stream_lbl, msg["content"])
+<<<<<<< HEAD
         _scroll_chat(p)
+=======
+>>>>>>> origin/main
         _redraw_tab_bar()
         _sync_right_panel()
         _render_sidebar()
@@ -2138,7 +2399,11 @@ async def chat_page():
         if cmd in routes:
             ui.navigate.to(routes[cmd])
         elif cmd == "/new":
+<<<<<<< HEAD
             return _new_panel()
+=======
+            asyncio.ensure_future(_new_panel())
+>>>>>>> origin/main
 
     async def _send(p: dict):
         message = p["user_input"].value.strip()
@@ -2159,6 +2424,7 @@ async def chat_page():
         p["_s"]["busy"]       = True
         p["_s"]["start_ts"]   = time.time()
         p["_s"]["last_task"]  = message
+<<<<<<< HEAD
         p["_s"]["_task"]      = asyncio.current_task()
         p["send_btn"].props("disabled")
         try:
@@ -2166,6 +2432,9 @@ async def chat_page():
         except Exception:
             pass
         _setup_scroll_observer(p)
+=======
+        p["send_btn"].props("disabled")
+>>>>>>> origin/main
 
         # Dismiss the welcome quick-start panel on first send
         if p.get("_welcome"):
@@ -2177,16 +2446,22 @@ async def chat_page():
             p["_welcome"] = None
 
         _user_bubble(p, message)
+<<<<<<< HEAD
         _scroll_chat(p)
+=======
+>>>>>>> origin/main
         p["_act"].update({
             "events": [], "memory": {"retrieved": 0, "semantic": 0, "episodic": 0},
             "metrics": {"tokens": 0, "latency_ms": 0, "tool_calls": 0},
         })
+<<<<<<< HEAD
         # Reset status bar agent segment for new message
         try:
             p["_status_agent_seg"].set_visibility(False)
         except Exception:
             pass
+=======
+>>>>>>> origin/main
         _set_phase(p, "thinking")
         _push_ev(p, "psychology", "Loading memory…")
         _redraw_tab_bar()
@@ -2221,6 +2496,7 @@ async def chat_page():
         )
 
         msg_card, stream_lbl = _agent_bubble_start(p, cur_agent_name)
+<<<<<<< HEAD
         _scroll_chat(p)
         full_response = ""
 
@@ -2235,6 +2511,10 @@ async def chat_page():
         _input_form_ref   = [None]    # element ref for cleanup
         _input_poll_ref   = [None]    # timer ref
 
+=======
+        full_response = ""
+
+>>>>>>> origin/main
         # ── Inline approval card — rendered directly in the chat flow ──────────
         def _show_inline_approval(request_id: str, description: str) -> None:
             with p["chat_col"]:
@@ -2257,10 +2537,19 @@ async def chat_page():
                     with ui.row().classes("gap-3"):
                         ui.button(
                             "Approve", icon="check",
+<<<<<<< HEAD
                             on_click=lambda rid=request_id, el=appr_el: _do_resume_and_finish(
                                 p, p["_s"]["thread_id"], "approve", rid,
                                 msg_card, stream_lbl, message,
                                 p["_s"]["start_ts"], el,
+=======
+                            on_click=lambda rid=request_id, el=appr_el: asyncio.ensure_future(
+                                _do_resume_and_finish(
+                                    p, p["_s"]["thread_id"], "approve", rid,
+                                    msg_card, stream_lbl, message,
+                                    p["_s"]["start_ts"], el,
+                                )
+>>>>>>> origin/main
                             ),
                         ).props("dense unelevated no-caps").style(
                             "background:#1a7f37;color:#fff;font-size:.75rem;"
@@ -2268,16 +2557,26 @@ async def chat_page():
                         )
                         ui.button(
                             "Reject", icon="close",
+<<<<<<< HEAD
                             on_click=lambda rid=request_id, el=appr_el: _do_resume_and_finish(
                                 p, p["_s"]["thread_id"], "reject", rid,
                                 msg_card, stream_lbl, message,
                                 p["_s"]["start_ts"], el,
+=======
+                            on_click=lambda rid=request_id, el=appr_el: asyncio.ensure_future(
+                                _do_resume_and_finish(
+                                    p, p["_s"]["thread_id"], "reject", rid,
+                                    msg_card, stream_lbl, message,
+                                    p["_s"]["start_ts"], el,
+                                )
+>>>>>>> origin/main
                             ),
                         ).props("dense unelevated no-caps").style(
                             "background:#b91c1c;color:#fff;font-size:.75rem;"
                             "padding:4px 14px;border-radius:6px;"
                         )
 
+<<<<<<< HEAD
         # ── Inline tool-input form — rendered directly in the chat flow ──────────
         def _show_tool_input_form(req: dict) -> None:
             tool_name = req["tool_name"]
@@ -2433,6 +2732,11 @@ async def chat_page():
         try:
             state = initial_state(
                 task=task_content,
+=======
+        try:
+            state = initial_state(
+                task=message,
+>>>>>>> origin/main
                 session_id=p["_s"]["thread_id"],  # per-thread session → own L1 working memory
                 user_id=user_id,
                 username=username,
@@ -2452,6 +2756,7 @@ async def chat_page():
                     for h in prior[-10:]
                     if h["role"] in ("user", "assistant")
                 ]
+<<<<<<< HEAD
                 state["messages"] = history_msgs + [{"role": "user", "content": task_content}]
             else:
                 state["messages"] = [{"role": "user", "content": task_content}]
@@ -2462,12 +2767,22 @@ async def chat_page():
                 "researcher", "coder", "document_agent",
                 "ansa_agent", "animator_agent", "cae_orchestrator",
             }
+=======
+                state["messages"] = history_msgs + [{"role": "user", "content": message}]
+            else:
+                state["messages"] = [{"role": "user", "content": message}]
+
+            state["preferred_agent"] = pref_agent
+            state["preferred_model"] = pref_model
+            _builtin_agent_ids = {"researcher", "coder", "document_agent", "ansa_agent"}
+>>>>>>> origin/main
             if pref_agent and pref_agent not in _builtin_agent_ids and not pref_agent.startswith("wf_"):
                 state["custom_agent_id"] = pref_agent
             state["mcp_user_id"] = (
                 app.storage.user.get("mcp_user_id") or app.storage.user.get("username", "")
             )
             state["mcp_api_key"] = app.storage.user.get("mcp_api_key", "")
+<<<<<<< HEAD
             # Resolve mcp_agent_id so stream_run can set the context var immediately.
             # For custom agents the definition's mcp_agent_id is authoritative; fall
             # back to the agent's own ID (slug) which is what most servers expect.
@@ -2481,6 +2796,8 @@ async def chat_page():
                 except Exception:
                     pass
                 state["mcp_agent_id"] = _mcp_agent_id or pref_agent
+=======
+>>>>>>> origin/main
 
             # ── Route: workflow pipeline vs standard agent graph ──────────
             if pref_agent.startswith("wf_"):
@@ -2515,7 +2832,11 @@ async def chat_page():
                             _icon   = _node_icons.get(_ntype, "circle")
                             _push_ev(p, _icon, f"▶ {_nlabel}", "running")
                             _set_phase(p, "running", _nlabel)
+<<<<<<< HEAD
                             _show_exec_step(p, _nlabel)
+=======
+                            stream_lbl.text = f"▶ Running: {_nlabel}…"
+>>>>>>> origin/main
                         elif _etype == "node_done":
                             _nlabel = _ev.get("label", "Step")
                             _ms     = _ev.get("latency_ms", 0)
@@ -2523,6 +2844,7 @@ async def chat_page():
                             _out    = (_ev.get("output") or "").strip()
                             _icon   = _node_icons.get(_ntype, "circle")
                             _push_ev(p, _icon, f"✓ {_nlabel} ({_ms} ms)", "done")
+<<<<<<< HEAD
                             _add_done_step(p, _icon, f"{_nlabel} ({_ms} ms)")
                             if _out and _ntype not in ("start", "end", "condition"):
                                 _step_outputs.append(f"**{_nlabel}**\n{_out}")
@@ -2535,6 +2857,12 @@ async def chat_page():
                                     pass
                                 stream_lbl.text = full_response + " ▌"
                                 _scroll_chat(p)
+=======
+                            if _out and _ntype not in ("start", "end", "condition"):
+                                _step_outputs.append(f"**{_nlabel}**\n{_out}")
+                                full_response = "\n\n---\n\n".join(_step_outputs)
+                                stream_lbl.text = full_response + " ▌"
+>>>>>>> origin/main
                         elif _etype == "node_error":
                             _push_ev(p, "error", f"✗ {_ev.get('label','node')}: {_ev.get('error','')[:80]}", "error")
                         elif _etype == "complete":
@@ -2544,6 +2872,7 @@ async def chat_page():
                             elif _step_outputs:
                                 full_response = "\n\n---\n\n".join(_step_outputs)
             else:
+<<<<<<< HEAD
               import asyncio as _asyncio
 
               async def _tool_input_poll_loop():
@@ -2555,6 +2884,8 @@ async def chat_page():
                       pass
 
               _input_poll_ref[0] = _asyncio.create_task(_tool_input_poll_loop())
+=======
+>>>>>>> origin/main
               async for event in agent_graph.stream_run(state, p["_s"]["thread_id"]):
                 etype = event.get("event", "")
                 ename = event.get("name", "")
@@ -2563,11 +2894,16 @@ async def chat_page():
                     chunk = event.get("data", {}).get("chunk")
                     if chunk and hasattr(chunk, "content") and chunk.content:
                         if not full_response:
+<<<<<<< HEAD
                             # First token — hide thinking, show pipeline/response separator
+=======
+                            # First text — hide thinking dots
+>>>>>>> origin/main
                             try:
                                 p["_cur_thinking"].set_visibility(False)
                             except Exception:
                                 pass
+<<<<<<< HEAD
                             try:
                                 if p.get("_pipeline_has_content") and p.get("_cur_sep"):
                                     p["_cur_sep"].set_visibility(True)
@@ -2590,11 +2926,20 @@ async def chat_page():
                                 tb.set_visibility(True)
                         except Exception:
                             pass
+=======
+                        full_response += chunk.content
+                        stream_lbl.text = full_response + " ▌"
+                        p["_act"]["metrics"]["tokens"] = max(
+                            p["_act"]["metrics"]["tokens"], len(full_response) // 4
+                        )
+                        p["metrics_lbl"].text = f"{p['_act']['metrics']['tokens']} tok"
+>>>>>>> origin/main
 
                 elif etype == "on_chain_start" and ename in _NODE_START:
                     ico, lbl, phase = _NODE_START[ename]
                     _push_ev(p, ico, lbl, "running")
                     _set_phase(p, phase, ename if phase == "running" else "")
+<<<<<<< HEAD
                     _show_exec_step(p, lbl)   # ← live step indicator in bubble
                     _node_disp = {
                         "ansa_agent": "ANSA Engineer",
@@ -2716,6 +3061,17 @@ async def chat_page():
                     if ename in _NODE_END:
                         _ev_ico, _ev_lbl = _NODE_END[ename]
                         _push_ev(p, _ev_ico, _ev_lbl, "done")
+=======
+                    if ename in ("researcher", "coder", "document_agent", "custom_agent", "ansa_agent"):
+                        disp = "ANSA Engineer" if ename == "ansa_agent" else ename.replace("_", " ").title()
+                        p["_s"]["agent_label"] = disp
+                        if open_panels[active_idx[0]] is p:
+                            active_agent_lbl.text = disp
+
+                elif etype == "on_chain_end":
+                    if ename in _NODE_END:
+                        _push_ev(p, *_NODE_END[ename], "done")
+>>>>>>> origin/main
                     if ename == "memory_load":
                         out = event.get("data", {}).get("output", {})
                         if isinstance(out, dict):
@@ -2723,14 +3079,20 @@ async def chat_page():
                             sem  = ctx.get("semantic", [])
                             epi  = ctx.get("episodic", [])
                             conv = ctx.get("conversation", [])
+<<<<<<< HEAD
                             n_mem = len(sem) + len(epi) + len(conv)
                             p["_act"]["memory"].update({
                                 "retrieved": n_mem,
+=======
+                            p["_act"]["memory"].update({
+                                "retrieved": len(sem) + len(epi) + len(conv),
+>>>>>>> origin/main
                                 "semantic":  len(sem),
                                 "episodic":  len(epi),
                             })
                             if open_panels[active_idx[0]] is p:
                                 _sync_right_panel()
+<<<<<<< HEAD
                             mem_lbl = f"Memory loaded ({n_mem} items)" if n_mem else "Memory loaded"
                             _add_done_step(p, "psychology", mem_lbl)
                             # Memory pills — animated breakdown badges
@@ -2796,6 +3158,24 @@ async def chat_page():
                                 pass
                         _add_done_step(p, "account_tree", "CAE complete")
                     elif ename == "response_formatter":
+=======
+                    if ename == "ansa_agent":
+                        out = event.get("data", {}).get("output", {})
+                        if isinstance(out, dict):
+                            tool_results = out.get("tool_results") or []
+                            for tr in tool_results:
+                                call_str = tr.get("call", "tool")
+                                result_str = str(tr.get("result", ""))
+                                # Show short summary: tool name + first line of result
+                                first_line = result_str.split("\n")[0][:80]
+                                _push_ev(p, "search", f"{call_str[:60]} → {first_line}", "done")
+                            if tool_results:
+                                p["_act"]["metrics"]["tool_calls"] = len(tool_results)
+                                if open_panels[active_idx[0]] is p:
+                                    _sync_right_panel()
+
+                    if ename == "response_formatter":
+>>>>>>> origin/main
                         out = event.get("data", {}).get("output", {})
                         if isinstance(out, dict):
                             final = out.get("final_response", "")
@@ -2807,16 +3187,26 @@ async def chat_page():
                     _push_ev(p, "build", f"Tool: {tname}", "running")
                     p["_act"]["metrics"]["tool_calls"] += 1
                     _tool_call_card(p, tname)
+<<<<<<< HEAD
                     try:
                         p["_cur_thinking"].set_visibility(False)
                         p["_cur_exec_strip"].set_visibility(False)
+=======
+                    # Tool starting means agent is no longer just thinking
+                    try:
+                        p["_cur_thinking"].set_visibility(False)
+>>>>>>> origin/main
                     except Exception:
                         pass
 
                 elif etype == "on_tool_end":
+<<<<<<< HEAD
                     _tname_done = event.get("name", "tool")
                     _push_ev(p, "check_circle", f"✓ {_tname_done}", "done")
                     _tool_done_card(p, _tname_done)
+=======
+                    _push_ev(p, "check", f"Done: {event.get('name', 'tool')}", "done")
+>>>>>>> origin/main
 
                 elif etype == "on_chain_interrupt":
                     _set_phase(p, "waiting")
@@ -2837,7 +3227,10 @@ async def chat_page():
                     except Exception:
                         pass
                     _show_inline_approval(_req_id, _desc)
+<<<<<<< HEAD
                     _scroll_chat(p)
+=======
+>>>>>>> origin/main
                     await _refresh_approvals(p)
 
             # Skip finalization when the graph is paused at an approval interrupt.
@@ -2853,13 +3246,17 @@ async def chat_page():
 
             final_text = full_response or "Processing complete."
             _agent_bubble_finish(msg_card, stream_lbl, final_text)
+<<<<<<< HEAD
             _scroll_chat(p)
+=======
+>>>>>>> origin/main
 
             elapsed = int((time.time() - p["_s"]["start_ts"]) * 1000)
             p["_act"]["metrics"].update({
                 "latency_ms": elapsed,
                 "tokens":     max(p["_act"]["metrics"]["tokens"], len(final_text) // 4),
             })
+<<<<<<< HEAD
             # Token badge is only updated live during on_chat_model_stream (LangChain
             # streaming path).  For the direct-Ollama path (custom_agent XML tool calls,
             # qwen3:8b) no stream events fire, so show the final estimate here instead.
@@ -2874,6 +3271,8 @@ async def chat_page():
                     tb.set_visibility(True)
             except Exception:
                 pass
+=======
+>>>>>>> origin/main
             _set_phase(p, "done")
             _push_ev(p, "check_circle", f"Done in {elapsed} ms", "done")
             if open_panels[active_idx[0]] is p:
@@ -2905,6 +3304,7 @@ async def chat_page():
             _redraw_tab_bar()
             _render_sidebar()
 
+<<<<<<< HEAD
         except asyncio.CancelledError:
             try:
                 _agent_bubble_finish(msg_card, stream_lbl, "_Stopped by user._")
@@ -2913,6 +3313,8 @@ async def chat_page():
             except Exception:
                 pass
             raise
+=======
+>>>>>>> origin/main
         except Exception as exc:
             _client_gone = isinstance(exc, RuntimeError) and "deleted" in str(exc)
             if not _client_gone:
@@ -2923,6 +3325,7 @@ async def chat_page():
                 except RuntimeError:
                     pass
         finally:
+<<<<<<< HEAD
             # Cancel tool-input poll timer and any dangling pending request
             if _input_poll_ref[0]:
                 try:
@@ -2973,6 +3376,8 @@ async def chat_page():
                 p["stop_btn"].set_visibility(False)
             except Exception:
                 pass
+=======
+>>>>>>> origin/main
             # If waiting for approval, keep the panel locked until _do_resume_and_finish runs
             if not p["_s"].get("_interrupted"):
                 p["_s"]["busy"] = False
